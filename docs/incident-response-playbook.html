@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident Response Playbook | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Incident Response Playbook - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="role-cards.html">Role Cards</a>
+        <a class="header-link" href="standards-alignment.html">Standards</a>
+        <a class="header-link" href="using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html" aria-current="page">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html" aria-current="page">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Incident response</span></li><li aria-current="page"><span>Incident response playbook</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--alert">Detect, Respond &amp; Recover</span>
+    <span class="journey-step-label">CSF 2.0: Detect (DE), Respond (RS), Recover (RC)</span>
+  </div>
+  <div class="journey-bar journey-bar--alert" role="img" aria-label="Detect, Respond &amp; Recover: NIST CSF 2.0 functions Detect (DE), Respond (RS), Recover (RC)"><span class="journey-seg" title="Govern (GV)"></span><span class="journey-seg" title="Identify (ID)"></span><span class="journey-seg" title="Protect (PR)"></span><span class="journey-seg is-current" title="Detect (DE)"></span><span class="journey-seg is-current" title="Respond (RS)"></span><span class="journey-seg is-current" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Incident Response Playbook</h1>
+        </div>
+        <section class="printable-card-panel" aria-label="Print-ready First-Hour Incident Response One-Pager">
+  <a class="printable-card-thumb" href="../printables/first-hour-incident-response.pdf"><img src="../printables/first-hour-incident-response.png" alt="Preview of the print-ready First-Hour Incident Response One-Pager" loading="lazy"></a>
+  <div class="printable-card-info">
+    <h2>Print-ready First-Hour Incident Response One-Pager</h2>
+    <p>Print or download a one-page desk reference with the SEV-1 to SEV-4 matrix, minutes 0 to 60 checklist, isolation and evidence rules, external escalation contacts, and ransom demand guidance.</p>
+    <div class="printable-card-actions">
+      <a class="btn btn-primary" href="../printables/first-hour-incident-response.pdf">Download print-ready PDF</a>
+      <a class="btn btn-secondary" href="../printables/first-hour-incident-response.html">Open printable layout (HTML)</a>
+    </div>
+  </div>
+</section>
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#severity-matrix-sev-1-to-sev-4">Severity Matrix (SEV-1 to SEV-4)</a></li>
+<li><a class="page-toc-link" href="#first-hour-checklist-minutes-0-to-60">First-Hour Checklist (Minutes 0 to 60)</a></li>
+<li><a class="page-toc-link" href="#incident-response-workflow-detect-to-improve">Incident Response Workflow (Detect to Improve)</a></li>
+<li><a class="page-toc-link" href="#evidence-preservation-and-chain-of-custody">Evidence Preservation and Chain of Custody</a></li>
+<li><a class="page-toc-link" href="#decision-trees">Decision Trees</a></li>
+<li><a class="page-toc-link" href="#notification-and-legal-review">Notification and Legal Review</a></li>
+<li><a class="page-toc-link" href="#ransom-demand-handling">Ransom Demand Handling</a></li>
+<li><a class="page-toc-link" href="#related-kit-resources">Related Kit Resources</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>This playbook gives <code>[District name]</code> a calm, repeatable operating guide for the critical first hour and full lifecycle of a cybersecurity incident. It is structured around <strong>NIST CSF 2.0</strong> and <strong>NIST SP 800-61 Rev. 3</strong> (<em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile</em>) and uses practical K-12 operational defaults labeled <strong>Kit default (set locally)</strong>.</p>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Not legal advice:</strong> Legal notification timelines, FERPA interpretations, state data breach rules, cyber insurance notice obligations, and law enforcement disclosures vary by state and contract. Confirm every external legal determination and notice with <code>[District name]</code> legal counsel.</p>
+</div>
+</div>
+<h2 id="severity-matrix-sev-1-to-sev-4">Severity Matrix (SEV-1 to SEV-4)<a class="heading-anchor" href="#severity-matrix-sev-1-to-sev-4" aria-label="Link to section: Severity Matrix (SEV-1 to SEV-4)">#</a></h2>
+<p>Assign an initial severity level during the first 15 minutes so everyone shares the same urgency, escalation path, and decision authority. Re-evaluate severity whenever new forensic or operational facts emerge. All thresholds below are <strong>Kit default (set locally)</strong>.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Severity</th>
+<th scope="col" style="text-align:left">Criteria and K-12 Examples</th>
+<th scope="col" style="text-align:left">Who Is Notified Immediately</th>
+<th scope="col" style="text-align:left">Decision Authority</th>
+<th scope="col" style="text-align:left">Target Update Cadence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>SEV-1 (Critical)</strong></td>
+<td style="text-align:left">Active ransomware or destructive malware; compromised domain controller, identity provider (IdP), or global admin account; confirmed exfiltration or public exposure of student or staff PII; districtwide outage affecting instruction, payroll, phones, or building safety systems.</td>
+<td style="text-align:left">CIO / IT Director, Cybersecurity Lead, Superintendent / Cabinet, Legal / Data Privacy Officer, Communications / PIO, Finance / Operations, Building Principals (as ops impacted), Cyber Insurance 24/7 hotline, MS-ISAC, CISA, FBI / local law enforcement.</td>
+<td style="text-align:left"><strong>Superintendent</strong> for school closures, public statements, and ransom policy; <strong>CIO / IT Director</strong> for emergency isolation and recovery sequencing; <strong>Legal Counsel</strong> for privilege and statutory notices.</td>
+<td style="text-align:left">Every 60 minutes (command bridge)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SEV-2 (High)</strong></td>
+<td style="text-align:left">Compromised privileged staff account or multi-user phishing compromise; actively exploited vulnerability on a public-facing district server; verified third-party edtech SaaS breach notification affecting <code>[District name]</code> student or staff data; localized outage of one core district system.</td>
+<td style="text-align:left">CIO / IT Director, Cybersecurity Lead, Legal / Data Privacy Officer, Superintendent (or Cabinet designee), Communications / PIO (standby), Cyber Insurance notice check, MS-ISAC.</td>
+<td style="text-align:left"><strong>CIO / IT Director</strong> and <strong>Cybersecurity Lead</strong> for containment and technical escalation; <strong>Legal / Data Privacy Officer</strong> for vendor and privacy assessment.</td>
+<td style="text-align:left">Every 2 to 4 hours</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SEV-3 (Medium)</strong></td>
+<td style="text-align:left">Single non-privileged staff or student account takeover contained quickly with no broad lateral movement; isolated malware detected and quarantined on one endpoint; misconfigured internal share discovered before confirmed external exposure.</td>
+<td style="text-align:left">Cybersecurity Lead, IT Operations Lead, affected building principal or department supervisor (as needed), Data Privacy Officer if PII access is suspected.</td>
+<td style="text-align:left"><strong>Cybersecurity Lead</strong> or <strong>IT Operations Lead</strong>.</td>
+<td style="text-align:left">Daily until closed</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SEV-4 (Low)</strong></td>
+<td style="text-align:left">Unsuccessful phishing campaign blocked or reported without credential entry; routine port scanning or blocked brute-force attempts; minor acceptable-use issue with no unauthorized data or system access.</td>
+<td style="text-align:left">IT Security / Help Desk ticket queue; logged for weekly security trend review.</td>
+<td style="text-align:left"><strong>IT Security / Help Desk Analyst</strong>.</td>
+<td style="text-align:left">Weekly summary</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Severity escalation rule (Kit default, set locally):</strong> When in doubt between two severity levels during the first 30 minutes, classify at the <strong>higher</strong> severity until facts allow a documented downgrade.</p>
+</div>
+</div>
+<h2 id="first-hour-checklist-minutes-0-to-60">First-Hour Checklist (Minutes 0 to 60)<a class="heading-anchor" href="#first-hour-checklist-minutes-0-to-60" aria-label="Link to section: First-Hour Checklist (Minutes 0 to 60)">#</a></h2>
+<p>Print and keep the companion <a href="../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> in an offline physical binder alongside your printed <a href="../templates/contact-roster.csv">Contact Roster</a>.</p>
+<h3 id="minutes-0-to-15-verify-classify-and-open-command">Minutes 0 to 15: Verify, Classify, and Open Command<a class="heading-anchor" href="#minutes-0-to-15-verify-classify-and-open-command" aria-label="Link to section: Minutes 0 to 15: Verify, Classify, and Open Command">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Verify the signal:</strong> Confirm the alert using a second independent source (endpoint detection console, IdP sign-in logs, firewall logs, or direct phone call to the reporting user) to distinguish a security event from a routine outage or false positive.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Assign initial severity (SEV-1 to SEV-4):</strong> Use the matrix above and record the time of declaration.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Name Incident Commander and Scribe:</strong> Typically CIO / IT Director (or Cybersecurity Lead until CIO joins) as Technical Incident Commander, plus a dedicated Scribe who opens <a href="../templates/incident-log.csv">templates/incident-log.csv</a> using consistent timestamps (UTC or local time with time zone).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Switch to out-of-band communications:</strong> If district email, chat, or the identity provider may be compromised, move command coordination immediately to <code>[Out-of-band bridge / phone line]</code> or an approved out-of-band messaging channel. Assume an attacker inside email or chat can read messages sent there.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Freeze destructive changes:</strong> Direct IT staff <strong>not</strong> to reboot affected servers, reimage laptops, or delete compromised mailboxes before volatile evidence and logs are captured.</span></li>
+</ul>
+<h3 id="minutes-15-to-30-contain-and-preserve-evidence">Minutes 15 to 30: Contain and Preserve Evidence<a class="heading-anchor" href="#minutes-15-to-30-contain-and-preserve-evidence" aria-label="Link to section: Minutes 15 to 30: Contain and Preserve Evidence">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Contain active spread:</strong> Network-isolate affected endpoints, disable compromised accounts, revoke active SSO/OAuth sessions and refresh tokens, block malicious sender domains or C2 indicators, and inspect inbox forwarding/delegation rules.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Preserve volatile state and high-value logs:</strong> Capture memory/process state if tooling permits, and export or snapshot IdP sign-in logs, cloud audit logs, EDR telemetry, DNS/firewall logs, and affected server logs before log rotation overwrites them.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Protect backups immediately:</strong> Verify that offline, air-gapped, or immutable backups remain intact and disconnected from any potentially compromised administrative credentials.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Deliver first verified executive brief:</strong> Brief the Superintendent and Legal / Data Privacy Officer using verified facts only. Clearly separate confirmed findings from open questions.</span></li>
+</ul>
+<h3 id="minutes-30-to-60-escalate-externally-and-stabilize-operations">Minutes 30 to 60: Escalate Externally and Stabilize Operations<a class="heading-anchor" href="#minutes-30-to-60-escalate-externally-and-stabilize-operations" aria-label="Link to section: Minutes 30 to 60: Escalate Externally and Stabilize Operations">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Engage cyber insurance early:</strong> For SEV-1 or potential SEV-2 incidents, call <code>[Cyber insurer 24/7 hotline]</code> to preserve coverage and request pre-approved breach counsel and a panel incident response (IR) firm before signing outside vendor contracts.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Notify public-sector cybersecurity partners:</strong> Report SEV-1 or confirmed intrusion indicators to MS-ISAC, CISA (<a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and local law enforcement / FBI IC3 (<a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) as advised by leadership and counsel.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Prepare a holding statement:</strong> Communications / PIO drafts a brief, accurate holding statement from <a href="../templates/comms-templates.html">templates/comms-templates.md</a>, reviewed by CIO and Legal before release. Never speculate about root cause or promise &quot;no data was taken&quot; before forensics finish.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Check school and business operations:</strong> Coordinate with Building Principals (phones, PA/bells, doors, paper attendance) and Finance / Operations (payroll, banking fraud alerts, transportation, nutrition).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Lock the command cadence:</strong> Schedule the next cross-functional briefing (60 minutes for SEV-1) and assign owners for open technical, legal, and operational questions.</span></li>
+</ul>
+<h2 id="incident-response-workflow-detect-to-improve">Incident Response Workflow (Detect to Improve)<a class="heading-anchor" href="#incident-response-workflow-detect-to-improve" aria-label="Link to section: Incident Response Workflow (Detect to Improve)">#</a></h2>
+<p>This workflow aligns active operational steps (Detect, Analyze, Contain, Eradicate, Recover, Improve) to the NIST CSF 2.0 Functions and Categories used in NIST SP 800-61 Rev. 3.</p>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart TD
+    D[&quot;1. DETECT (DE.CM, DE.AE)&lt;br/&gt;Alert, user report, or vendor notice.&lt;br/&gt;Verify adverse event from second source.&quot;]
+    A[&quot;2. ANALYZE &amp; TRIAGE (RS.MA, RS.AN)&lt;br/&gt;Confirm incident, assign SEV-1 to SEV-4,&lt;br/&gt;open incident log, move out-of-band.&quot;]
+    C[&quot;3. CONTAIN &amp; PRESERVE (RS.MI, RS.AN)&lt;br/&gt;Isolate hosts/VLANs, revoke sessions,&lt;br/&gt;preserve logs &amp; volatile evidence,&lt;br/&gt;verify immutable backups.&quot;]
+    ESC[&quot;PARALLEL: COORDINATE &amp; COMMUNICATE&lt;br/&gt;(RS.CO, RC.CO)&lt;br/&gt;Brief Superintendent, Legal, Insurer,&lt;br/&gt;MS-ISAC, CISA, Law Enforcement, PIO.&quot;]
+    E[&quot;4. ERADICATE (RS.MI)&lt;br/&gt;Remove malware, rogue accounts, mailbox&lt;br/&gt;rules, web shells; patch root cause;&lt;br/&gt;rotate compromised credentials.&quot;]
+    R[&quot;5. RECOVER (RC.RP, RC.CO)&lt;br/&gt;Rebuild clean systems, restore verified&lt;br/&gt;backups, monitor closely, stage return&lt;br/&gt;of SIS, payroll, and school services.&quot;]
+    I[&quot;6. IMPROVE (ID.IM)&lt;br/&gt;Blameless hotwash, AAR &amp; Improvement Plan,&lt;br/&gt;update playbook, file evidence for&lt;br/&gt;CoSN CCRE Cybersecurity Rubric.&quot;]
+
+    D --&gt; A
+    A --&gt; C
+    A -.-&gt; ESC
+    C -.-&gt; ESC
+    C --&gt; E
+    E --&gt; R
+    R -.-&gt; ESC
+    R --&gt; I
+
+    classDef detect fill:#0E7490,stroke:#0B5D73,color:#FFFFFF
+    classDef contain fill:#C2410C,stroke:#9A3412,color:#FFFFFF
+    classDef core fill:#0B1F3A,stroke:#071529,color:#FFFFFF
+    classDef improve fill:#166534,stroke:#14532D,color:#FFFFFF
+    class D,R detect
+    class C contain
+    class A,E,ESC core
+    class I improve</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> A vertical six-step incident response flowchart with a parallel coordination branch. Step 1 Detect (DE.CM, DE.AE) verifies an alert, user report, or vendor notice. Step 2 Analyze and Triage (RS.MA, RS.AN) confirms an incident, assigns SEV-1 to SEV-4, opens the incident log, and moves to out-of-band channels. Step 3 Contain and Preserve (RS.MI, RS.AN) isolates hosts, revokes sessions, preserves evidence, and verifies immutable backups. Step 4 Eradicate (RS.MI) removes persistence, patches root cause, and rotates credentials. Step 5 Recover (RC.RP, RC.CO) rebuilds clean systems, restores verified backups, and stages school services back online. Step 6 Improve (ID.IM) runs a blameless hotwash, produces an after-action report and improvement plan, and files evidence for the CoSN CCRE Cybersecurity Rubric. A parallel Coordinate and Communicate box (RS.CO, RC.CO) runs alongside Analyze, Contain, and Recover to brief the Superintendent, Legal, Cyber Insurer, MS-ISAC, CISA, Law Enforcement, and PIO.</figcaption>
+</figure>
+<h2 id="evidence-preservation-and-chain-of-custody">Evidence Preservation and Chain of Custody<a class="heading-anchor" href="#evidence-preservation-and-chain-of-custody" aria-label="Link to section: Evidence Preservation and Chain of Custody">#</a></h2>
+<p>Poor handling during the first hour can erase the only proof showing whether student or staff data was accessed. Preserving evidence protects forensic accuracy, cyber insurance reimbursement, statutory breach determinations, and potential law enforcement investigations.</p>
+<h3 id="practical-preservation-rules">Practical Preservation Rules<a class="heading-anchor" href="#practical-preservation-rules" aria-label="Link to section: Practical Preservation Rules">#</a></h3>
+<ol>
+<li><strong>Prefer network isolation over powering off:</strong> Unplugging or powering off an infected system destroys volatile RAM (where fileless payloads, encryption keys, or active command sessions may live). Use EDR network containment or disconnect the network cable / disable the switch port while leaving power on unless an IR specialist or immediate active encryption demands power-off.</li>
+<li><strong>Export cloud and identity logs immediately:</strong> Many default cloud, IdP, email, and firewall retention windows are short (7 to 30 days) or roll over rapidly under attack. Export audit logs, sign-in logs, OAuth app grants, inbox rule changes, and VPN/firewall logs to a clean, read-only storage location.</li>
+<li><strong>Never alter original artifacts:</strong> Work from forensic copies whenever inspecting disk images, suspicious email headers (<code>.eml</code> / <code>.msg</code>), ransom notes, or server logs.</li>
+<li><strong>Capture screenshots and exact timestamps:</strong> Screenshot ransom notes, suspicious admin portal changes, and error banners with a visible clock or log entry. Record exact time zone (UTC preferred for technical artifacts).</li>
+<li><strong>Preserve physical and digital chain of custody:</strong> For every piece of evidence collected, log the following fields in <a href="../templates/incident-log.csv">templates/incident-log.csv</a> or an attached evidence sheet:<ul>
+<li>Unique artifact ID (for example, <code>EV-001</code>)</li>
+<li>Description of source system, account, or file</li>
+<li>Exact date and time collected (with time zone)</li>
+<li>Name and role of the person who collected it</li>
+<li>Cryptographic hash (such as SHA-256), when generated</li>
+<li>Secure storage location (encrypted drive, restricted cloud vault, or locked cabinet)</li>
+<li>Every custody transfer (date, time, released by, received by, purpose)</li>
+</ul>
+</li>
+</ol>
+<h2 id="decision-trees">Decision Trees<a class="heading-anchor" href="#decision-trees" aria-label="Link to section: Decision Trees">#</a></h2>
+<p>Use these three decision trees during real triage and tabletop exercises to avoid hesitation on high-stakes calls.</p>
+<h3 id="decision-tree-1-is-this-a-cybersecurity-incident">Decision Tree 1: Is This a Cybersecurity Incident?<a class="heading-anchor" href="#decision-tree-1-is-this-a-cybersecurity-incident" aria-label="Link to section: Decision Tree 1: Is This a Cybersecurity Incident?">#</a></h3>
+<p>NIST SP 800-61 Rev. 3 distinguishes an <strong>event</strong> (any observable occurrence on computing assets), an <strong>adverse event</strong> (an event with negative consequences from any cause), and a <strong>cybersecurity incident</strong> (an adverse cybersecurity event that violates or threatens confidentiality, integrity, or availability and requires formal response).</p>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart TD
+    Q1{&quot;1. Observable anomaly or&lt;br/&gt;external report received?&quot;}
+    Q2{&quot;2. Confirmed via second&lt;br/&gt;source (logs, console, user)?&quot;}
+    Q3{&quot;3. Caused by benign outage,&lt;br/&gt;hardware failure, or planned change?&quot;}
+    Q4{&quot;4. Unauthorized access, malware,&lt;br/&gt;data exposure, or security control bypass?&quot;}
+    FP[&quot;Close as false positive /&lt;br/&gt;routine event; log in ticket queue.&quot;]
+    OPS[&quot;Handle via standard IT&lt;br/&gt;outage / change process.&lt;br/&gt;Monitor for security signs.&quot;]
+    SEV4[&quot;Classify SEV-4 (Low)&lt;br/&gt;Log, tune detections,&lt;br/&gt;review weekly.&quot;]
+    INC[&quot;DECLARE CYBERSECURITY INCIDENT&lt;br/&gt;(SEV-1, SEV-2, or SEV-3)&lt;br/&gt;Open incident-log.csv &amp;&lt;br/&gt;start First-Hour Checklist.&quot;]
+
+    Q1 --&gt;|Yes| Q2
+    Q2 --&gt;|No / False alert| FP
+    Q2 --&gt;|Yes| Q3
+    Q3 --&gt;|Yes, confirmed benign| OPS
+    Q3 --&gt;|No or Uncertain| Q4
+    Q4 --&gt;|No, blocked attempt only| SEV4
+    Q4 --&gt;|Yes or Suspected| INC
+
+    classDef decision fill:#EDF2F8,stroke:#0B1F3A,color:#0B1F3A
+    classDef alert fill:#C2410C,stroke:#9A3412,color:#FFFFFF
+    classDef ok fill:#ECFEFF,stroke:#0E7490,color:#0B1F3A
+    class Q1,Q2,Q3,Q4 decision
+    class INC alert
+    class FP,OPS,SEV4 ok</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> Decision tree for determining whether an alert is a cybersecurity incident. Question 1 asks if an observable anomaly or report was received. Question 2 checks confirmation from a second source; if unconfirmed or false, close as a false positive. Question 3 checks if it was caused by a benign outage, hardware failure, or planned change; if confirmed benign, handle through normal IT outage procedures. Question 4 asks if unauthorized access, malware, data exposure, or security control bypass occurred or is suspected; if blocked with no impact, classify as SEV-4 Low, and if yes or suspected, declare a cybersecurity incident (SEV-1, SEV-2, or SEV-3), open the incident log, and start the First-Hour Checklist.</figcaption>
+</figure>
+<h3 id="decision-tree-2-do-we-take-systems-offline">Decision Tree 2: Do We Take Systems Offline?<a class="heading-anchor" href="#decision-tree-2-do-we-take-systems-offline" aria-label="Link to section: Decision Tree 2: Do We Take Systems Offline?">#</a></h3>
+<p>Taking systems offline can stop ransomware or data theft within minutes, but cutting connectivity blindly can disrupt 911 calling, door access, HVAC, or school dismissal. Weigh active spread against life-safety dependencies.</p>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart TD
+    S1{&quot;1. Is active lateral spread,&lt;br/&gt;encryption, or ongoing data&lt;br/&gt;exfiltration occurring?&quot;}
+    S2{&quot;2. Can we isolate ONLY the&lt;br/&gt;affected hosts, VLANs, accounts,&lt;br/&gt;or public service?&quot;}
+    S3{&quot;3. Do affected systems support&lt;br/&gt;life-safety (911 phones, bells/PA,&lt;br/&gt;door locks, fire/security)?&quot;}
+    MON[&quot;Do NOT take core systems offline.&lt;br/&gt;Preserve logs, monitor closely,&lt;br/&gt;and patch or contain targeted issue.&quot;]
+    SURG[&quot;SURGICAL ISOLATION&lt;br/&gt;Quarantine specific hosts/VLANs,&lt;br/&gt;revoke tokens, block egress.&lt;br/&gt;Keep unaffected schools online.&quot;]
+    SAFE[&quot;COORDINATE LIFE-SAFETY FIRST&lt;br/&gt;Confirm analog/cell 911 backup and&lt;br/&gt;manual door/PA procedures with&lt;br/&gt;Facilities &amp; Superintendent, THEN isolate.&quot;]
+    BROAD[&quot;EMERGENCY SEGMENT / INTERNET CUT&lt;br/&gt;CIO &amp; Superintendent approve broad&lt;br/&gt;disconnect; preserve volatile state;&lt;br/&gt;switch schools to offline continuity.&quot;]
+
+    S1 --&gt;|No / Contained| MON
+    S1 --&gt;|Yes or Uncontrolled| S2
+    S2 --&gt;|Yes| SURG
+    S2 --&gt;|No, spread is broad| S3
+    S3 --&gt;|Yes| SAFE
+    S3 --&gt;|No / Backups verified| BROAD
+    SAFE --&gt; BROAD
+
+    classDef decision fill:#EDF2F8,stroke:#0B1F3A,color:#0B1F3A
+    classDef alert fill:#C2410C,stroke:#9A3412,color:#FFFFFF
+    classDef teal fill:#0E7490,stroke:#0B5D73,color:#FFFFFF
+    class S1,S2,S3 decision
+    class BROAD,SAFE alert
+    class MON,SURG teal</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> Decision tree for deciding whether to take systems offline. Question 1 asks if active lateral spread, encryption, or ongoing exfiltration is occurring; if not, preserve logs and avoid taking core systems offline. If yes, Question 2 asks if surgical isolation of specific hosts, VLANs, accounts, or a single public service is sufficient; if yes, perform surgical isolation while keeping unaffected schools online. If spread is broad, Question 3 checks whether life-safety systems (911 phones, bells/PA, door locks, fire/security) depend on the network; if yes, verify analog or cellular backups and manual procedures with Facilities and the Superintendent first, then execute an emergency segment or internet cut approved by the CIO and Superintendent.</figcaption>
+</figure>
+<h3 id="decision-tree-3-when-to-call-outside-help">Decision Tree 3: When to Call Outside Help<a class="heading-anchor" href="#decision-tree-3-when-to-call-outside-help" aria-label="Link to section: Decision Tree 3: When to Call Outside Help">#</a></h3>
+<p>External partners are most helpful when contacted early, before critical logs roll over or insurance notice deadlines pass.</p>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart TD
+    E1{&quot;1. Is this SEV-1, suspected&lt;br/&gt;student/staff PII exposure, or&lt;br/&gt;beyond internal IT capacity?&quot;}
+    E2[&quot;STEP A: CYBER INSURER &amp; COUNSEL&lt;br/&gt;Call cyber insurer 24/7 hotline first.&lt;br/&gt;Engage panel breach counsel &amp;&lt;br/&gt;panel IR firm under legal direction.&quot;]
+    E3{&quot;2. Active intrusion, ransomware,&lt;br/&gt;nationwide/zero-day exploit, or&lt;br/&gt;extortion demand?&quot;}
+    E4[&quot;STEP B: PUBLIC CYBER &amp; LAW ENFORCEMENT&lt;br/&gt;Report to MS-ISAC and CISA (cisa.gov/report).&lt;br/&gt;File FBI IC3 (ic3.gov) &amp; contact FBI field&lt;br/&gt;office / local police with counsel.&quot;]
+    E5{&quot;3. Multi-jurisdiction impact or&lt;br/&gt;need surge / regional coordination?&quot;}
+    E6[&quot;STEP C: STATE &amp; LOCAL PARTNERS&lt;br/&gt;Notify state CISO / state IT agency,&lt;br/&gt;city/county IT peers, and request state&lt;br/&gt;emergency/National Guard channels if needed.&quot;]
+    INT[&quot;Handle internally with Cybersecurity Lead.&lt;br/&gt;Still share IOCs with MS-ISAC voluntarily&lt;br/&gt;to help protect peer school districts.&quot;]
+
+    E1 --&gt;|No - SEV-3/SEV-4 contained| INT
+    E1 --&gt;|Yes - SEV-1 or High SEV-2| E2
+    E2 --&gt; E3
+    E3 --&gt;|Yes| E4
+    E3 --&gt;|No, isolated vendor or internal issue| E5
+    E4 --&gt; E5
+    E5 --&gt;|Yes| E6
+    E5 --&gt;|No| DONE[&quot;Maintain insurer, counsel, and&lt;br/&gt;command cadence through recovery.&quot;]
+    E6 --&gt; DONE
+
+    classDef decision fill:#EDF2F8,stroke:#0B1F3A,color:#0B1F3A
+    classDef navy fill:#0B1F3A,stroke:#071529,color:#FFFFFF
+    classDef alert fill:#C2410C,stroke:#9A3412,color:#FFFFFF
+    classDef teal fill:#0E7490,stroke:#0B5D73,color:#FFFFFF
+    class E1,E3,E5 decision
+    class E2,E4 alert
+    class E6 navy
+    class INT,DONE teal</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> Decision tree for engaging outside help. Question 1 checks whether the incident is SEV-1, involves suspected student or staff PII exposure, or exceeds internal IT capacity; if not, handle internally and optionally share indicators with MS-ISAC. If yes, Step A calls the cyber insurer 24/7 hotline first to engage panel breach counsel and a panel incident response firm under legal direction. Question 2 checks for active intrusion, ransomware, zero-day exploitation, or extortion; if yes, Step B reports to MS-ISAC, CISA (cisa.gov/report), FBI IC3 (ic3.gov), and local law enforcement or the FBI field office with counsel. Question 3 checks for multi-jurisdiction impact or surge needs; if yes, Step C notifies the state CISO or state IT agency, city and county IT peers, and state emergency channels as applicable.</figcaption>
+</figure>
+<h2 id="notification-and-legal-review">Notification and Legal Review<a class="heading-anchor" href="#notification-and-legal-review" aria-label="Link to section: Notification and Legal Review">#</a></h2>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Not legal advice:</strong> This section is an operational checklist only. Never interpret statutory definitions of a &quot;security breach&quot; or send formal legal breach notices without <code>[District name]</code> legal counsel and breach counsel (where engaged via cyber insurance).</p>
+</div>
+</div>
+<p>Before sending external notifications or characterizing an event publicly:</p>
+<ol>
+<li><strong>Preserve precise terminology:</strong> Until forensics and legal counsel confirm unauthorized acquisition or access to regulated data, describe the event accurately as a &quot;cybersecurity incident&quot; or &quot;network disruption,&quot; not a &quot;confirmed data breach.&quot;</li>
+<li><strong>Review federal, state, and local requirements with counsel:</strong> Confirm applicable obligations under state data breach notification laws, state student data privacy statutes, FERPA (education records), state education agency reporting rules, and local board policies.</li>
+<li><strong>Check contractual and insurance deadlines:</strong> Many cyber insurance policies require prompt notice of suspected incidents (sometimes within 24 to 72 hours), and third-party vendor Data Privacy Agreements (DPAs) specify how quickly a vendor must notify the district and cooperate in an investigation.</li>
+<li><strong>Coordinate law enforcement delay considerations:</strong> In some states, law enforcement may request a temporary delay in public breach notification if immediate disclosure would impede an active criminal investigation. Legal counsel must document any such request in writing.</li>
+<li><strong>Coordinate one message across audiences:</strong> Use <a href="../templates/comms-templates.html">templates/comms-templates.md</a> so staff, families, the school board, and local media receive consistent, verified updates on a predictable schedule.</li>
+</ol>
+<h2 id="ransom-demand-handling">Ransom Demand Handling<a class="heading-anchor" href="#ransom-demand-handling" aria-label="Link to section: Ransom Demand Handling">#</a></h2>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Critical guidance on ransom demands:</strong> Both the <strong>FBI</strong> and <strong>CISA</strong> strongly discourage paying a ransom. Paying a ransom does not guarantee that encrypted files will be safely decrypted, does not guarantee that stolen student or staff data will actually be deleted, does not prevent future attacks, and encourages further criminal targeting of school districts.</p>
+</div>
+</div>
+<p>If a threat actor leaves a ransom note, contacts district leadership, or threatens to leak stolen data:</p>
+<ol>
+<li><strong>Do not reply or negotiate independently:</strong> No IT staff member, administrator, or board member should message the threat actor or open a negotiation chat without explicit authorization from the Superintendent, Legal Counsel, Cyber Insurer, and Law Enforcement.</li>
+<li><strong>Preserve the demand as evidence:</strong> Save full copies and screenshots of the ransom note, extortion emails, phone voicemails, leak-site references, and payment addresses, logging each item in your chain of custody.</li>
+<li><strong>Convene the decision group immediately:</strong> Any policy or response decision involving a ransom demand rests jointly with <strong>district executive leadership (Superintendent and Board leadership as required by policy), legal counsel, the cyber insurance carrier (and panel breach counsel/negotiators where applicable), and law enforcement (FBI and local police)</strong>.</li>
+<li><strong>Consult official federal resources:</strong> Follow the joint <a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener">CISA/MS-ISAC #StopRansomware Ransomware Guide<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, report the incident to <a href="https://www.cisa.gov/report" rel="noopener">CISA<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> and the <a href="https://www.ic3.gov/" rel="noopener">FBI Internet Crime Complaint Center (IC3)<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, and ask law enforcement whether a verified decryptor already exists for the ransomware variant before taking recovery shortcuts.</li>
+<li><strong>Prioritize clean backup recovery:</strong> Focus technical energy on validating offline/immutable backups, rebuilding clean infrastructure, and verifying that attacker persistence is fully removed before restoring services.</li>
+</ol>
+<h2 id="related-kit-resources">Related Kit Resources<a class="heading-anchor" href="#related-kit-resources" aria-label="Link to section: Related Kit Resources">#</a></h2>
+<ul>
+<li><a href="../printables/first-hour-incident-response.html">First-Hour Incident Response One-Pager (Printable HTML)</a> | <a href="../printables/first-hour-incident-response.pdf">PDF</a></li>
+<li><a href="role-cards.html">Role Cards and First-60-Minute Checklists</a></li>
+<li><a href="multi-agency-coordination.html">Multi-Agency Coordination Guide</a></li>
+<li><a href="scenarios/index.html">Tabletop Scenarios Hub</a></li>
+<li><a href="../templates/incident-log.csv">Incident Log CSV</a></li>
+<li><a href="../templates/comms-templates.html">Communications Templates</a></li>
+<li><a href="../templates/after-action-report.html">After-Action Report Template</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="standards-alignment.html"><span class="pager-dir">Previous</span><span class="pager-title">Standards alignment</span></a>
+<a class="pager-link pager-link--next" href="role-cards.html"><span class="pager-dir">Next</span><span class="pager-title">Role cards</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      fontSize: "15px",
+      primaryColor: "#EDF2F8",
+      primaryTextColor: "#0F172A",
+      primaryBorderColor: "#0B1F3A",
+      secondaryColor: "#ECFEFF",
+      secondaryTextColor: "#0F172A",
+      secondaryBorderColor: "#0E7490",
+      tertiaryColor: "#FFF7ED",
+      tertiaryTextColor: "#0F172A",
+      tertiaryBorderColor: "#C2410C",
+      lineColor: "#475569",
+      textColor: "#0F172A",
+      mainBkg: "#FFFFFF",
+      nodeBorder: "#0B1F3A",
+      clusterBkg: "#F8FAFC",
+      clusterBorder: "#CBD5E1",
+      edgeLabelBackground: "#FFFFFF"
+    },
+    flowchart: { useMaxWidth: true }
+  });
+}
+</script>
+</body>
+</html>

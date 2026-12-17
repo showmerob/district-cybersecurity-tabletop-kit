@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario 04: Public Server Zero-Day | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Scenario 04: Public Server Zero-Day - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../../index.html">
+        <img class="site-brand-icon" src="../../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="index.html">Scenarios</a>
+        <a class="header-link" href="../role-cards.html">Role Cards</a>
+        <a class="header-link" href="../standards-alignment.html">Standards</a>
+        <a class="header-link" href="../using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="04-public-server-zero-day.html" aria-current="page">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="04-public-server-zero-day.html" aria-current="page">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="index.html">Tabletop exercises</a></li><li aria-current="page"><span>04: Public server zero-day</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--alert">Scenario 04: 60 to 90 min</span>
+    <span class="journey-step-label">CSF 2.0: Identify (ID), Protect (PR), Detect (DE), Respond (RS)</span>
+  </div>
+  <div class="journey-bar journey-bar--alert" role="img" aria-label="Scenario 04: 60 to 90 min: NIST CSF 2.0 functions Identify (ID), Protect (PR), Detect (DE), Respond (RS)"><span class="journey-seg" title="Govern (GV)"></span><span class="journey-seg is-current" title="Identify (ID)"></span><span class="journey-seg is-current" title="Protect (PR)"></span><span class="journey-seg is-current" title="Detect (DE)"></span><span class="journey-seg is-current" title="Respond (RS)"></span><span class="journey-seg" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Scenario 04: Public Server Zero-Day</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#exercise-objectives-mapped-to-nist-csf-2-0">Exercise Objectives (Mapped to NIST CSF 2.0)</a></li>
+<li><a class="page-toc-link" href="#participant-roster-by-role">Participant Roster by Role</a></li>
+<li><a class="page-toc-link" href="#setup-and-materials">Setup and Materials</a></li>
+<li><a class="page-toc-link" href="#timed-injects">Timed Injects</a></li>
+<li><a class="page-toc-link" href="#hotwash-debrief-questions">Hotwash Debrief Questions</a></li>
+<li><a class="page-toc-link" href="#linked-templates">Linked Templates</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p><strong>Duration:</strong> 60 to 90 minutes (5 core injects plus optional <code>T+75</code> inject)<br><strong>Scenario Summary:</strong> CISA and MS-ISAC issue an urgent advisory for a critical, actively exploited zero-day vulnerability in a widely used public-facing web server software product that <code>[District name]</code> runs to host its public web portal and external staff file-transfer gateway. Emergency patching, rapid asset inventory, threat hunting for web shells, and containment of possible compromise must happen in parallel.</p>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Facilitator note:</strong> Public-facing edge devices and web servers are often exploited within hours of vulnerability disclosure (and sometimes before a patch is released). This scenario tests asset visibility (<code>ID.AM</code>), emergency change authority (<code>PR.PS</code>), threat hunting (<code>DE.CM</code>, <code>DE.AE</code>), and disciplined containment (<code>RS.MI</code>).</p>
+</div>
+</div>
+<h2 id="exercise-objectives-mapped-to-nist-csf-2-0">Exercise Objectives (Mapped to NIST CSF 2.0)<a class="heading-anchor" href="#exercise-objectives-mapped-to-nist-csf-2-0" aria-label="Link to section: Exercise Objectives (Mapped to NIST CSF 2.0)">#</a></h2>
+<ol>
+<li><strong>Rapidly inventory internet-facing assets (<code>ID.AM</code>, <code>ID.RA</code>):</strong> Identify every district-managed and externally hosted server running the vulnerable web server product within minutes, including legacy or forgotten appliances.</li>
+<li><strong>Execute emergency patching or temporary isolation (<code>PR.PS</code>, <code>RS.MI</code>):</strong> Decide whether to apply an emergency vendor patch immediately, apply interim mitigations, or take public-facing servers offline while checking operational impacts.</li>
+<li><strong>Hunt for prior exploitation before and after patching (<code>DE.CM</code>, <code>DE.AE</code>, <code>RS.AN</code>):</strong> Remember that patching a zero-day <strong>does not</strong> remove an attacker who already dropped a web shell or stole service credentials before the patch was applied.</li>
+<li><strong>Coordinate evidence preservation, external reporting, and communications (<code>RS.CO</code>, <code>RC.RP</code>):</strong> Preserve server logs and disk snapshots, coordinate with MS-ISAC/CISA/insurer if compromise is detected, and communicate cleanly if public district web services go offline temporarily.</li>
+<li><strong>Feed vulnerability management gaps into improvement (<code>ID.IM</code>):</strong> Document external attack-surface tracking, emergency maintenance authority, and DMZ segmentation improvements as CoSN CCRE evidence.</li>
+</ol>
+<h2 id="participant-roster-by-role">Participant Roster by Role<a class="heading-anchor" href="#participant-roster-by-role" aria-label="Link to section: Participant Roster by Role">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Role</th>
+<th scope="col" style="text-align:left">Recommended Participation</th>
+<th scope="col" style="text-align:left">Focus During This Exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>CIO / IT Director</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Technical Incident Commander, emergency downtime/patching authority, Cabinet notification, external coordination.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Cybersecurity Lead</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Advisory triage, IOC hunting, web shell detection, forensic snapshot preservation, MS-ISAC/CISA reporting.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Systems / Network / Web Administrators</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Asset inventory, firewall/WAF rules, patching, DMZ egress inspection, clean rebuild if needed.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Communications / PIO</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Public website/portal downtime notice, parent/community updates via backup channels.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Legal / Data Privacy Officer</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Assessing exposure if files or databases behind the web server were accessed; insurer/counsel trigger.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Superintendent / Cabinet</strong></td>
+<td style="text-align:left">Recommended</td>
+<td style="text-align:left">Approving unscheduled daytime downtime of public-facing portals or external staff access.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>External Partners (Optional)</strong></td>
+<td style="text-align:left">Recommended for joint drills</td>
+<td style="text-align:left">City/county IT, state CISO/IT agency, or CISA/National Guard cyber partner sharing threat intelligence.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="setup-and-materials">Setup and Materials<a class="heading-anchor" href="#setup-and-materials" aria-label="Link to section: Setup and Materials">#</a></h2>
+<ul>
+<li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> and <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a></li>
+<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a></li>
+<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
+<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
+<li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and <a href="../../templates/after-action-report.html">templates/after-action-report.md</a></li>
+</ul>
+<hr>
+<h2 id="timed-injects">Timed Injects<a class="heading-anchor" href="#timed-injects" aria-label="Link to section: Timed Injects">#</a></h2>
+<h3 id="inject-1-t-0-urgent-cisa-ms-isac-zero-day-advisory-arrives">Inject 1 (<code>T+0</code>): Urgent CISA / MS-ISAC Zero-Day Advisory Arrives<a class="heading-anchor" href="#inject-1-t-0-urgent-cisa-ms-isac-zero-day-advisory-arrives" aria-label="Link to section: Inject 1 (T+0): Urgent CISA / MS-ISAC Zero-Day Advisory Arrives">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>It is Monday at 1:15 PM during the school day. <code>[District name]</code>&#39;s Cybersecurity Lead receives an urgent flash alert from MS-ISAC and CISA warning of a <strong>critical, unauthenticated remote code execution (RCE) vulnerability</strong> being actively exploited in the wild against a widely used web server product (<code>[Web Server Software Y]</code>). An emergency vendor security patch was released 45 minutes ago, and threat intelligence indicates automated internet-wide scanning is already underway. Public proof-of-concept exploit code is circulating online.</p>
+<h4 id="role-specific-discussion-prompts">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Cybersecurity Lead:</strong> How do you immediately determine every internet-facing and internal <code>[District name]</code> server running <code>[Web Server Software Y]</code>? What initial severity (<code>SEV-1</code> to <code>SEV-4</code>) do you assign?</li>
+<li><strong>CIO / IT Director:</strong> Who has emergency change-control authority to take public-facing servers offline or patch them mid-day without waiting for a weekly change window?</li>
+<li><strong>Systems / Network Admins:</strong> Do you have an up-to-date external attack-surface inventory, or do you need to scan your own public IP range and check hosted vendor portals right now?</li>
+<li><strong>Communications / PIO:</strong> If IT must take the public district website or external portal down for 2 hours this afternoon, how do you notify families and staff?</li>
+</ul>
+<h4 id="expected-actions">Expected Actions<a class="heading-anchor" href="#expected-actions" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> at <strong><code>SEV-2</code> (High)</strong> due to active internet-wide exploitation of a critical vulnerability.</li>
+<li>Immediately audit all external IPs, reverse proxies, DMZ servers, and department-run web apps to compile a complete list of instances running <code>[Web Server Software Y]</code>.</li>
+<li>Authorize emergency change procedures: snapshot/back up current server state and logs <strong>before</strong> patching, apply vendor-recommended WAF/firewall mitigations or temporarily block untrusted internet access where patching cannot happen within the hour.</li>
+<li>Alert PIO and Superintendent on potential brief downtime for public web services.</li>
+</ul>
+<h4 id="facilitator-notes">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Ask IT candidly: <em>&quot;How confident are we that no school, athletics site, or facilities contractor spun up a separate public-facing web server that is not on our central inventory?&quot;</em></p>
+<hr>
+<h3 id="inject-2-t-15-unmanaged-legacy-server-found-and-suspicious-web-logs-appear">Inject 2 (<code>T+15</code>): Unmanaged Legacy Server Found and Suspicious Web Logs Appear<a class="heading-anchor" href="#inject-2-t-15-unmanaged-legacy-server-found-and-suspicious-web-logs-appear" aria-label="Link to section: Inject 2 (T+15): Unmanaged Legacy Server Found and Suspicious Web Logs Appear">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>At 1:35 PM, the asset sweep locates <strong>three</strong> internet-facing servers running vulnerable versions of <code>[Web Server Software Y]</code>:</p>
+<ol>
+<li>The primary public district web portal (behind a web application firewall).</li>
+<li>An external staff document-upload and file-transfer server used by HR and Facilities.</li>
+<li>A forgotten legacy sub-domain server originally set up three years ago for summer registration that is still powered on, exposed directly to the internet, and sits on a semi-trusted VLAN with network routing access toward internal directory servers.</li>
+</ol>
+<p>Reviewing web access logs on Server 2 and Server 3 reveals repeated HTTP POST requests matching the exact exploit URI pattern from the MS-ISAC advisory starting <strong>six hours earlier at 7:20 AM</strong>, returning HTTP <code>200 OK</code> responses.</p>
+<h4 id="role-specific-discussion-prompts-2">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-2" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Cybersecurity Lead:</strong> Patching alone will not evict an intruder who got <code>200 OK</code> six hours ago. What immediate containment and evidence-preservation actions must happen on Server 2 and Server 3 right now?</li>
+<li><strong>CIO / IT Director:</strong> Do you escalate to <strong><code>SEV-1</code> (Critical)</strong>? How do you apply Decision Tree 2 (taking systems offline) to Server 2 and Server 3 without tipping off or erasing attacker artifacts?</li>
+<li><strong>Systems / Network Admins:</strong> How do you check whether Server 3 was used as a pivot point into internal district networks (firewall east-west logs, internal authentication logs, EDR alerts)?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> Server 2 is used by HR and Facilities for document uploads. What immediate questions do you ask IT to understand what sensitive files live on that server?</li>
+</ul>
+<h4 id="expected-actions-2">Expected Actions<a class="heading-anchor" href="#expected-actions-2" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Escalate immediately to <strong><code>SEV-1</code> (Critical)</strong> because active exploitation (<code>HTTP 200 OK</code> against the exploit path) occurred before patching.</li>
+<li><strong>Isolate Server 2 and Server 3 from both the internet and internal VLANs immediately</strong> (network isolation/quarantine rather than wiping or rebooting), take forensic disk/VM snapshots and memory captures if supported, and export web, firewall, DNS, and authentication logs before rotation.</li>
+<li>Patch Server 1 only after verifying its logs show zero successful exploitation (or isolate and inspect it first if uncertain).</li>
+<li>Begin immediate <strong>threat hunting</strong> across Server 2, Server 3, and internal networks for web shells, newly created local/domain accounts, scheduled tasks, outbound command-and-control beacons, and credential dumping.</li>
+<li>Brief Superintendent and Legal Counsel; initiate <code>[Cyber insurer 24/7 hotline]</code> call to request panel IR firm support.</li>
+</ul>
+<h4 id="facilitator-notes-2">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-2" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Reinforce the core operational lesson of zero-day response: <strong>patching closes the door, it does not check whether someone is already inside the house.</strong></p>
+<hr>
+<h3 id="inject-3-t-30-web-shell-discovered-and-lateral-probing-detected">Inject 3 (<code>T+30</code>): Web Shell Discovered and Lateral Probing Detected<a class="heading-anchor" href="#inject-3-t-30-web-shell-discovered-and-lateral-probing-detected" aria-label="Link to section: Inject 3 (T+30): Web Shell Discovered and Lateral Probing Detected">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>At 2:10 PM, threat hunting on the forensic copy of Server 3 (the legacy registration server) confirms a <strong>newly dropped web shell</strong> created at 7:24 AM and a downloaded network-enumeration script. Internal firewall and domain controller logs show that between 7:45 AM and 1:40 PM, Server 3 attempted SMB and LDAP queries against internal file servers and successfully authenticated to one internal service account (<code>svc_backup_read</code>) whose password was stored in a plaintext configuration file on Server 3.</p>
+<h4 id="role-specific-discussion-prompts-3">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-3" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Cybersecurity Lead:</strong> What immediate containment steps are needed for <code>svc_backup_read</code> and every system it touched between 7:45 AM and 1:40 PM?</li>
+<li><strong>CIO / IT Director:</strong> What external partners (panel IR firm, MS-ISAC, CISA, state CISO, city/county IT peers) should receive the observed indicators of compromise (IOCs) right now?</li>
+<li><strong>Communications / PIO:</strong> Families and staff notice the HR document portal and legacy registration link are offline and start asking questions. What holding update do you release?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> What evidence must be preserved to prove whether the compromised service account actually read or exfiltrated student or HR files?</li>
+</ul>
+<h4 id="expected-actions-3">Expected Actions<a class="heading-anchor" href="#expected-actions-3" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Immediately disable <code>svc_backup_read</code>, rotate all credentials stored on or accessible from Server 2 and Server 3 (plus any shared local admin or service credentials), and audit every authentication event and file-access log generated by <code>svc_backup_read</code> since 7:20 AM.</li>
+<li>Deploy enhanced EDR / network detection rules across internal subnets looking for lateral movement, new services, or outbound data staging.</li>
+<li>Engage the cyber insurer&#39;s panel IR firm and breach counsel under legal direction; report confirmed active zero-day exploitation and IOCs to MS-ISAC and CISA (<a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) and consult counsel regarding FBI IC3 reporting (<a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
+<li>PIO publishes a concise, counsel-reviewed maintenance/incident holding notice (see <a href="../../templates/comms-templates.html">templates/comms-templates.md</a>) explaining temporary portal downtime without revealing vulnerability details or unverified breach claims.</li>
+</ul>
+<h4 id="facilitator-notes-3">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-3" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Ask the team: <em>&quot;Why did a three-year-old summer registration server have network visibility to internal domain controllers and file servers?&quot;</em> Capture DMZ micro-segmentation and service-account hygiene directly in the incident log.</p>
+<hr>
+<h3 id="inject-4-t-45-hr-upload-folder-scope-and-coordinated-multi-agency-alert">Inject 4 (<code>T+45</code>): HR Upload Folder Scope and Coordinated Multi-Agency Alert<a class="heading-anchor" href="#inject-4-t-45-hr-upload-folder-scope-and-coordinated-multi-agency-alert" aria-label="Link to section: Inject 4 (T+45): HR Upload Folder Scope and Coordinated Multi-Agency Alert">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>At 3:00 PM, the IR firm reports good news and a critical risk: forensic triage on Server 2 (HR/Facilities upload portal) shows that the exploit attempt <strong>crashed the web process before executing</strong>, meaning Server 2 was <strong>not</strong> compromised. On Server 3, however, <code>svc_backup_read</code> had read-only access to an internal archive folder containing <strong>applicant resumes and background-check PDFs for 90 job candidates</strong>; outbound firewall logs show a 180 MB encrypted transfer from Server 3 to an unfamiliar overseas IP at 11:15 AM. Meanwhile, your city IT director calls to ask if <code>[District name]</code> is seeing active exploitation of <code>[Web Server Software Y]</code> because the city&#39;s public portal runs the same software.</p>
+<h4 id="role-specific-discussion-prompts-4">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-4" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>CIO / IT Director &amp; Cybersecurity Lead:</strong> What sanitized threat indicators (IPs, exploit paths, web shell hashes) can you share right now with city/county IT and your state CISO while protecting district confidentiality and legal privilege?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> How does the 180 MB outbound transfer from a server holding applicant background-check documents affect your statutory review and breach counsel actions?</li>
+<li><strong>Superintendent / Cabinet:</strong> How do you keep Board leadership informed while forensic verification of the 180 MB transfer continues?</li>
+</ul>
+<h4 id="expected-actions-4">Expected Actions<a class="heading-anchor" href="#expected-actions-4" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Share actionable, sanitized technical indicators (attacker source IPs, exploit URI signatures, web shell hashes, without sharing <code>[District name]</code> PII or confidential forensic reports) with city/county IT peers, state CISO, MS-ISAC, and CISA to help prevent peer compromises (see <a href="../multi-agency-coordination.html">Multi-Agency Coordination</a>).</li>
+<li>Legal Counsel and breach counsel review exact contents of the archive folder and outbound transfer logs to determine applicable state breach notification obligations for affected job applicants (<strong>confirming all determinations with counsel</strong>).</li>
+<li>Keep Server 3 permanently quarantined (do not return a compromised legacy server to production); plan clean decommissioning after forensic imaging is complete.</li>
+</ul>
+<h4 id="facilitator-notes-4">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-4" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Notice how quickly sharing sanitized IOCs with neighboring municipal IT and MS-ISAC can protect an entire region on the same afternoon.</p>
+<hr>
+<h3 id="inject-5-t-60-clean-rebuild-decommissioning-and-long-term-hardening">Inject 5 (<code>T+60</code>): Clean Rebuild, Decommissioning, and Long-Term Hardening<a class="heading-anchor" href="#inject-5-t-60-clean-rebuild-decommissioning-and-long-term-hardening" aria-label="Link to section: Inject 5 (T+60): Clean Rebuild, Decommissioning, and Long-Term Hardening">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>Simulated Day 3: Server 1 (public portal) and Server 2 (HR/Facilities upload server) have been patched, verified clean by the IR firm, and returned to service with strict WAF rules. Server 3 has been forensically imaged and permanently decommissioned. All service accounts exposed on Server 3 have been rotated, and internal threat hunting shows zero remaining persistence.</p>
+<h4 id="role-specific-discussion-prompts-5">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-5" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>CIO / IT Director &amp; Systems Admins:</strong> What process prevents forgotten or legacy public-facing servers from lingering unpatched in the future (for example, quarterly external attack-surface scans, automated decommissioning checklists, and strict DMZ isolation)?</li>
+<li><strong>Cybersecurity Lead:</strong> How do you verify your emergency patching SLA (for example, critical actively exploited vulnerabilities patched or mitigated within 24 to 48 hours)?</li>
+<li><strong>Communications / PIO &amp; Legal:</strong> What final operational update closes the loop with staff, and what legal follow-up remains for the 90 affected job applicants if exfiltration is confirmed?</li>
+</ul>
+<h4 id="expected-actions-5">Expected Actions<a class="heading-anchor" href="#expected-actions-5" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Establish or tighten an external asset inventory and recurring external vulnerability scan schedule (<code>ID.AM</code>, <code>ID.RA</code>).</li>
+<li>Enforce DMZ network segmentation preventing public-facing servers from initiating connections to internal directory or file servers (<code>PR.IR</code>, <code>PR.PS</code>).</li>
+<li>Eliminate plaintext service-account passwords in web configuration files and enforce least-privilege access (<code>PR.AA</code>).</li>
+<li>Publish the After-Action Report and Improvement Plan within 10 business days and file it as CoSN CCRE Cybersecurity Rubric evidence.</li>
+</ul>
+<hr>
+<h3 id="optional-inject-6-t-75-for-90-minute-sessions-second-patch-bypass-issued">Optional Inject 6 (<code>T+75</code>, for 90-Minute Sessions): Second Patch Bypass Issued<a class="heading-anchor" href="#optional-inject-6-t-75-for-90-minute-sessions-second-patch-bypass-issued" aria-label="Link to section: Optional Inject 6 (T+75, for 90-Minute Sessions): Second Patch Bypass Issued">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>Forty-eight hours later, the vendor announces that its first emergency patch was incomplete and releases Patch v2.0.</p>
+<h4 id="role-specific-discussion-prompts-6">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-6" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>CIO &amp; Cybersecurity Lead:</strong> How does your team stay subscribed to follow-up CISA/MS-ISAC advisories and avoid &quot;patch-and-forget&quot; fatigue after an initial sprint?</li>
+</ul>
+<h4 id="expected-actions-6">Expected Actions<a class="heading-anchor" href="#expected-actions-6" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Assign explicit ownership to monitor vendor and CISA/MS-ISAC follow-up bulletins for 14 days after any zero-day event, verify patch levels across all hosts again, and keep enhanced logging active.</li>
+</ul>
+<hr>
+<h2 id="hotwash-debrief-questions">Hotwash Debrief Questions<a class="heading-anchor" href="#hotwash-debrief-questions" aria-label="Link to section: Hotwash Debrief Questions">#</a></h2>
+<p>Use the final 10 to 15 minutes to capture immediate observations for <a href="../../templates/after-action-report.html">templates/after-action-report.md</a>:</p>
+<ol>
+<li>How fast could <code>[District name]</code> list every single internet-facing server, appliance, and hosted portal we own today?</li>
+<li>Who can authorize taking a public-facing service offline during the school day within 15 minutes of a zero-day advisory?</li>
+<li>Did our team remember to hunt for prior exploitation (web shells, rogue accounts, outbound transfers) rather than only applying the patch?</li>
+<li>Are our DMZ/public servers strictly segmented so a compromised web server cannot reach internal file servers or domain controllers?</li>
+<li>Which three 30-day fixes from today will we track in our Improvement Plan and use as CoSN CCRE evidence?</li>
+</ol>
+<h2 id="linked-templates">Linked Templates<a class="heading-anchor" href="#linked-templates" aria-label="Link to section: Linked Templates">#</a></h2>
+<ul>
+<li><a href="../../templates/incident-log.csv">Incident Log CSV</a></li>
+<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></li>
+<li><a href="../../templates/after-action-report.html">After-Action Report and Improvement Plan</a></li>
+<li><a href="../../templates/comms-templates.html">Communications Templates</a></li>
+<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="03-vendor-data-breach.html"><span class="pager-dir">Previous</span><span class="pager-title">Scenario 03: Vendor data breach</span></a>
+<a class="pager-link pager-link--next" href="../../templates/after-action-report.html"><span class="pager-dir">Next</span><span class="pager-title">After-action report template</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../../LICENSE">Code License (MIT)</a>
+        <a href="../../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+  
+</body>
+</html>

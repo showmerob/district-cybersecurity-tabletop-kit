@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabletop Exercise Facilitator Guide | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Tabletop Exercise Facilitator Guide - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../../index.html">
+        <img class="site-brand-icon" src="../../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="index.html">Scenarios</a>
+        <a class="header-link" href="../role-cards.html">Role Cards</a>
+        <a class="header-link" href="../standards-alignment.html">Standards</a>
+        <a class="header-link" href="../using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-guide.html" aria-current="page">Facilitator guide</a></li>
+<li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-guide.html" aria-current="page">Facilitator guide</a></li>
+<li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="index.html">Tabletop exercises</a></li><li aria-current="page"><span>Facilitator guide</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--accent">Plan, Conduct &amp; Improve</span>
+    <span class="journey-step-label">CSF 2.0: Govern (GV), Identify (ID), Protect (PR)</span>
+  </div>
+  <div class="journey-bar journey-bar--accent" role="img" aria-label="Plan, Conduct &amp; Improve: NIST CSF 2.0 functions Govern (GV), Identify (ID), Protect (PR)"><span class="journey-seg is-current" title="Govern (GV)"></span><span class="journey-seg is-current" title="Identify (ID)"></span><span class="journey-seg is-current" title="Protect (PR)"></span><span class="journey-seg" title="Detect (DE)"></span><span class="journey-seg" title="Respond (RS)"></span><span class="journey-seg" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Tabletop Exercise Facilitator Guide</h1>
+        </div>
+        <section class="printable-card-panel" aria-label="Print-ready Facilitator Quick Reference One-Pager">
+  <a class="printable-card-thumb" href="../../printables/facilitator-quick-reference.pdf"><img src="../../printables/facilitator-quick-reference.png" alt="Preview of the print-ready Facilitator Quick Reference One-Pager" loading="lazy"></a>
+  <div class="printable-card-info">
+    <h2>Print-ready Facilitator Quick Reference One-Pager</h2>
+    <p>Print or download a one-page facilitator guide covering the 60 to 90 minute agenda, facilitator/note taker/evaluator roles, no-fault ground rules, stall recovery prompts, and hotwash debrief questions.</p>
+    <div class="printable-card-actions">
+      <a class="btn btn-primary" href="../../printables/facilitator-quick-reference.pdf">Download print-ready PDF</a>
+      <a class="btn btn-secondary" href="../../printables/facilitator-quick-reference.html">Open printable layout (HTML)</a>
+    </div>
+  </div>
+</section>
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#nist-sp-800-84-tabletop-lifecycle">NIST SP 800-84 Tabletop Lifecycle</a></li>
+<li><a class="page-toc-link" href="#phase-1-planning-and-design-2-to-4-weeks-before">Phase 1: Planning and Design (2 to 4 Weeks Before)</a></li>
+<li><a class="page-toc-link" href="#exercise-control-roles">Exercise Control Roles</a></li>
+<li><a class="page-toc-link" href="#ground-rules-and-no-fault-environment">Ground Rules and No-Fault Environment</a></li>
+<li><a class="page-toc-link" href="#pacing-a-60-to-90-minute-tabletop">Pacing a 60 to 90 Minute Tabletop</a></li>
+<li><a class="page-toc-link" href="#running-the-hotwash-final-15-minutes">Running the Hotwash (Final 15 Minutes)</a></li>
+<li><a class="page-toc-link" href="#after-action-report-improvement-plan-and-ccre-evidence">After-Action Report, Improvement Plan, and CCRE Evidence</a></li>
+<li><a class="page-toc-link" href="#related-resources">Related Resources</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>This guide helps any K-12 technology leader, cybersecurity coordinator, or partner facilitator plan, run, and evaluate a <strong>60 to 90 minute</strong> discussion-based tabletop exercise aligned to <strong>NIST SP 800-84</strong> (<em>Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities</em>) and <strong>CISA Tabletop Exercise Packages (CTEP)</strong> practices.</p>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Facilitator principle:</strong> A tabletop exercise tests the district&#39;s plans, checklists, and handoffs, never the personal competence of the people in the room. Finding a gap in a conference room is a success because you can fix it before a real adversary exploits it.</p>
+</div>
+</div>
+<h2 id="nist-sp-800-84-tabletop-lifecycle">NIST SP 800-84 Tabletop Lifecycle<a class="heading-anchor" href="#nist-sp-800-84-tabletop-lifecycle" aria-label="Link to section: NIST SP 800-84 Tabletop Lifecycle">#</a></h2>
+<p>NIST SP 800-84 organizes exercises into four connected phases: <strong>Design</strong>, <strong>Development</strong>, <strong>Conduct</strong>, and <strong>Evaluation</strong>. This kit supplies the core scenarios and templates so a district can move from planning to a documented improvement plan in three to four weeks.</p>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart LR
+    P1[&quot;1. Design &amp; Plan&lt;br/&gt;(Weeks -4 to -2)&lt;br/&gt;Pick scenario, set CSF 2.0&lt;br/&gt;objectives, invite roles&quot;]
+    P2[&quot;2. Develop &amp; Prep&lt;br/&gt;(Week -1)&lt;br/&gt;Tailor injects, print role cards&lt;br/&gt;&amp; offline contact roster&quot;]
+    P3[&quot;3. Conduct Exercise&lt;br/&gt;(60 to 90 min)&lt;br/&gt;Ground rules, T+0 to T+60/75&lt;br/&gt;injects, live incident log&quot;]
+    P4[&quot;4. Hotwash&lt;br/&gt;(Final 15 min)&lt;br/&gt;Immediate strengths, gaps,&lt;br/&gt;and 30-day quick wins&quot;]
+    P5[&quot;5. AAR &amp; Improve&lt;br/&gt;(Days +1 to +10)&lt;br/&gt;Publish AAR/IP, assign owners,&lt;br/&gt;file CoSN CCRE CR evidence&quot;]
+
+    P1 --&gt; P2 --&gt; P3 --&gt; P4 --&gt; P5
+    P5 -.-&gt;|&quot;Feeds next cycle (ID.IM)&quot;| P1
+
+    classDef navy fill:#0B1F3A,stroke:#071529,color:#FFFFFF
+    classDef teal fill:#0E7490,stroke:#0B5D73,color:#FFFFFF
+    classDef alert fill:#C2410C,stroke:#9A3412,color:#FFFFFF
+    classDef green fill:#166534,stroke:#14532D,color:#FFFFFF
+    class P1,P2 navy
+    class P3 alert
+    class P4 teal
+    class P5 green</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> A five-stage horizontal flow showing the NIST SP 800-84 tabletop exercise lifecycle. Stage 1 Design and Plan (Weeks -4 to -2) selects the scenario, sets CSF 2.0 objectives, and invites roles. Stage 2 Develop and Prep (Week -1) tailors injects and prints role cards and the offline contact roster. Stage 3 Conduct Exercise (60 to 90 minutes) covers ground rules, timed injects from T+0 to T+60 or T+75, and the live incident log. Stage 4 Hotwash (final 15 minutes) captures immediate strengths, gaps, and 30-day quick wins. Stage 5 AAR and Improve (Days +1 to +10) publishes the After-Action Report and Improvement Plan, assigns owners, and files CoSN CCRE Cybersecurity Rubric evidence, looping back into Stage 1 for continuous improvement (ID.IM).</figcaption>
+</figure>
+<h2 id="phase-1-planning-and-design-2-to-4-weeks-before">Phase 1: Planning and Design (2 to 4 Weeks Before)<a class="heading-anchor" href="#phase-1-planning-and-design-2-to-4-weeks-before" aria-label="Link to section: Phase 1: Planning and Design (2 to 4 Weeks Before)">#</a></h2>
+<ol>
+<li><strong>Choose the scenario from your highest-priority gaps:</strong> Review your latest <strong>CoSN CCRE Cybersecurity Rubric (CR)</strong> self-assessment or <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a> and pick the scenario in <a href="index.html">docs/scenarios/index.md</a> that exercises your weakest CSF 2.0 functions.</li>
+<li><strong>Confirm scope and objectives:</strong> Limit each session to <strong>3 to 5 measurable objectives</strong> (each kit scenario already provides mapped CSF 2.0 objectives). Trying to test every policy in 60 minutes causes shallow discussion.</li>
+<li><strong>Select the right room roster:</strong> Invite decision-makers and backups, not just IT. Most K-12 incident bottlenecks happen at handoffs between IT, the Superintendent, Legal, Communications, Principals, and Finance.</li>
+<li><strong>Tailor without over-complicating:</strong> Swap bracketed <code>[District name]</code> placeholders, confirm your current out-of-band communication method, and adjust timing references (such as grading periods, payroll cycles, or school start times) to feel realistic for <code>[District name]</code>.</li>
+<li><strong>Prepare printed packets:</strong> Print one copy per participant of:<ul>
+<li>The <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a></li>
+<li>Their section of <a href="../role-cards.html">Role Cards</a> or the <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a></li>
+<li><code>[District name]</code>&#39;s local <a href="../../templates/contact-roster.csv">Contact Roster</a> (sanitized if external guests are present)</li>
+<li>Blank notepad or copies of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> for the Scribe</li>
+</ul>
+</li>
+</ol>
+<h2 id="exercise-control-roles">Exercise Control Roles<a class="heading-anchor" href="#exercise-control-roles" aria-label="Link to section: Exercise Control Roles">#</a></h2>
+<p>Every tabletop runs noticeably smoother when three control roles are clearly separated from the participants playing district roles:</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Control Role</th>
+<th scope="col" style="text-align:left">Core Responsibilities</th>
+<th scope="col" style="text-align:left">Helpful Tip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Facilitator</strong></td>
+<td style="text-align:left">Opens the session, reads ground rules, delivers each timed inject, keeps the clock moving, draws quieter roles into the conversation, parks deep technical tangents in a visible &quot;parking lot,&quot; and leads the hotwash.</td>
+<td style="text-align:left">Avoid answering questions for the team. Turn questions back to the room: <em>&quot;Who owns that decision today, and where would you look first?&quot;</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Note Taker (Scribe)</strong></td>
+<td style="text-align:left">Records timestamped decisions, action owners, missing contacts, policy uncertainties, and parking-lot items directly into <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> or a shared visible notes document.</td>
+<td style="text-align:left">Capture exact friction points (for example, <em>&quot;No one knew the cyber insurer&#39;s 24/7 phone number without accessing email&quot;</em>). Those specifics power a strong AAR.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Evaluator</strong></td>
+<td style="text-align:left">Observes silently against the scenario&#39;s CSF 2.0 objectives and expected actions, marking what was demonstrated with evidence versus assumed or missed on <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a>.</td>
+<td style="text-align:left">In a smaller district, a trusted peer CIO from a neighboring district, city/county IT lead, or CISA regional advisor makes an excellent neutral Evaluator.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="ground-rules-and-no-fault-environment">Ground Rules and No-Fault Environment<a class="heading-anchor" href="#ground-rules-and-no-fault-environment" aria-label="Link to section: Ground Rules and No-Fault Environment">#</a></h2>
+<p>Read these six ground rules aloud at the start of every session so participants relax and engage candidly:</p>
+<ol>
+<li><strong>No-fault, blameless environment:</strong> We are stress-testing our plans, checklists, and assumptions, not evaluating individual job performance. Honest admission of <em>&quot;I do not know who has that password&quot;</em> is far more valuable than guessing.</li>
+<li><strong>Play the district we have today:</strong> Base every answer on the people, tools, contracts, and printed rosters <code>[District name]</code> actually possesses right now, not tools budgeted for next year.</li>
+<li><strong>Accept the scenario injects as given:</strong> Do not spend time arguing that an email filter or firewall would have blocked the attack. Note the existing control as a strength, accept the inject as the starting premise, and practice what happens when a control fails.</li>
+<li><strong>Stay in your lane and speak up across lanes:</strong> Respond from your real role, and explicitly name what information or approval you need from another role.</li>
+<li><strong>No real-world panic:</strong> Do not place unannounced calls to external agencies, insurers, media, or families. Any real connectivity test (such as checking an out-of-band SMS group) must begin with <strong>&quot;EXERCISE, EXERCISE, EXERCISE.&quot;</strong></li>
+<li><strong>Real-world safety stop:</strong> If an actual district emergency occurs during the tabletop, anyone may say <strong>&quot;REAL-WORLD PAUSE&quot;</strong> to halt the drill immediately.</li>
+</ol>
+<h2 id="pacing-a-60-to-90-minute-tabletop">Pacing a 60 to 90 Minute Tabletop<a class="heading-anchor" href="#pacing-a-60-to-90-minute-tabletop" aria-label="Link to section: Pacing a 60 to 90 Minute Tabletop">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Time Block (60 min)</th>
+<th scope="col" style="text-align:left">Time Block (90 min)</th>
+<th scope="col" style="text-align:left">Activity</th>
+<th scope="col" style="text-align:left">Facilitator Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Minutes 0 to 7</td>
+<td style="text-align:left">Minutes 0 to 10</td>
+<td style="text-align:left">Welcome, objectives, introductions, ground rules</td>
+<td style="text-align:left">Establish no-fault tone; verify everyone knows their role card.</td>
+</tr>
+<tr>
+<td style="text-align:left">Minutes 7 to 15</td>
+<td style="text-align:left">Minutes 10 to 20</td>
+<td style="text-align:left"><strong>Inject 1 (<code>T+0</code>)</strong>: Initial signal</td>
+<td style="text-align:left">Test detection verification, severity triage, and Incident Commander naming.</td>
+</tr>
+<tr>
+<td style="text-align:left">Minutes 15 to 24</td>
+<td style="text-align:left">Minutes 20 to 32</td>
+<td style="text-align:left"><strong>Inject 2 (<code>T+15</code>)</strong>: Scope expansion</td>
+<td style="text-align:left">Test containment, out-of-band comms, and leadership notification.</td>
+</tr>
+<tr>
+<td style="text-align:left">Minutes 24 to 33</td>
+<td style="text-align:left">Minutes 32 to 44</td>
+<td style="text-align:left"><strong>Inject 3 (<code>T+30</code>)</strong>: Operational or external twist</td>
+<td style="text-align:left">Test Legal, PIO, Finance, Principals, and external escalation calls.</td>
+</tr>
+<tr>
+<td style="text-align:left">Minutes 33 to 42</td>
+<td style="text-align:left">Minutes 44 to 56</td>
+<td style="text-align:left"><strong>Inject 4 (<code>T+45</code>)</strong>: Peak decision pressure</td>
+<td style="text-align:left">Force clear executive/technical decisions (isolation, notice, ransom/vendor stance).</td>
+</tr>
+<tr>
+<td style="text-align:left">Minutes 42 to 50</td>
+<td style="text-align:left">Minutes 56 to 66</td>
+<td style="text-align:left"><strong>Inject 5 (<code>T+60</code>)</strong>: Eradication and recovery</td>
+<td style="text-align:left">Test clean restore ordering, verification, and sustained updates.</td>
+</tr>
+<tr>
+<td style="text-align:left"><em>(Skip in 60 min)</em></td>
+<td style="text-align:left">Minutes 66 to 75</td>
+<td style="text-align:left"><strong>Optional Inject 6 (<code>T+75</code>)</strong>: Next-day or board pressure</td>
+<td style="text-align:left">Test multi-day stamina, board briefings, media follow-up, and staffing fatigue.</td>
+</tr>
+<tr>
+<td style="text-align:left">Minutes 50 to 60</td>
+<td style="text-align:left">Minutes 75 to 90</td>
+<td style="text-align:left"><strong>Hotwash debrief</strong></td>
+<td style="text-align:left">Capture immediate strengths, gaps, and top 30-day fixes while memory is fresh.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="handling-common-facilitation-challenges">Handling Common Facilitation Challenges<a class="heading-anchor" href="#handling-common-facilitation-challenges" aria-label="Link to section: Handling Common Facilitation Challenges">#</a></h3>
+<ul>
+<li><strong>One technical voice dominates the room:</strong> Pause kindly and redirect: <em>&quot;Thank you for walking through the containment steps. Before we go deeper on firewall rules, let&#39;s check in with our Building Principals and Communications Lead: what are you hearing in schools right now, and what do you need from IT?&quot;</em></li>
+<li><strong>The group gets stuck debating a hypothetical policy:</strong> Write the question on the parking lot whiteboard, assign an owner to research it after the drill, and say: <em>&quot;For today&#39;s exercise, assume our current playbook has no written rule on that. What is your best judgment call in the next 10 minutes?&quot;</em></li>
+<li><strong>Participants jump ahead to long-term recovery during <code>T+15</code>:</strong> Bring them back to the clock: <em>&quot;Hold that recovery sequencing thought for Inject 5. Right now we are 15 minutes into an active event and do not yet know the full blast radius. What must happen in the next 15 minutes?&quot;</em></li>
+<li><strong>External observers stay silent:</strong> If city/county IT, state CISO staff, or law enforcement partners attend, explicitly ask at <code>T+30</code> and <code>T+45</code>: <em>&quot;What exact details would your agency need from <code>[District name]</code> at this moment to help most effectively?&quot;</em></li>
+</ul>
+<h2 id="running-the-hotwash-final-15-minutes">Running the Hotwash (Final 15 Minutes)<a class="heading-anchor" href="#running-the-hotwash-final-15-minutes" aria-label="Link to section: Running the Hotwash (Final 15 Minutes)">#</a></h2>
+<p>Conduct the hotwash immediately before anyone leaves the room. Use a whiteboard or shared screen with three columns:</p>
+<ol>
+<li><strong>What worked well (Strengths):</strong> Policies, backups, relationships, or instincts that held up under pressure.</li>
+<li><strong>Where we slowed down or hit gaps (Areas for Improvement):</strong> Missing contact numbers, unclear authority, single points of failure, or outdated technical assumptions.</li>
+<li><strong>Top 3 actions for the next 30 days (Quick Wins):</strong> Concrete, assigned tasks (each with one named owner role and a target completion date) that immediately reduce risk.</li>
+</ol>
+<p>Close by thanking participants for candid engagement and announcing the target date (recommended: <strong>within 10 business days</strong>) to circulate the draft After-Action Report.</p>
+<h2 id="after-action-report-improvement-plan-and-ccre-evidence">After-Action Report, Improvement Plan, and CCRE Evidence<a class="heading-anchor" href="#after-action-report-improvement-plan-and-ccre-evidence" aria-label="Link to section: After-Action Report, Improvement Plan, and CCRE Evidence">#</a></h2>
+<p>Following NIST SP 800-84, a tabletop only creates lasting resilience when findings are documented and tracked to closure:</p>
+<ol>
+<li><strong>Draft the AAR within 10 business days</strong> using <a href="../../templates/after-action-report.html">templates/after-action-report.md</a>. Combine the Scribe&#39;s <a href="../../templates/incident-log.csv">templates/incident-log.csv</a>, the Evaluator&#39;s <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a>, and the hotwash whiteboard.</li>
+<li><strong>Keep the AAR blameless and action-oriented:</strong> Frame gaps around plans, processes, training, and tooling, never around individuals. Every corrective action must name a <strong>CSF 2.0 Category</strong>, an <strong>owner role</strong>, a <strong>priority</strong>, and a <strong>target date</strong>.</li>
+<li><strong>Track closure at 30, 60, and 90 days:</strong> Review open improvement plan items during monthly technology or cabinet meetings until verified complete.</li>
+<li><strong>File as evidence for CoSN CCRE:</strong> Store the dated sign-in sheet, completed AAR/IP, and updated playbook or contact roster in your district readiness folder so your team has verifiable evidence when updating ratings in the <strong>CoSN Cybersecurity Rubric (CR) for Education</strong> (see <a href="../standards-alignment.html">Standards Alignment</a>).</li>
+</ol>
+<h2 id="related-resources">Related Resources<a class="heading-anchor" href="#related-resources" aria-label="Link to section: Related Resources">#</a></h2>
+<ul>
+<li><a href="../../printables/facilitator-quick-reference.html">Facilitator Quick Reference One-Pager (Printable HTML)</a> | <a href="../../printables/facilitator-quick-reference.pdf">PDF</a></li>
+<li><a href="index.html">Tabletop Scenarios Hub</a></li>
+<li><a href="../incident-response-playbook.html">Incident Response Playbook</a></li>
+<li><a href="../multi-agency-coordination.html">Multi-Agency Coordination Guide</a></li>
+<li><a href="../../templates/after-action-report.html">After-Action Report Template</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="index.html"><span class="pager-dir">Previous</span><span class="pager-title">Tabletop scenarios hub</span></a>
+<a class="pager-link pager-link--next" href="01-phishing-account-takeover.html"><span class="pager-dir">Next</span><span class="pager-title">Scenario 01: Phishing and account takeover</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../../LICENSE">Code License (MIT)</a>
+        <a href="../../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      fontSize: "15px",
+      primaryColor: "#EDF2F8",
+      primaryTextColor: "#0F172A",
+      primaryBorderColor: "#0B1F3A",
+      secondaryColor: "#ECFEFF",
+      secondaryTextColor: "#0F172A",
+      secondaryBorderColor: "#0E7490",
+      tertiaryColor: "#FFF7ED",
+      tertiaryTextColor: "#0F172A",
+      tertiaryBorderColor: "#C2410C",
+      lineColor: "#475569",
+      textColor: "#0F172A",
+      mainBkg: "#FFFFFF",
+      nodeBorder: "#0B1F3A",
+      clusterBkg: "#F8FAFC",
+      clusterBorder: "#CBD5E1",
+      edgeLabelBackground: "#FFFFFF"
+    },
+    flowchart: { useMaxWidth: true }
+  });
+}
+</script>
+</body>
+</html>

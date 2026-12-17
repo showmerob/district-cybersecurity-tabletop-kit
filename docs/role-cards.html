@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident Response Role Cards | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Incident Response Role Cards - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="role-cards.html">Role Cards</a>
+        <a class="header-link" href="standards-alignment.html">Standards</a>
+        <a class="header-link" href="using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html" aria-current="page">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html" aria-current="page">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Incident response</span></li><li aria-current="page"><span>Role cards</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--secondary">Roles &amp; First 60 Minutes</span>
+    <span class="journey-step-label">CSF 2.0: Govern (GV), Respond (RS), Recover (RC)</span>
+  </div>
+  <div class="journey-bar" role="img" aria-label="Roles &amp; First 60 Minutes: NIST CSF 2.0 functions Govern (GV), Respond (RS), Recover (RC)"><span class="journey-seg is-current" title="Govern (GV)"></span><span class="journey-seg" title="Identify (ID)"></span><span class="journey-seg" title="Protect (PR)"></span><span class="journey-seg" title="Detect (DE)"></span><span class="journey-seg is-current" title="Respond (RS)"></span><span class="journey-seg is-current" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Incident Response Role Cards</h1>
+        </div>
+        <section class="printable-card-panel" aria-label="Print-ready Role Cards Quick Sheet One-Pager">
+  <a class="printable-card-thumb" href="../printables/role-cards-quick-sheet.pdf"><img src="../printables/role-cards-quick-sheet.png" alt="Preview of the print-ready Role Cards Quick Sheet One-Pager" loading="lazy"></a>
+  <div class="printable-card-info">
+    <h2>Print-ready Role Cards Quick Sheet One-Pager</h2>
+    <p>Print or download a one-page summary of first-60-minute duties for all seven district incident roles plus an out-of-band bridge fill-in strip.</p>
+    <div class="printable-card-actions">
+      <a class="btn btn-primary" href="../printables/role-cards-quick-sheet.pdf">Download print-ready PDF</a>
+      <a class="btn btn-secondary" href="../printables/role-cards-quick-sheet.html">Open printable layout (HTML)</a>
+    </div>
+  </div>
+</section>
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#role-overview-matrix">Role Overview Matrix</a></li>
+<li><a class="page-toc-link" href="#1-cio-it-director">1. CIO / IT Director</a></li>
+<li><a class="page-toc-link" href="#2-cybersecurity-lead">2. Cybersecurity Lead</a></li>
+<li><a class="page-toc-link" href="#3-superintendent-cabinet">3. Superintendent / Cabinet</a></li>
+<li><a class="page-toc-link" href="#4-communications-pio">4. Communications / PIO</a></li>
+<li><a class="page-toc-link" href="#5-legal-data-privacy-officer">5. Legal / Data Privacy Officer</a></li>
+<li><a class="page-toc-link" href="#6-building-principals">6. Building Principals</a></li>
+<li><a class="page-toc-link" href="#7-finance-operations">7. Finance / Operations</a></li>
+<li><a class="page-toc-link" href="#related-resources">Related Resources</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, speed and calm come from knowing exactly which decisions belong to your lane and which questions belong to another leader. This page defines core responsibilities, decision authority, and <strong>first-60-minute checklists</strong> for seven K-12 district roles, aligned to <strong>NIST CSF 2.0 (<code>GV.RR</code>, <code>RS.MA</code>, <code>RS.CO</code>, <code>RC.CO</code>)</strong> and <strong>NIST SP 800-61 Rev. 3 (Section 2.2)</strong>.</p>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Note for smaller districts:</strong> Many K-12 districts do not have seven separate full-time administrators for these functions. One leader (for example, the Technology Director) may hold both the CIO / IT Director and Cybersecurity Lead cards, or the Superintendent may also serve as Communications / PIO. Combine cards deliberately in <a href="../templates/contact-roster.csv">templates/contact-roster.csv</a> and always name a <strong>backup designee</strong> for every card so no single vacancy stalls a first-hour response.</p>
+</div>
+</div>
+<h2 id="role-overview-matrix">Role Overview Matrix<a class="heading-anchor" href="#role-overview-matrix" aria-label="Link to section: Role Overview Matrix">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Role</th>
+<th scope="col" style="text-align:left">Primary Lane</th>
+<th scope="col" style="text-align:left">Key Decision Authority</th>
+<th scope="col" style="text-align:left">Works Most Closely With</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. CIO / IT Director</strong></td>
+<td style="text-align:left">Technical Incident Commander</td>
+<td style="text-align:left">Emergency isolation, technical escalation, system recovery order (with Superintendent)</td>
+<td style="text-align:left">Cybersecurity Lead, Superintendent, Legal, Finance</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. Cybersecurity Lead</strong></td>
+<td style="text-align:left">Detection, Containment &amp; Forensics</td>
+<td style="text-align:left">Triage, quarantine, session revocation, evidence preservation, threat hunting</td>
+<td style="text-align:left">CIO / IT Director, IR Firm, MS-ISAC, CISA</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. Superintendent / Cabinet</strong></td>
+<td style="text-align:left">Executive Command &amp; School Operations</td>
+<td style="text-align:left">School opening/delay/closure, Board notice, ransom policy stance, public approval</td>
+<td style="text-align:left">CIO / IT Director, Legal, PIO, Principals</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. Communications / PIO</strong></td>
+<td style="text-align:left">Single-Voice Messaging &amp; Rumor Control</td>
+<td style="text-align:left">Message drafting, channel selection, update cadence, media intake (with Legal/CIO review)</td>
+<td style="text-align:left">Superintendent, Legal, Principals</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5. Legal / Data Privacy Officer</strong></td>
+<td style="text-align:left">Statutory Compliance, Privilege &amp; Vendor DPAs</td>
+<td style="text-align:left">Breach counsel engagement, legal privilege, statutory notice review, DPA enforcement</td>
+<td style="text-align:left">Superintendent, CIO, Cyber Insurer, Law Enforcement</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6. Building Principals</strong></td>
+<td style="text-align:left">Campus Continuity &amp; Student Safety</td>
+<td style="text-align:left">Building offline operations, front-office scripts, student safety verification</td>
+<td style="text-align:left">Superintendent, PIO, IT Help Desk, Facilities</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7. Finance / Operations</strong></td>
+<td style="text-align:left">Payroll, Banking, Facilities &amp; Emergency Spend</td>
+<td style="text-align:left">Payroll fallback, bank fraud alerts, emergency procurement, transport/nutrition ops</td>
+<td style="text-align:left">Superintendent, CIO, Legal, Cyber Insurer</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="1-cio-it-director">1. CIO / IT Director<a class="heading-anchor" href="#1-cio-it-director" aria-label="Link to section: 1. CIO / IT Director">#</a></h2>
+<p><strong>Role Summary:</strong> Serves as the <strong>Technical Incident Commander</strong> during SEV-1 and SEV-2 incidents. Connects technical realities to executive decisions, authorizes urgent containment and isolation steps, manages external technical partners, and leads clean recovery sequencing.</p>
+<h3 id="core-responsibilities">Core Responsibilities<a class="heading-anchor" href="#core-responsibilities" aria-label="Link to section: Core Responsibilities">#</a></h3>
+<ul>
+<li>Validate incident severity (<code>SEV-1</code> to <code>SEV-4</code>) and appoint a dedicated Scribe to maintain <a href="../templates/incident-log.csv">templates/incident-log.csv</a>.</li>
+<li>Authorize network isolation, account lockouts, or service shutdowns in coordination with the Superintendent (for school-day or life-safety impacts).</li>
+<li>Activate and coordinate external technical support (cyber insurance panel IR firm, managed security providers, city/county/state IT peers).</li>
+<li>Lead recovery sequencing (Tier 1 identity/network core, Tier 2 life-safety/payroll/finance, Tier 3 SIS/instruction).</li>
+<li>Protect IT staff from burnout during multi-day recoveries by organizing shift rotations.</li>
+</ul>
+<h3 id="first-60-minute-checklist">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm alert validity and assign initial severity using the <a href="incident-response-playbook.html">Incident Response Playbook</a>.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Name a Scribe and open <a href="../templates/incident-log.csv">templates/incident-log.csv</a> with consistent timestamps.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Move the response team to <code>[Out-of-band bridge / phone line]</code> if district email, chat, or SSO may be compromised.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Direct IT staff <strong>not</strong> to reboot affected servers, reimage devices, or delete logs before volatile evidence is captured.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Authorize surgical or broad isolation after verifying life-safety dependencies (911 phones, doors, bells/PA, HVAC) with Facilities.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm offline/immutable backup status with the Cybersecurity Lead and systems team.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Deliver a concise, verified-facts-only first brief to the Superintendent and Legal / Data Privacy Officer.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Coordinate with Legal and Finance to call <code>[Cyber insurer 24/7 hotline]</code> and request panel IR firm activation before signing third-party contracts.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Set a fixed technical and command briefing cadence (every 60 minutes for <code>SEV-1</code>).</span></li>
+</ul>
+<hr>
+<h2 id="2-cybersecurity-lead">2. Cybersecurity Lead<a class="heading-anchor" href="#2-cybersecurity-lead" aria-label="Link to section: 2. Cybersecurity Lead">#</a></h2>
+<p><strong>Role Summary:</strong> Leads hands-on detection verification, scoping, technical containment, forensic evidence preservation, threat hunting, and technical indicator sharing with MS-ISAC, CISA, and the external IR firm.</p>
+<h3 id="core-responsibilities-2">Core Responsibilities<a class="heading-anchor" href="#core-responsibilities-2" aria-label="Link to section: Core Responsibilities">#</a></h3>
+<ul>
+<li>Distinguish false positives and routine IT outages from confirmed cybersecurity incidents (<code>DE.AE</code>).</li>
+<li>Execute immediate containment (host quarantine, account disablement, session/token revocation, malicious domain/IP blocking, mailbox rule and OAuth cleanup).</li>
+<li>Preserve volatile memory, cloud/IdP audit logs, EDR telemetry, firewall/DNS logs, and ransom notes with documented chain of custody (<code>RS.AN</code>).</li>
+<li>Hunt for attacker persistence (rogue admin accounts, web shells, scheduled tasks, compromised service accounts) before any system is restored.</li>
+<li>Share sanitized technical indicators of compromise (IOCs) with MS-ISAC, CISA (<a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and trusted regional partners.</li>
+</ul>
+<h3 id="first-60-minute-checklist-2">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-2" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Verify the alert via a second independent log or console source and document initial indicators of compromise (IOCs).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Quarantine affected endpoints or network segments (preferring network isolation over power-off to preserve RAM).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Disable compromised accounts, revoke all active SSO/OAuth refresh tokens, audit registered MFA devices, and check inbox forwarding/deletion rules.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Export and snapshot high-churn logs immediately (IdP sign-ins, cloud audit logs, email gateway, EDR, firewall/VPN, DNS) to read-only storage.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Record every collected forensic artifact with timestamp, collector, hash (where available), and storage location for chain of custody.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Verify offline, air-gapped, or immutable backups are disconnected from compromised admin accounts.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Prepare a sanitized technical indicator summary for MS-ISAC, CISA, and the incoming panel IR firm.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm zero unauthorized outbound data staging or active persistence on unaffected core systems.</span></li>
+</ul>
+<hr>
+<h2 id="3-superintendent-cabinet">3. Superintendent / Cabinet<a class="heading-anchor" href="#3-superintendent-cabinet" aria-label="Link to section: 3. Superintendent / Cabinet">#</a></h2>
+<p><strong>Role Summary:</strong> Holds executive decision authority for <code>[District name]</code> operations, school opening or closure, School Board engagement, external spokesperson approval, and executive policy posture (including ransom demand decisions alongside Legal, Insurer, and Law Enforcement).</p>
+<h3 id="core-responsibilities-3">Core Responsibilities<a class="heading-anchor" href="#core-responsibilities-3" aria-label="Link to section: Core Responsibilities">#</a></h3>
+<ul>
+<li>Decide whether schools operate on offline continuity plans, delay opening, or close based on verified student safety and operational readiness.</li>
+<li>Keep the School Board President and Board members informed on verified facts through appropriate executive briefings.</li>
+<li>Approve external holding statements and major community updates vetted by CIO and Legal.</li>
+<li>Uphold federal FBI and CISA guidance discouraging ransom payment; ensure no district employee engages a threat actor independently.</li>
+<li>Authorize emergency budget flexibility, mutual aid requests, and staff shift coverage during extended outages.</li>
+</ul>
+<h3 id="first-60-minute-checklist-3">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-3" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Join <code>[Out-of-band bridge / phone line]</code> and receive the CIO&#39;s first verified-facts brief (separating confirmed facts from open questions).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm physical student safety status with Principals and Operations (911 phone access, door security, bell/PA, transportation).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Make and communicate an explicit school-day operational decision (normal, offline continuity, delay, or closure) before bus rollout or dismissal windows.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm Legal Counsel and Cyber Insurer have been engaged for any <code>SEV-1</code> or potential student/staff PII incident.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Brief the School Board President directly by phone so leadership is not surprised by media or parent inquiries.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Review and approve the initial holding statement prepared by Communications / PIO and Legal.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Establish executive briefing intervals and designate an acting deputy if the Superintendent is unavailable.</span></li>
+</ul>
+<hr>
+<h2 id="4-communications-pio">4. Communications / PIO<a class="heading-anchor" href="#4-communications-pio" aria-label="Link to section: 4. Communications / PIO">#</a></h2>
+<p><strong>Role Summary:</strong> Owns clear, accurate, single-voice communication for district staff, families, School Board members, and news media. Prevents rumor spirals while protecting legal accuracy and investigation integrity.</p>
+<h3 id="core-responsibilities-4">Core Responsibilities<a class="heading-anchor" href="#core-responsibilities-4" aria-label="Link to section: Core Responsibilities">#</a></h3>
+<ul>
+<li>Draft holding statements, operational updates, front-office scripts, and media responses using <a href="../templates/comms-templates.html">templates/comms-templates.md</a>.</li>
+<li>Route every internal and external message through CIO (technical accuracy) and Legal Counsel (statutory and privilege review) before sending.</li>
+<li>Maintain pre-tested <strong>backup communication channels</strong> (SMS/text alert tool, external status page, backup phone tree, local news alert portals) that work even if the district website, SIS, or email is down.</li>
+<li>Monitor local social media and news inquiries to catch misinformation early without arguing online.</li>
+<li>Ensure family notifications are plain-language, accessible, and translated into primary district home languages.</li>
+</ul>
+<h3 id="first-60-minute-checklist-4">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-4" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Join <code>[Out-of-band bridge / phone line]</code> and confirm which communication tools are still working and trusted (never assume district email or SIS messaging is intact).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Draft a short, verified <strong>Holding Statement</strong> using <a href="../templates/comms-templates.html">templates/comms-templates.md</a> without speculating on root cause, attacker identity, or data exposure.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Obtain rapid sign-off from CIO, Legal Counsel, and Superintendent before publishing any statement.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Deliver a concise one-paragraph <strong>front-office talking-points script</strong> to Building Principals and receptionists so families receive consistent answers.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Set a single media intake point and remind all staff to route reporter calls to Communications / PIO.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Announce the next scheduled update time (even if the update simply confirms investigation continues) to reduce rumor pressure.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Verify that no message promises &quot;no data was taken&quot; or uses the legal term &quot;data breach&quot; before forensics and Legal Counsel confirm facts.</span></li>
+</ul>
+<hr>
+<h2 id="5-legal-data-privacy-officer">5. Legal / Data Privacy Officer<a class="heading-anchor" href="#5-legal-data-privacy-officer" aria-label="Link to section: 5. Legal / Data Privacy Officer">#</a></h2>
+<p><strong>Role Summary:</strong> Guides statutory compliance, student and employee privacy analysis, cyber insurance breach-counsel engagement, legal privilege, evidence preservation holds, vendor DPA enforcement, and law enforcement coordination.</p>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Not legal advice:</strong> Confirm every district legal protocol, attorney-client privilege structure, and state statutory notification timeline with <code>[District name]</code>&#39;s appointed legal counsel.</p>
+</div>
+</div>
+<h3 id="core-responsibilities-5">Core Responsibilities<a class="heading-anchor" href="#core-responsibilities-5" aria-label="Link to section: Core Responsibilities">#</a></h3>
+<ul>
+<li>Engage cyber insurance panel <strong>breach counsel</strong> and direct panel forensic IR firms under legal counsel&#39;s supervision where appropriate.</li>
+<li>Issue formal litigation and evidence preservation holds so critical logs, emails, and backups are not overwritten.</li>
+<li>Assess federal (FERPA) and state student privacy / data breach notification obligations and timelines once verified forensic facts emerge.</li>
+<li>Locate and enforce third-party vendor Data Privacy Agreements (DPAs), breach notice deadlines, and indemnification clauses during vendor breaches.</li>
+<li>Coordinate with FBI and local law enforcement (including documenting any written law-enforcement delay request if applicable under state law).</li>
+</ul>
+<h3 id="first-60-minute-checklist-5">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-5" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Review initial verified facts with CIO and Superintendent; confirm whether regulated student or staff PII may be in scope.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Direct or confirm the <code>[Cyber insurer 24/7 hotline]</code> notification so panel breach counsel and panel IR firm are engaged cleanly under policy terms.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Advise the response team on disciplined written communication (record verified facts in the incident log; avoid speculative emails or unvetted chat threads).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm evidence preservation and chain-of-custody logging are underway with the Cybersecurity Lead.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">For vendor incidents, retrieve the executed contract and DPA immediately to confirm vendor notice, forensic cooperation, and deletion obligations.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Review and approve the initial holding statement from Communications / PIO before release.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm ransom demand guardrails (no unauthorized threat-actor contact; coordinate with Superintendent, Insurer, and Law Enforcement).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Open a statutory notice tracking sheet (state breach notice clock, state education agency rules, FERPA review, insurer deadlines).</span></li>
+</ul>
+<hr>
+<h2 id="6-building-principals">6. Building Principals<a class="heading-anchor" href="#6-building-principals" aria-label="Link to section: 6. Building Principals">#</a></h2>
+<p><strong>Role Summary:</strong> Keeps campuses calm, safe, and focused on students while district technology teams contain and recover systems. Translates central updates into practical building routines for teachers, office staff, and families.</p>
+<h3 id="core-responsibilities-6">Core Responsibilities<a class="heading-anchor" href="#core-responsibilities-6" aria-label="Link to section: Core Responsibilities">#</a></h3>
+<ul>
+<li>Verify physical safety systems on campus whenever network or power connectivity is degraded (911 calling, door access, bell/PA, nurse/medication records, visitor check-in).</li>
+<li>Activate offline instructional and operational continuity procedures (paper attendance, pre-planned offline lessons, printed dismissal and bus rosters).</li>
+<li>Funnel staff technical observations to one designated IT reporting channel so help desk lines do not clog with duplicates.</li>
+<li>Deliver verified front-office scripts to secretaries and remind staff not to post speculation on social media.</li>
+<li>Support teachers with approved offline alternatives so staff do not upload student rosters to unvetted free consumer apps.</li>
+</ul>
+<h3 id="first-60-minute-checklist-6">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-6" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Check campus life-safety essentials immediately: test an outside/911-capable phone line (or confirm cell backup), verify exterior door locks, bell/PA, and nurse/student emergency binders.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Activate paper attendance, paper visitor sign-in, and offline classroom fallback plans if SIS, Wi-Fi, or instructional portals are unavailable.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Brief front-office staff with the approved holding script from Communications / PIO and route any news media inquiries directly to PIO.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Collect suspicious screenshots or staff reports (for example, phishing messages or ransom screens) without forwarding active malicious links, and report them via <code>[IT help desk / reporting channel]</code>.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Remind staff not to reboot locked/suspicious computers until IT instructs them, and not to share incident details on personal social media.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Report any campus-specific safety, transportation, or special-education service gaps back to Superintendent / Cabinet.</span></li>
+</ul>
+<hr>
+<h2 id="7-finance-operations">7. Finance / Operations<a class="heading-anchor" href="#7-finance-operations" aria-label="Link to section: 7. Finance / Operations">#</a></h2>
+<p><strong>Role Summary:</strong> Protects <code>[District name]</code> financial assets, ensures employee payroll and essential district services (transportation, nutrition, facilities) continue during technology disruptions, manages cyber insurance policy documentation, and authorizes emergency recovery spending.</p>
+<h3 id="core-responsibilities-7">Core Responsibilities<a class="heading-anchor" href="#core-responsibilities-7" aria-label="Link to section: Core Responsibilities">#</a></h3>
+<ul>
+<li>Protect bank accounts, payroll transmissions, wire/ACH workflows, and vendor payment systems against business email compromise (BEC) or ERP outages.</li>
+<li>Maintain offline access to cyber insurance policy numbers, deductible terms, broker contacts, and carrier 24/7 hotlines.</li>
+<li>Coordinate emergency continuity for transportation routing, student nutrition point-of-sale, HVAC/building automation, and physical facilities.</li>
+<li>Track all incident-related expenses (IR firm, overtime, replacement hardware, notification mailings, credit monitoring) using a dedicated cost code for cyber insurance reimbursement.</li>
+<li>Enforce dual-control and known-number phone verification before approving any payroll direct-deposit or vendor banking change.</li>
+</ul>
+<h3 id="first-60-minute-checklist-7">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-7" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Pull the offline copy of <code>[District name]</code>&#39;s cyber insurance policy, policy number, deductible, and 24/7 breach hotline; support Legal and CIO on the initial claim call.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">If accounts, email, or ERP systems are affected, freeze pending vendor bank-account changes and employee direct-deposit updates until verified out of band.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Alert the district&#39;s banking institution and payroll processor if financial credentials or payroll servers may be exposed, and confirm backup payroll transmission procedures.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm offline continuity for Facilities (building access, HVAC, backup generators), Transportation (printed bus routes), and Nutrition (manual meal counts).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Open a dedicated incident cost code to track emergency procurement, staff overtime, and vendor invoices for insurance and board reporting.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm emergency spending authority with the Superintendent for rapid replacement hardware, hotspots, or backup equipment if needed.</span></li>
+</ul>
+<h2 id="related-resources">Related Resources<a class="heading-anchor" href="#related-resources" aria-label="Link to section: Related Resources">#</a></h2>
+<ul>
+<li><a href="../printables/role-cards-quick-sheet.html">Role Cards Quick Sheet One-Pager (Printable HTML)</a> | <a href="../printables/role-cards-quick-sheet.pdf">PDF</a></li>
+<li><a href="incident-response-playbook.html">Incident Response Playbook</a></li>
+<li><a href="../templates/contact-roster.csv">Contact Roster CSV</a></li>
+<li><a href="scenarios/index.html">Tabletop Scenarios Hub</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="incident-response-playbook.html"><span class="pager-dir">Previous</span><span class="pager-title">Incident response playbook</span></a>
+<a class="pager-link pager-link--next" href="multi-agency-coordination.html"><span class="pager-dir">Next</span><span class="pager-title">Multi-agency coordination</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  
+</body>
+</html>

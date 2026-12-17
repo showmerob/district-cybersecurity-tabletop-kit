@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="kit-icon-title kit-icon-desc">
+  <title id="kit-icon-title">Cybersecurity Tabletop and Incident Response Kit Icon</title>
+  <desc id="kit-icon-desc">A rounded deep navy square containing a white security shield with a cyan teal clock face and signal orange clock hand, representing timed K-12 cybersecurity tabletop exercises and first-hour incident response readiness.</desc>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B1F3A"/>
+  <path d="M 32 9 L 52 16.5 L 52 31.5 C 52 44.2 43.4 52.8 32 56.5 C 20.6 52.8 12 44.2 12 31.5 L 12 16.5 Z" fill="#FFFFFF" stroke="#0E7490" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="32" cy="32.5" r="13" fill="#EDF2F8" stroke="#13325B" stroke-width="2.4"/>
+  <line x1="32" y1="22.5" x2="32" y2="24.5" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="42" y1="32.5" x2="40" y2="32.5" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32" y1="42.5" x2="32" y2="40.5" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="22" y1="32.5" x2="24" y2="32.5" stroke="#0B1F3A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32" y1="32.5" x2="32" y2="25.5" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="32" y1="32.5" x2="38.2" y2="35.8" stroke="#C2410C" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="32" cy="32.5" r="2.4" fill="#C2410C"/>
+</svg>

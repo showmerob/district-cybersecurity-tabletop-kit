@@ -1,0 +1,1187 @@
+#!/usr/bin/env node
+/**
+ * Static site and printables generator for the Cybersecurity Tabletop and Incident Response Kit.
+ * Run from the repository root: node tools/build-site.mjs
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { Marked } from "marked";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, "..");
+
+const KIT_NAME = "Cybersecurity Tabletop and Incident Response Kit";
+
+const JOURNEY_STEPS = [
+  { num: 1, label: "Govern (GV)" },
+  { num: 2, label: "Identify (ID)" },
+  { num: 3, label: "Protect (PR)" },
+  { num: 4, label: "Detect (DE)" },
+  { num: 5, label: "Respond (RS)" },
+  { num: 6, label: "Recover (RC)" }
+];
+
+const JOURNEY_MAP = {
+  "docs/index.md": { steps: [1, 2, 3, 4, 5, 6], pill: "All 6 CSF 2.0 Functions", tone: "primary" },
+  "docs/standards-alignment.md": { steps: [1, 2, 3, 4, 5, 6], pill: "CSF 2.0 + CCRE + SP 800-61r3", tone: "primary" },
+  "docs/incident-response-playbook.md": { steps: [4, 5, 6], pill: "Detect, Respond & Recover", tone: "alert" },
+  "docs/role-cards.md": { steps: [1, 5, 6], pill: "Roles & First 60 Minutes", tone: "secondary" },
+  "docs/multi-agency-coordination.md": { steps: [1, 2, 5], pill: "Govern, Identify & Respond", tone: "accent" },
+  "docs/scenarios/index.md": { steps: [2, 3, 4, 5, 6], pill: "SP 800-84 Tabletop Suite", tone: "accent" },
+  "docs/scenarios/facilitator-guide.md": { steps: [1, 2, 3], pill: "Plan, Conduct & Improve", tone: "accent" },
+  "docs/scenarios/01-phishing-account-takeover.md": { steps: [3, 4, 5], pill: "Scenario 01: 60 to 90 min", tone: "alert" },
+  "docs/scenarios/02-districtwide-ransomware.md": { steps: [4, 5, 6], pill: "Scenario 02: 60 to 90 min", tone: "alert" },
+  "docs/scenarios/03-vendor-data-breach.md": { steps: [1, 4, 5], pill: "Scenario 03: 60 to 90 min", tone: "alert" },
+  "docs/scenarios/04-public-server-zero-day.md": { steps: [2, 3, 4, 5], pill: "Scenario 04: 60 to 90 min", tone: "alert" },
+  "templates/after-action-report.md": { steps: [2, 6], pill: "ID.IM Improvement", tone: "recovery" },
+  "templates/comms-templates.md": { steps: [5, 6], pill: "RS.CO & RC.CO Comms", tone: "secondary" },
+  "CUSTOMIZE.md": { steps: [1, 2, 3], pill: "Customize & Adopt", tone: "primary" }
+};
+
+const WIDE_PAGES = new Set([
+  "docs/standards-alignment.md",
+  "docs/incident-response-playbook.md",
+  "docs/role-cards.md",
+  "docs/multi-agency-coordination.md",
+  "docs/scenarios/index.md",
+  "docs/sources.md"
+]);
+
+const PRINTABLE_MAP = {
+  "docs/incident-response-playbook.md": {
+    base: "first-hour-incident-response",
+    label: "First-Hour Incident Response One-Pager",
+    summary: "Print or download a one-page desk reference with the SEV-1 to SEV-4 matrix, minutes 0 to 60 checklist, isolation and evidence rules, external escalation contacts, and ransom demand guidance."
+  },
+  "docs/scenarios/facilitator-guide.md": {
+    base: "facilitator-quick-reference",
+    label: "Facilitator Quick Reference One-Pager",
+    summary: "Print or download a one-page facilitator guide covering the 60 to 90 minute agenda, facilitator/note taker/evaluator roles, no-fault ground rules, stall recovery prompts, and hotwash debrief questions."
+  },
+  "docs/role-cards.md": {
+    base: "role-cards-quick-sheet",
+    label: "Role Cards Quick Sheet One-Pager",
+    summary: "Print or download a one-page summary of first-60-minute duties for all seven district incident roles plus an out-of-band bridge fill-in strip."
+  }
+};
+
+const CALLOUT_ICONS = {
+  "callout-note": '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  "callout-warning": '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  "callout-attribution": '<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+};
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/'/g, "&#39;");
+}
+
+function stripHtml(html) {
+  return String(html)
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .trim();
+}
+
+function slugify(text) {
+  const base = stripHtml(text)
+    .toLowerCase()
+    .replace(/\{\{|\}\}/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return base || "section";
+}
+
+function toPosix(p) {
+  return p.split(path.sep).join("/");
+}
+
+function fileExists(relPath) {
+  return fs.existsSync(path.join(ROOT, ...relPath.split("/")));
+}
+
+function relHref(fromHtmlPath, targetPath) {
+  const fromDir = path.posix.dirname(fromHtmlPath);
+  const rel = path.posix.relative(fromDir, targetPath);
+  return rel || path.posix.basename(targetPath);
+}
+
+/* ============================================================================
+ * PRINT-READY ONE-PAGER GENERATORS (printables/*.html)
+ * ========================================================================== */
+
+const PRINTABLE_BASE_CSS = `
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(11, 31, 58, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+    }
+    .card-header {
+      background: var(--accent, #0B1F3A);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #0B1F3A);
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.1pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(11, 31, 58, 0.32);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.5in;
+      flex-shrink: 0;
+      font-size: 8.4pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--stripe, #0E7490); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 7.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .panel {
+      border: 1.3px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #0B1F3A));
+      border-radius: 7px;
+      padding: 7.5px 9.5px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: #EDF2F8; border-color: #B8CBE0; --panel-accent: #0B1F3A; }
+    .panel--teal { background: #ECFEFF; border-color: #A5F3FC; --panel-accent: #0E7490; }
+    .panel--alert { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #C2410C; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel-head {
+      font-size: 8.9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #0B1F3A));
+      margin-bottom: 4.5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 8.6pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.2px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #EDF2F8; font-weight: 700; color: #0B1F3A; }
+    .sev-tag { display: inline-block; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-size: 7.8pt; }
+    .sev-1 { background: #C2410C; color: #FFFFFF; }
+    .sev-2 { background: #FFF7ED; color: #C2410C; border: 1px solid #C2410C; }
+    .sev-3 { background: #ECFEFF; color: #0E7490; border: 1px solid #0E7490; }
+    .sev-4 { background: #F1F5F9; color: #334155; border: 1px solid #94A3B8; }
+    .strip {
+      border-radius: 7px;
+      padding: 6.5px 9.5px;
+      border: 1.3px solid #B8CBE0;
+      background: #F8FAFC;
+      font-size: 8.4pt;
+      line-height: 1.3;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.3px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.7pt;
+      color: #475569;
+    }
+`;
+
+function generatePrintables() {
+  const dir = path.join(ROOT, "printables");
+  fs.mkdirSync(dir, { recursive: true });
+  const generated = [];
+
+  // 1. First-Hour Incident Response One-Pager
+  const firstHourHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Hour Incident Response One-Pager | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #0B1F3A; --stripe: #C2410C; }
+${PRINTABLE_BASE_CSS}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Desk Reference | Incident Playbook</span>
+        <h1>First-Hour Incident Response Checklist</h1>
+        <div class="meta">[District name] | Out-of-Band Bridge: ______________________ | Incident Log: templates/incident-log.csv</div>
+      </div>
+      <div class="tagline-box"><strong>Golden Rule:</strong> Stabilize, preserve evidence, and move to out-of-band comms. Never delete logs or pay ransom without leadership, counsel, insurer, and law enforcement.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel">
+        <h2 class="panel-head">1. Severity Triage Matrix (Kit Default, Confirm Locally)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:11%">Level</th><th style="width:36%">Criteria &amp; Examples</th><th style="width:27%">Immediate Notifications</th><th style="width:26%">Decision Authority</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="sev-tag sev-1">SEV-1</span></td><td><strong>Critical:</strong> Active ransomware, domain/IdP compromise, confirmed student/staff PII theft, multi-school outage.</td><td>CIO, Cyber Lead, Superintendent, Legal, PIO, Cyber Insurer, MS-ISAC, CISA, FBI/Law Enforcement.</td><td>Superintendent (school ops) &amp; CIO (isolation/shutdown) with Counsel.</td></tr>
+            <tr><td><span class="sev-tag sev-2">SEV-2</span></td><td><strong>High:</strong> Compromised admin or multiple staff accounts, exploited public server, vendor breach notice affecting district.</td><td>CIO, Cyber Lead, Legal/Privacy, Cabinet liaison, Cyber Insurer (notice check), MS-ISAC.</td><td>CIO / IT Director &amp; Cybersecurity Lead; Legal for privacy/notice.</td></tr>
+            <tr><td><span class="sev-tag sev-3">SEV-3</span></td><td><strong>Medium:</strong> Single non-admin phished account, isolated malware on one endpoint, contained unauthorized access attempt.</td><td>Cybersecurity Lead, IT Operations, affected building/department supervisor.</td><td>Cybersecurity Lead / IT Operations Lead.</td></tr>
+            <tr><td><span class="sev-tag sev-4">SEV-4</span></td><td><strong>Low:</strong> Unsuccessful phishing wave, blocked scan, policy violation with no data or system exposure.</td><td>IT Security queue; summary in weekly security review.</td><td>IT Security / Help Desk analyst.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="grid-3">
+        <section class="panel panel--alert">
+          <h2 class="panel-head">Minutes 0 to 15: Verify &amp; Open</h2>
+          <ul class="list">
+            <li>[ ] Confirm adverse event is real (check second source; rule out outage).</li>
+            <li>[ ] Assign initial severity (SEV-1 to SEV-4).</li>
+            <li>[ ] Name Incident Commander &amp; Scribe; open <code>incident-log.csv</code> with UTC/local timestamps.</li>
+            <li>[ ] Move response team to out-of-band phone/SMS/bridge if email or IdP is suspect.</li>
+            <li>[ ] Capture live volatile state before rebooting anything.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--teal">
+          <h2 class="panel-head">Minutes 15 to 30: Contain &amp; Preserve</h2>
+          <ul class="list">
+            <li>[ ] Isolate affected endpoints/VLANs (prefer network quarantine over power-off).</li>
+            <li>[ ] Disable compromised accounts, revoke active SSO/OAuth sessions, check mailbox rules.</li>
+            <li>[ ] Snapshot/export IdP, firewall, EDR, and cloud audit logs before rotation.</li>
+            <li>[ ] Protect and verify offline/immutable backups.</li>
+            <li>[ ] Brief Superintendent &amp; Legal on verified facts only.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--tint">
+          <h2 class="panel-head">Minutes 30 to 60: Escalate &amp; Hold</h2>
+          <ul class="list">
+            <li>[ ] Call cyber insurer hotline (request panel IR firm &amp; breach counsel before signing third-party contracts).</li>
+            <li>[ ] Notify MS-ISAC, CISA, and local law enforcement / FBI IC3 for SEV-1 or confirmed intrusion.</li>
+            <li>[ ] Draft holding statement (PIO + Legal review); do not speculate on root cause or scope.</li>
+            <li>[ ] Confirm school operations status with Principals &amp; Finance/Ops.</li>
+            <li>[ ] Set next command briefing cadence (every 60 to 120 min).</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h2 class="panel-head">2. Evidence Preservation &amp; Offline Tradeoffs</h2>
+          <ul class="list">
+            <li><strong>Preserve before wiping:</strong> Never reimage a host or delete a compromised mailbox before forensic copies and logs are secured.</li>
+            <li><strong>Chain of custody:</strong> Log who collected each artifact, exact timestamp, hash (if available), storage location, and every handoff.</li>
+            <li><strong>Taking systems offline:</strong> Isolate first when spread is active; coordinate shutdown of life-safety, phones, HVAC, or bell/PA systems with Facilities and Superintendent.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--alert">
+          <h2 class="panel-head">3. Ransom Demands &amp; Legal Notice Rules</h2>
+          <ul class="list">
+            <li><strong>Ransom guidance:</strong> FBI and CISA strongly discourage paying ransom; payment does not guarantee recovery or deletion of stolen data.</li>
+            <li><strong>No solo engagement:</strong> Never reply to threat actors or negotiate without Superintendent, Legal Counsel, Cyber Insurer, and Law Enforcement.</li>
+            <li><strong>Breach notice:</strong> Do not declare a legal "data breach" in public or email until Legal Counsel confirms facts against state law and FERPA.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="strip">
+        <strong>Fill-In Emergency Contacts (Keep Printed Copy Offline):</strong><br>
+        CIO / IT Director: ______________________ | Cyber Lead: ______________________ | Superintendent: ______________________<br>
+        Legal Counsel: _________________________ | Cyber Insurer 24/7 Hotline &amp; Policy #: _______________________________________<br>
+        MS-ISAC SOC: __________________________ | CISA Regional / cisa.gov/report | FBI Field Office / ic3.gov | Local Police: ____________
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Cybersecurity Tabletop and Incident Response Kit | Full playbook &amp; decision trees: docs/incident-response-playbook.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "first-hour-incident-response.html"), firstHourHtml, "utf8");
+  generated.push("printables/first-hour-incident-response.html");
+
+  // 2. Facilitator Quick Reference One-Pager
+  const facilitatorHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facilitator Quick Reference One-Pager | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #0E7490; --stripe: #0B1F3A; }
+${PRINTABLE_BASE_CSS}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">NIST SP 800-84 Exercise Aid</span>
+        <h1>Tabletop Facilitator Quick Reference</h1>
+        <div class="meta">Scenario: ___________________________ | Date: ____________ | Facilitator: ___________________ | Note Taker: ___________________</div>
+      </div>
+      <div class="tagline-box"><strong>Core Principle:</strong> Test the plan, not the people. Every gap found in a tabletop is a win you did not have to pay for in a real incident.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel">
+        <h2 class="panel-head">1. Standard 60 to 90 Minute Exercise Run-of-Show</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:15%">Clock</th><th style="width:22%">Segment</th><th style="width:63%">Facilitator Actions &amp; Pacing Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>-10 to 0 min</strong></td><td>Room &amp; Packet Setup</td><td>Distribute printed role cards, incident log, and contact roster. Verify timer, whiteboard, and note taker readiness. Confirm real-world "no-duff" stop phrase.</td></tr>
+            <tr><td><strong>0 to 10 min</strong></td><td>Welcome &amp; Ground Rules</td><td>State exercise objectives and CSF 2.0 focus. Read no-fault rules aloud. Confirm participants speak for their role using today's real policies, not ideal future tools.</td></tr>
+            <tr><td><strong>T+0 (10 min)</strong></td><td>Inject 1: Initial Signal</td><td>Read Inject 1 verbatim. Ask IT/Cyber to triage severity and name Incident Commander. Keep room from jumping ahead to recovery.</td></tr>
+            <tr><td><strong>T+15 (12 min)</strong></td><td>Inject 2: Escalation</td><td>Introduce scope expansion. Pull in Superintendent, Legal, and Ops/Principals. Test out-of-band comms and containment tradeoffs.</td></tr>
+            <tr><td><strong>T+30 (12 min)</strong></td><td>Inject 3: Complication</td><td>Introduce operational, media, vendor, or ransom twist. Check decision authority, insurer call, and draft holding statement.</td></tr>
+            <tr><td><strong>T+45 (12 min)</strong></td><td>Inject 4: Pressure Peak</td><td>Force a hard call (offline systems, law enforcement, board/family update, evidence preservation). Log unresolved policy questions.</td></tr>
+            <tr><td><strong>T+60 (10 min)</strong></td><td>Inject 5: Recovery &amp; Hand-Off</td><td>Shift to eradication verification, clean restore order, and sustained comms. Optionally run T+75 inject for 90-minute sessions.</td></tr>
+            <tr><td><strong>Final 15 min</strong></td><td>Hotwash Debrief</td><td>Collect immediate reactions while fresh: 3 strengths, 3 gaps, top 3 30-day actions. Assign AAR owner before dismissing the room.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel panel--tint">
+          <h2 class="panel-head">2. Exercise Control Roles (SP 800-84)</h2>
+          <ul class="list">
+            <li><strong>Facilitator:</strong> Controls pacing, reads injects, draws out quieter roles, parks side-tangents in a "parking lot", protects the blameless tone.</li>
+            <li><strong>Note Taker / Scribe:</strong> Records timestamped decisions, missing contacts, unclear authorities, and verbatim policy questions in the incident log.</li>
+            <li><strong>Evaluator:</strong> Observes actions against expected objectives and CSF 2.0 categories; scores readiness evidence for the AAR and CoSN CCRE CR.</li>
+            <li><strong>Participants:</strong> Respond in role using actual current capabilities ("play the district we have today").</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--teal">
+          <h2 class="panel-head">3. Ground Rules (Read Aloud at Start)</h2>
+          <ul class="list">
+            <li><strong>No-fault learning environment:</strong> We are testing plans, playbooks, and handoffs, never grading individuals.</li>
+            <li><strong>No fighting the scenario:</strong> Accept injects as given even if you think a control would have blocked it; note the control as a strength and keep moving.</li>
+            <li><strong>No real-world panic:</strong> Prefix any live phone or email test with "EXERCISE, EXERCISE, EXERCISE" or simulate external calls in the room.</li>
+            <li><strong>Real-world stop phrase:</strong> Say "REAL-WORLD PAUSE" immediately if an actual district emergency occurs during the drill.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel panel--alert">
+          <h2 class="panel-head">4. Prompts When Discussion Stalls or Drifts</h2>
+          <ul class="list">
+            <li><em>"Assume that tool is unavailable right now. What is Plan B?"</em></li>
+            <li><em>"Who specifically has authority to make that call if the [Role] is unreachable?"</em></li>
+            <li><em>"Let's hear from [Principals / PIO / Legal / Finance]: what do you need from IT in the next 15 minutes?"</em></li>
+            <li><em>"Good question for the parking lot. Given only what we know at T+30, what decision do we make right now?"</em></li>
+          </ul>
+        </section>
+
+        <section class="panel panel--green">
+          <h2 class="panel-head">5. Hotwash Debrief &amp; CCRE Evidence Capture</h2>
+          <ul class="list">
+            <li>What worked well today that we should protect and repeat?</li>
+            <li>Where did handoffs, contact numbers, or decision authority stall?</li>
+            <li>Which assumption turned out to be missing from our written playbook?</li>
+            <li><strong>Within 10 business days:</strong> Publish <code>templates/after-action-report.md</code> with owners and target dates, then file the AAR as evidence for your CoSN CCRE CR ratings.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="card-footer">
+      <span>Cybersecurity Tabletop and Incident Response Kit | Full guide: docs/scenarios/facilitator-guide.html</span>
+      <span>Content: CC BY 4.0 | Aligned to NIST SP 800-84</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "facilitator-quick-reference.html"), facilitatorHtml, "utf8");
+  generated.push("printables/facilitator-quick-reference.html");
+
+  // 3. Role Cards Quick Sheet One-Pager
+  const roleCardsHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role Cards Quick Sheet One-Pager | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #13325B; --stripe: #0E7490; }
+${PRINTABLE_BASE_CSS}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Quick Sheet | 7 District Roles</span>
+        <h1>Incident Response Role Cards Summary</h1>
+        <div class="meta">[District name] | Use during tabletops and real SEV-1 / SEV-2 activations | Full checklists: docs/role-cards.html</div>
+      </div>
+      <div class="tagline-box"><strong>Clarity Under Pressure:</strong> Every role has a clear lane, a backup designee, and a first-60-minute checklist before an incident begins.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel">
+        <h2 class="panel-head">First-60-Minute Responsibilities Across All Seven District Roles</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:20%">District Role</th><th style="width:24%">Core Authority &amp; Lane</th><th style="width:56%">First-60-Minute Priority Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. CIO / IT Director</strong><br><span style="color:#475569">Technical IC</span></td>
+              <td>Technical Incident Commander; approves system isolation and recovery order with Superintendent.</td>
+              <td>Open incident log &amp; out-of-band bridge; validate severity; authorize containment/isolation; brief Superintendent &amp; Legal; initiate cyber insurer/IR firm request; set 60-min tech sync.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Cybersecurity Lead</strong><br><span style="color:#475569">Triage &amp; Containment</span></td>
+              <td>Leads detection, scoping, containment, forensic preservation, and threat hunting.</td>
+              <td>Verify IOCs and scope; quarantine affected hosts/accounts; revoke sessions/tokens; preserve volatile memory and cloud/EDR/IdP logs with chain of custody; protect offline backups; report to MS-ISAC/CISA.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Superintendent / Cabinet</strong><br><span style="color:#475569">Executive Authority</span></td>
+              <td>Final authority on school closures, operational continuity, board briefings, and ransom policy.</td>
+              <td>Receive initial verified brief; decide instructional/school-day continuity; activate Cabinet &amp; Board President alert; approve external holding statement; back Legal/Insurer/Law Enforcement escalation.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Communications / PIO</strong><br><span style="color:#475569">Internal &amp; Public Comms</span></td>
+              <td>Owns single-voice messaging for staff, families, board, and media; monitors rumors.</td>
+              <td>Draft verified holding statement (no speculation); route all copy through Legal &amp; CIO for accuracy; prepare backup delivery channel if district email/site is down; set update schedule &amp; media intake line.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Legal / Data Privacy Officer</strong><br><span style="color:#475569">Compliance &amp; Privilege</span></td>
+              <td>Guides statutory breach duties, FERPA/state privacy review, insurer/IR engagement, and privilege.</td>
+              <td>Direct breach counsel engagement via cyber insurer; advise on legal privilege and evidence holds; review vendor DPA notice clauses; vet all external statements; track statutory notification clocks.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Building Principals</strong><br><span style="color:#475569">Campus Operations</span></td>
+              <td>Leads building continuity, classroom instruction fallback, student safety, and staff calm.</td>
+              <td>Verify bell/PA, phones, doors, and student safety systems; activate paper attendance/offline lesson plans; route staff tech reports to one channel; reinforce "no social media speculation"; brief office staff.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Finance / Operations</strong><br><span style="color:#475569">Continuity &amp; Emergency Spend</span></td>
+              <td>Protects payroll, banking, procurement, transportation, nutrition, and facilities continuity.</td>
+              <td>Verify payroll/AP/wire-transfer controls and bank fraud alerts; confirm cyber insurance policy number &amp; deductible; authorize emergency IR/hardware spend; coordinate bus routing, nutrition, and building systems.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel panel--teal">
+          <h2 class="panel-head">Cross-Role Handoff Rules</h2>
+          <ul class="list">
+            <li><strong>One verified source of truth:</strong> All roles work from the same timestamped status log maintained by the Scribe.</li>
+            <li><strong>Separate facts from hypotheses:</strong> Label unconfirmed details clearly as "unverified" in every Cabinet and PIO update.</li>
+            <li><strong>Name a deputy for every role:</strong> Record a primary and backup designee on <code>templates/contact-roster.csv</code> before exercise day.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--alert">
+          <h2 class="panel-head">Universal "Do Not" Guardrails (All Roles)</h2>
+          <ul class="list">
+            <li>Do not discuss containment steps or unverified data exposure on compromised district email or chat.</li>
+            <li>Do not promise families or media that "no data was accessed" before forensics confirm scope.</li>
+            <li>Do not paste incident logs, IPs, hostnames, or student/staff PII into consumer AI tools.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="strip">
+        <strong>Local Command &amp; Out-of-Band Bridge Assignment (Fill In Before Storing Offline):</strong><br>
+        Out-of-Band Voice / SMS Channel: _____________________________________ | Physical Command Room: _________________________<br>
+        Primary / Backup Scribe: _____________________________________________ | Last Roster Verification Date: ____________________
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Cybersecurity Tabletop and Incident Response Kit | Full role cards: docs/role-cards.html</span>
+      <span>Content: CC BY 4.0 | Print and keep offline</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "role-cards-quick-sheet.html"), roleCardsHtml, "utf8");
+  generated.push("printables/role-cards-quick-sheet.html");
+
+  return generated;
+}
+
+/* ============================================================================
+ * NAVIGATION, BREADCRUMBS, AND MARKDOWN -> HTML RENDERER
+ * ========================================================================== */
+
+function listMarkdownFiles() {
+  const rootDocs = ["README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
+  const found = [];
+  for (const name of rootDocs) {
+    if (!fileExists(name)) {
+      throw new Error(`Required Markdown file missing: ${name}`);
+    }
+    found.push(name);
+  }
+
+  function walk(dirRel) {
+    const abs = path.join(ROOT, ...dirRel.split("/"));
+    if (!fs.existsSync(abs)) return;
+    const entries = fs.readdirSync(abs, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+    for (const entry of entries) {
+      const childRel = `${dirRel}/${entry.name}`;
+      if (entry.isDirectory()) {
+        walk(childRel);
+      } else if (entry.isFile() && entry.name.endsWith(".md")) {
+        found.push(childRel);
+      }
+    }
+  }
+
+  walk("docs");
+  walk("templates");
+  if (fileExists("tools/README.md")) {
+    found.push("tools/README.md");
+  }
+  return found;
+}
+
+function buildNavGroups() {
+  return [
+    {
+      title: "Start here",
+      tone: "primary",
+      items: [
+        { label: "Home", href: "index.html" },
+        { label: "About this kit", href: "README.html" },
+        { label: "Documentation hub", href: "docs/index.html" },
+        { label: "Standards alignment", href: "docs/standards-alignment.html" },
+        { label: "Customize this kit", href: "CUSTOMIZE.html" },
+        { label: "Use with AI assistants", href: "docs/using-with-ai-tools.html" }
+      ]
+    },
+    {
+      title: "Incident response",
+      tone: "alert",
+      items: [
+        { label: "Incident response playbook", href: "docs/incident-response-playbook.html" },
+        { label: "Role cards", href: "docs/role-cards.html" },
+        { label: "Multi-agency coordination", href: "docs/multi-agency-coordination.html" }
+      ]
+    },
+    {
+      title: "Tabletop exercises",
+      tone: "accent",
+      items: [
+        { label: "Scenarios hub", href: "docs/scenarios/index.html" },
+        { label: "Facilitator guide", href: "docs/scenarios/facilitator-guide.html" },
+        { label: "01: Phishing & account takeover", href: "docs/scenarios/01-phishing-account-takeover.html" },
+        { label: "02: Districtwide ransomware", href: "docs/scenarios/02-districtwide-ransomware.html" },
+        { label: "03: Vendor data breach", href: "docs/scenarios/03-vendor-data-breach.html" },
+        { label: "04: Public server zero-day", href: "docs/scenarios/04-public-server-zero-day.html" }
+      ]
+    },
+    {
+      title: "Templates & sources",
+      tone: "secondary",
+      items: [
+        { label: "After-action report template", href: "templates/after-action-report.html" },
+        { label: "Communications templates", href: "templates/comms-templates.html" },
+        { label: "Sources and attribution", href: "docs/sources.html" }
+      ]
+    },
+    {
+      title: "Project",
+      tone: "neutral",
+      items: [
+        { label: "Contributing", href: "CONTRIBUTING.html" },
+        { label: "Changelog", href: "CHANGELOG.html" },
+        { label: "Content license", href: "LICENSE-CONTENT.html" }
+      ]
+    }
+  ];
+}
+
+function buildPagerOrder() {
+  return [
+    { href: "README.html", label: "About this kit" },
+    { href: "docs/index.html", label: "Documentation hub" },
+    { href: "docs/standards-alignment.html", label: "Standards alignment" },
+    { href: "docs/incident-response-playbook.html", label: "Incident response playbook" },
+    { href: "docs/role-cards.html", label: "Role cards" },
+    { href: "docs/multi-agency-coordination.html", label: "Multi-agency coordination" },
+    { href: "docs/scenarios/index.html", label: "Tabletop scenarios hub" },
+    { href: "docs/scenarios/facilitator-guide.html", label: "Facilitator guide" },
+    { href: "docs/scenarios/01-phishing-account-takeover.html", label: "Scenario 01: Phishing and account takeover" },
+    { href: "docs/scenarios/02-districtwide-ransomware.html", label: "Scenario 02: Districtwide ransomware" },
+    { href: "docs/scenarios/03-vendor-data-breach.html", label: "Scenario 03: Vendor data breach" },
+    { href: "docs/scenarios/04-public-server-zero-day.html", label: "Scenario 04: Public server zero-day" },
+    { href: "templates/after-action-report.html", label: "After-action report template" },
+    { href: "templates/comms-templates.html", label: "Communications templates" },
+    { href: "docs/using-with-ai-tools.html", label: "Use with AI assistants" },
+    { href: "docs/sources.html", label: "Sources and attribution" },
+    { href: "CUSTOMIZE.html", label: "Customize this kit" },
+    { href: "CONTRIBUTING.html", label: "Contributing" },
+    { href: "CHANGELOG.html", label: "Changelog" },
+    { href: "LICENSE-CONTENT.html", label: "Content license" }
+  ];
+}
+
+function findNavContext(navGroups, outHtmlPath) {
+  for (const group of navGroups) {
+    for (const item of group.items) {
+      if (item.href === outHtmlPath) {
+        const ctx = { groupTitle: group.title, tone: group.tone, itemLabel: item.label };
+        if (outHtmlPath.startsWith("docs/scenarios/") && outHtmlPath !== "docs/scenarios/index.html") {
+          ctx.parentHref = "docs/scenarios/index.html";
+          ctx.parentLabel = "Tabletop exercises";
+        }
+        return ctx;
+      }
+    }
+  }
+  return { groupTitle: "Documentation", tone: "neutral", itemLabel: outHtmlPath };
+}
+
+function renderNavHtml(navGroups, currentHtmlPath) {
+  const parts = [];
+  for (const group of navGroups) {
+    parts.push(`<div class="nav-group nav-group--${group.tone}">`);
+    parts.push(`<h2 class="nav-group-title">${escapeHtml(group.title)}</h2>`);
+    parts.push('<ul class="nav-list">');
+    for (const item of group.items) {
+      const href = relHref(currentHtmlPath, item.href);
+      const current = item.href === currentHtmlPath ? ' aria-current="page"' : "";
+      parts.push(`<li><a class="nav-link" href="${escapeAttr(href)}"${current}>${escapeHtml(item.label)}</a></li>`);
+    }
+    parts.push("</ul>");
+    parts.push("</div>");
+  }
+  return parts.join("\n");
+}
+
+function renderJourneyBlock(mdRelPath, navCtx) {
+  const journey = JOURNEY_MAP[mdRelPath];
+  if (journey) {
+    const activeSet = new Set(journey.steps);
+    const activeLabels = journey.steps.map((n) => JOURNEY_STEPS[n - 1].label).join(", ");
+    const ariaLabel = `${journey.pill}: NIST CSF 2.0 functions ${activeLabels}`;
+    const pillClass =
+      journey.tone === "primary" ? "step-pill" : `step-pill step-pill--${journey.tone}`;
+    const barClass =
+      journey.tone === "alert"
+        ? "journey-bar journey-bar--alert"
+        : journey.tone === "accent"
+          ? "journey-bar journey-bar--accent"
+          : "journey-bar";
+
+    const segments = JOURNEY_STEPS.map((s) => {
+      let cls = "journey-seg";
+      if (activeSet.has(s.num)) cls += " is-current";
+      return `<span class="${cls}" title="${escapeAttr(s.label)}"></span>`;
+    }).join("");
+
+    return `<div class="journey-header">
+  <div class="journey-meta">
+    <span class="${pillClass}">${escapeHtml(journey.pill)}</span>
+    <span class="journey-step-label">CSF 2.0: ${escapeHtml(activeLabels)}</span>
+  </div>
+  <div class="${barClass}" role="img" aria-label="${escapeAttr(ariaLabel)}">${segments}</div>
+</div>`;
+  }
+
+  const toneMap = {
+    secondary: "step-pill step-pill--secondary",
+    accent: "step-pill step-pill--accent",
+    alert: "step-pill step-pill--alert",
+    recovery: "step-pill step-pill--recovery"
+  };
+  const pillToneClass = toneMap[navCtx.tone] || "step-pill step-pill--neutral";
+
+  return `<div class="journey-header">
+  <div class="journey-meta">
+    <span class="${pillToneClass}">${escapeHtml(navCtx.groupTitle)}</span>
+  </div>
+</div>`;
+}
+
+function renderBreadcrumbs(currentHtmlPath, navCtx, pageTitlePlain) {
+  const homeHref = relHref(currentHtmlPath, "index.html");
+  const crumbs = [`<li><a href="${escapeAttr(homeHref)}">Home</a></li>`];
+  if (navCtx.parentHref && navCtx.parentHref !== currentHtmlPath) {
+    const parentHref = relHref(currentHtmlPath, navCtx.parentHref);
+    crumbs.push(`<li><a href="${escapeAttr(parentHref)}">${escapeHtml(navCtx.parentLabel)}</a></li>`);
+  } else {
+    crumbs.push(`<li><span>${escapeHtml(navCtx.groupTitle)}</span></li>`);
+  }
+  crumbs.push(`<li aria-current="page"><span>${escapeHtml(navCtx.itemLabel || pageTitlePlain)}</span></li>`);
+  return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${crumbs.join("")}</ol></nav>`;
+}
+
+function renderPager(currentHtmlPath, pagerOrder) {
+  const idx = pagerOrder.findIndex((p) => p.href === currentHtmlPath);
+  if (idx === -1) return "";
+  const prev = idx > 0 ? pagerOrder[idx - 1] : null;
+  const next = idx < pagerOrder.length - 1 ? pagerOrder[idx + 1] : null;
+  if (!prev && !next) return "";
+
+  const prevHtml = prev
+    ? `<a class="pager-link pager-link--prev" href="${escapeAttr(relHref(currentHtmlPath, prev.href))}"><span class="pager-dir">Previous</span><span class="pager-title">${escapeHtml(prev.label)}</span></a>`
+    : "<div></div>";
+
+  const nextHtml = next
+    ? `<a class="pager-link pager-link--next" href="${escapeAttr(relHref(currentHtmlPath, next.href))}"><span class="pager-dir">Next</span><span class="pager-title">${escapeHtml(next.label)}</span></a>`
+    : "<div></div>";
+
+  return `<nav class="pager" aria-label="Page pagination">\n${prevHtml}\n${nextHtml}\n</nav>`;
+}
+
+function renderPrintablePanel(mdRelPath, currentHtmlPath) {
+  const info = PRINTABLE_MAP[mdRelPath];
+  if (!info) return "";
+  const pngRel = `printables/${info.base}.png`;
+  const pdfRel = `printables/${info.base}.pdf`;
+  const htmlRel = `printables/${info.base}.html`;
+  const hasPng = fileExists(pngRel);
+  const hasPdf = fileExists(pdfRel);
+  const hasHtml = fileExists(htmlRel);
+  if (!hasPng && !hasPdf && !hasHtml) return "";
+
+  const thumb = hasPng
+    ? `<a class="printable-card-thumb" href="${escapeAttr(relHref(currentHtmlPath, hasPdf ? pdfRel : htmlRel))}"><img src="${escapeAttr(relHref(currentHtmlPath, pngRel))}" alt="Preview of the print-ready ${escapeAttr(info.label)}" loading="lazy"></a>`
+    : "";
+
+  const actions = [];
+  if (hasPdf) {
+    actions.push(`<a class="btn btn-primary" href="${escapeAttr(relHref(currentHtmlPath, pdfRel))}">Download print-ready PDF</a>`);
+  }
+  if (hasHtml) {
+    actions.push(`<a class="btn btn-secondary" href="${escapeAttr(relHref(currentHtmlPath, htmlRel))}">Open printable layout (HTML)</a>`);
+  }
+
+  return `<section class="printable-card-panel" aria-label="Print-ready ${escapeAttr(info.label)}">
+  ${thumb}
+  <div class="printable-card-info">
+    <h2>Print-ready ${escapeHtml(info.label)}</h2>
+    <p>${escapeHtml(info.summary)}</p>
+    <div class="printable-card-actions">
+      ${actions.join("\n      ")}
+    </div>
+  </div>
+</section>`;
+}
+
+function renderPageToc(tocItems) {
+  if (tocItems.length < 3) return "";
+  const items = tocItems
+    .map((item) => `<li><a class="page-toc-link" href="#${escapeAttr(item.id)}">${escapeHtml(item.text)}</a></li>`)
+    .join("\n");
+  return `<nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    ${items}
+  </ul>
+</nav>`;
+}
+
+function classifyCallout(blockquoteInnerHtml) {
+  const match = blockquoteInnerHtml.match(/^\s*<p>\s*<strong>([^<]+)<\/strong>/i);
+  if (!match) return null;
+  const lead = match[1].trim();
+  if (/important|warning|caution|not legal advice|danger|alert|hard rule|severity|sev-1|critical|never upload|ransom|security warning/i.test(lead)) {
+    return "callout-warning";
+  }
+  if (/attribution|copyright|independence|credit/i.test(lead)) {
+    return "callout-attribution";
+  }
+  if (/^(?:note|summary|key|tip|why|reminder|facilitator|evidence|ground rules|inject)\b/i.test(lead)) {
+    return "callout-note";
+  }
+  return null;
+}
+
+function transformTextNodes(html, transformer) {
+  const skipTags = new Set(["code", "pre", "script", "style", "a"]);
+  const tagRegex = /(<\/?[a-zA-Z][^>]*>|<!--[\s\S]*?-->)/g;
+  const parts = html.split(tagRegex);
+  let skipDepth = 0;
+
+  for (let i = 0; i < parts.length; i++) {
+    const token = parts[i];
+    if (!token) continue;
+    if (token.startsWith("<")) {
+      const openMatch = token.match(/^<([a-zA-Z0-9-]+)(?:\s|>|\/)/);
+      const closeMatch = token.match(/^<\/([a-zA-Z0-9-]+)\s*>/);
+      if (openMatch && !token.endsWith("/>")) {
+        if (skipTags.has(openMatch[1].toLowerCase())) skipDepth++;
+      } else if (closeMatch) {
+        if (skipTags.has(closeMatch[1].toLowerCase()) && skipDepth > 0) skipDepth--;
+      }
+    } else if (skipDepth === 0) {
+      parts[i] = transformer(token);
+    }
+  }
+  return parts.join("");
+}
+
+function highlightPlaceholders(html) {
+  return transformTextNodes(html, (text) =>
+    text.replace(/\{\{[A-Z0-9_]+\}\}/g, (match) => `<mark class="ph">${match}</mark>`)
+  );
+}
+
+function attachDiagramCaptions(html) {
+  return html.replace(
+    /(<figure class="diagram">[\s\S]*?<\/div>\s*)<\/figure>\s*<p>\s*(?:<em>\s*\(?(Diagram description:[\s\S]*?)\)?\s*<\/em>|<strong>\s*(Diagram description:)\s*<\/strong>([\s\S]*?))\s*<\/p>/gi,
+    (_m, figStart, emText, strongLabel, strongRest) => {
+      const captionHtml = emText
+        ? emText.replace(/^Diagram description:/i, "<strong>Diagram description:</strong>")
+        : `<strong>${strongLabel}</strong>${strongRest}`;
+      return `${figStart}<figcaption class="diagram-caption">${captionHtml}</figcaption>\n</figure>`;
+    }
+  );
+}
+
+function rewriteHref(href) {
+  if (!href) return href;
+  if (/^(?:https?:|mailto:|tel:|#)/i.test(href)) return href;
+  const hashIdx = href.indexOf("#");
+  const pathPart = hashIdx === -1 ? href : href.slice(0, hashIdx);
+  const hashPart = hashIdx === -1 ? "" : href.slice(hashIdx);
+  if (pathPart.endsWith(".md")) {
+    return pathPart.slice(0, -3) + ".html" + hashPart;
+  }
+  return href;
+}
+
+function renderMermaidScripts(currentHtmlPath) {
+  const mermaidSrc = relHref(currentHtmlPath, "assets/vendor/mermaid.min.js");
+  return `<script src="${escapeAttr(mermaidSrc)}"></script>
+<script>
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      fontSize: "15px",
+      primaryColor: "#EDF2F8",
+      primaryTextColor: "#0F172A",
+      primaryBorderColor: "#0B1F3A",
+      secondaryColor: "#ECFEFF",
+      secondaryTextColor: "#0F172A",
+      secondaryBorderColor: "#0E7490",
+      tertiaryColor: "#FFF7ED",
+      tertiaryTextColor: "#0F172A",
+      tertiaryBorderColor: "#C2410C",
+      lineColor: "#475569",
+      textColor: "#0F172A",
+      mainBkg: "#FFFFFF",
+      nodeBorder: "#0B1F3A",
+      clusterBkg: "#F8FAFC",
+      clusterBorder: "#CBD5E1",
+      edgeLabelBackground: "#FFFFFF"
+    },
+    flowchart: { useMaxWidth: true }
+  });
+}
+</script>`;
+}
+
+function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
+  const mdAbsPath = path.join(ROOT, ...mdRelPath.split("/"));
+  const outHtmlPath = mdRelPath.replace(/\.md$/, ".html");
+  const outAbsPath = path.join(ROOT, ...outHtmlPath.split("/"));
+  const rawMd = fs.readFileSync(mdAbsPath, "utf8");
+
+  const usedIds = new Map();
+  const tocItems = [];
+  let firstH1Html = null;
+  let firstH1Text = null;
+  let hasMermaid = false;
+
+  function uniqueId(text) {
+    const base = slugify(text);
+    const count = usedIds.get(base) || 0;
+    usedIds.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count + 1}`;
+  }
+
+  const marked = new Marked({ gfm: true, breaks: false });
+  marked.use({
+    renderer: {
+      heading(text, level) {
+        if (level === 1 && firstH1Html === null) {
+          firstH1Html = text;
+          firstH1Text = stripHtml(text);
+          return "";
+        }
+        const effectiveLevel = level === 1 ? 2 : level;
+        const plain = stripHtml(text);
+        const id = uniqueId(plain);
+        if (effectiveLevel === 2) {
+          tocItems.push({ id, text: plain });
+        }
+        return `<h${effectiveLevel} id="${escapeAttr(id)}">${text}<a class="heading-anchor" href="#${escapeAttr(id)}" aria-label="Link to section: ${escapeAttr(plain)}">#</a></h${effectiveLevel}>\n`;
+      },
+
+      code(code, infostring, escaped) {
+        const lang = (infostring || "").trim().split(/\s+/)[0]?.toLowerCase() || "";
+        if (lang === "mermaid") {
+          hasMermaid = true;
+          const safe = escaped ? code : escapeHtml(code.replace(/\n$/, ""));
+          return `<figure class="diagram">\n<div class="diagram-canvas">\n<pre class="mermaid">${safe}</pre>\n<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>\n</div>\n</figure>\n`;
+        }
+        const safeCode = escaped ? code : escapeHtml(code.replace(/\n$/, "") + "\n");
+        const cls = lang ? ` class="language-${escapeAttr(lang)}"` : "";
+        return `<pre><code${cls}>${safeCode}</code></pre>\n`;
+      },
+
+      blockquote(quote) {
+        const calloutClass = classifyCallout(quote);
+        if (calloutClass) {
+          const icon = CALLOUT_ICONS[calloutClass] || CALLOUT_ICONS["callout-note"];
+          return `<div class="callout ${calloutClass}">\n${icon}<div class="callout-body">\n${quote}</div>\n</div>\n`;
+        }
+        return `<blockquote>\n${quote}</blockquote>\n`;
+      },
+
+      checkbox() {
+        return "";
+      },
+
+      listitem(text, task, checked) {
+        if (task) {
+          const boxClass = checked ? "task-box is-checked" : "task-box";
+          const mark = checked ? "&#10003;" : "";
+          const sr = checked ? "Checked: " : "Unchecked: ";
+          return `<li class="task-list-item"><span class="${boxClass}" aria-hidden="true">${mark}</span><span class="sr-only">${sr}</span><span class="task-text">${text.trim()}</span></li>\n`;
+        }
+        return `<li>${text}</li>\n`;
+      },
+
+      list(body, ordered, start) {
+        const tag = ordered ? "ol" : "ul";
+        const startAttr = ordered && start !== 1 ? ` start="${start}"` : "";
+        const cls = !ordered && body.includes('class="task-list-item"') ? ' class="task-list"' : "";
+        return `<${tag}${cls}${startAttr}>\n${body}</${tag}>\n`;
+      },
+
+      table(header, body) {
+        const tbody = body ? `<tbody>\n${body}</tbody>\n` : "";
+        return `<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">\n<table>\n<thead>\n${header}</thead>\n${tbody}</table>\n</div>\n`;
+      },
+
+      tablecell(content, flags) {
+        const align = flags.align ? ` style="text-align:${escapeAttr(flags.align)}"` : "";
+        if (flags.header) {
+          return `<th scope="col"${align}>${content}</th>\n`;
+        }
+        const empty = content.trim() === "";
+        const cls = empty ? ' class="fill-cell"' : "";
+        return `<td${cls}${align}>${empty ? "" : content}</td>\n`;
+      },
+
+      link(href, title, text) {
+        const rewritten = rewriteHref(href || "");
+        const titleAttr = title ? ` title="${escapeAttr(title)}"` : "";
+        if (/^https?:\/\//i.test(rewritten)) {
+          return `<a href="${escapeAttr(rewritten)}"${titleAttr} rel="noopener">${text}<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>`;
+        }
+        return `<a href="${escapeAttr(rewritten)}"${titleAttr}>${text}</a>`;
+      },
+
+      image(href, title, text) {
+        const alt = text && text.trim() ? text.trim() : "Illustration";
+        const titleAttr = title ? ` title="${escapeAttr(title)}"` : "";
+        return `<img src="${escapeAttr(href || "")}" alt="${escapeAttr(alt)}"${titleAttr} loading="lazy">`;
+      }
+    }
+  });
+
+  let bodyHtml = marked.parse(rawMd);
+  bodyHtml = attachDiagramCaptions(bodyHtml);
+  bodyHtml = highlightPlaceholders(bodyHtml);
+
+  const navCtx = findNavContext(navGroups, outHtmlPath);
+  const pageTitlePlain = firstH1Text || navCtx.itemLabel || KIT_NAME;
+  const pageTitleHtml = highlightPlaceholders(firstH1Html || escapeHtml(pageTitlePlain));
+
+  const cssHref = relHref(outHtmlPath, "assets/css/site.css");
+  const jsHref = relHref(outHtmlPath, "assets/js/site.js");
+  const iconHref = relHref(outHtmlPath, "assets/kit-icon.svg");
+  const homeHref = relHref(outHtmlPath, "index.html");
+  const licenseHref = relHref(outHtmlPath, "LICENSE");
+  const contentLicenseHref = relHref(outHtmlPath, "LICENSE-CONTENT.html");
+
+  const navHtml = renderNavHtml(navGroups, outHtmlPath);
+  const breadcrumbsHtml = renderBreadcrumbs(outHtmlPath, navCtx, pageTitlePlain);
+  const journeyHtml = renderJourneyBlock(mdRelPath, navCtx);
+  const printablePanelHtml = renderPrintablePanel(mdRelPath, outHtmlPath);
+  const pageTocHtml = renderPageToc(tocItems);
+  const pagerHtml = renderPager(outHtmlPath, pagerOrder);
+  const mermaidHtml = hasMermaid ? renderMermaidScripts(outHtmlPath) : "";
+  const bodyClassAttr = WIDE_PAGES.has(mdRelPath) ? ' class="wide-page"' : "";
+
+  const fullTitle = pageTitlePlain === KIT_NAME ? KIT_NAME : `${pageTitlePlain} | ${KIT_NAME}`;
+
+  const docHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(fullTitle)}</title>
+  <meta name="description" content="${escapeAttr(`${pageTitlePlain} - ${KIT_NAME}`)}">
+  <link rel="icon" href="${escapeAttr(iconHref)}" type="image/svg+xml">
+  <link rel="stylesheet" href="${escapeAttr(cssHref)}">
+</head>
+<body${bodyClassAttr}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="${escapeAttr(homeHref)}">
+        <img class="site-brand-icon" src="${escapeAttr(iconHref)}" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>${escapeHtml(KIT_NAME)}</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="${escapeAttr(homeHref)}">Home</a>
+        <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/incident-response-playbook.html"))}">Playbook</a>
+        <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/scenarios/index.html"))}">Scenarios</a>
+        <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/role-cards.html"))}">Role Cards</a>
+        <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/standards-alignment.html"))}">Standards</a>
+        <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/using-with-ai-tools.html"))}">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+${navHtml}
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+${navHtml}
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        ${breadcrumbsHtml}
+        <div class="page-header">
+          ${journeyHtml}
+          <h1 class="page-title">${pageTitleHtml}</h1>
+        </div>
+        ${printablePanelHtml}
+        ${pageTocHtml}
+        <div class="doc-content">
+${bodyHtml}
+        </div>
+        ${pagerHtml}
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="${escapeAttr(licenseHref)}">Code License (MIT)</a>
+        <a href="${escapeAttr(contentLicenseHref)}">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="${escapeAttr(jsHref)}" defer></script>
+  ${mermaidHtml}
+</body>
+</html>
+`;
+
+  fs.writeFileSync(outAbsPath, docHtml, "utf8");
+  return { outHtmlPath, hasMermaid };
+}
+
+function main() {
+  const genPrint = generatePrintables();
+
+  const mdFiles = listMarkdownFiles();
+  const navGroups = buildNavGroups();
+  const pagerOrder = buildPagerOrder();
+
+  const results = [];
+  for (const mdRelPath of mdFiles) {
+    results.push(convertMarkdownPage(toPosix(mdRelPath), navGroups, pagerOrder));
+  }
+
+  console.log(
+    `Generated ${genPrint.length} printable HTML one-pagers and ${results.length} rendered site HTML pages.`
+  );
+}
+
+try {
+  main();
+} catch (err) {
+  console.error("Build failed:", err);
+  process.exit(1);
+}

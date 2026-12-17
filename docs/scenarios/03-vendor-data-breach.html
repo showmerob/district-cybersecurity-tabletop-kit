@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario 03: Vendor Data Breach | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Scenario 03: Vendor Data Breach - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../../index.html">
+        <img class="site-brand-icon" src="../../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="index.html">Scenarios</a>
+        <a class="header-link" href="../role-cards.html">Role Cards</a>
+        <a class="header-link" href="../standards-alignment.html">Standards</a>
+        <a class="header-link" href="../using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="03-vendor-data-breach.html" aria-current="page">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="03-vendor-data-breach.html" aria-current="page">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="index.html">Tabletop exercises</a></li><li aria-current="page"><span>03: Vendor data breach</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--alert">Scenario 03: 60 to 90 min</span>
+    <span class="journey-step-label">CSF 2.0: Govern (GV), Detect (DE), Respond (RS)</span>
+  </div>
+  <div class="journey-bar journey-bar--alert" role="img" aria-label="Scenario 03: 60 to 90 min: NIST CSF 2.0 functions Govern (GV), Detect (DE), Respond (RS)"><span class="journey-seg is-current" title="Govern (GV)"></span><span class="journey-seg" title="Identify (ID)"></span><span class="journey-seg" title="Protect (PR)"></span><span class="journey-seg is-current" title="Detect (DE)"></span><span class="journey-seg is-current" title="Respond (RS)"></span><span class="journey-seg" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Scenario 03: Vendor Data Breach</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#exercise-objectives-mapped-to-nist-csf-2-0">Exercise Objectives (Mapped to NIST CSF 2.0)</a></li>
+<li><a class="page-toc-link" href="#participant-roster-by-role">Participant Roster by Role</a></li>
+<li><a class="page-toc-link" href="#setup-and-materials">Setup and Materials</a></li>
+<li><a class="page-toc-link" href="#timed-injects">Timed Injects</a></li>
+<li><a class="page-toc-link" href="#hotwash-debrief-questions">Hotwash Debrief Questions</a></li>
+<li><a class="page-toc-link" href="#linked-templates">Linked Templates</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p><strong>Duration:</strong> 60 to 90 minutes (5 core injects plus optional <code>T+75</code> inject)<br><strong>Scenario Summary:</strong> A third-party edtech SaaS provider used across <code>[District name]</code> notifies the district that an unauthorized party accessed its cloud environment and exposed student personally identifiable information (PII) synced from the district&#39;s student information system (SIS).</p>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Facilitator note:</strong> Third-party vendor incidents are among the most frequent real-world K-12 privacy events, yet districts often practice only internal network attacks. This scenario tests supply chain risk governance (<code>GV.SC</code>), Data Privacy Agreement (DPA) enforcement, technical disconnection, and transparent family communication.</p>
+</div>
+</div>
+<h2 id="exercise-objectives-mapped-to-nist-csf-2-0">Exercise Objectives (Mapped to NIST CSF 2.0)<a class="heading-anchor" href="#exercise-objectives-mapped-to-nist-csf-2-0" aria-label="Link to section: Exercise Objectives (Mapped to NIST CSF 2.0)">#</a></h2>
+<ol>
+<li><strong>Verify vendor notice and inventory district exposure (<code>GV.SC</code>, <code>ID.AM</code>, <code>RS.AN</code>):</strong> Confirm the authenticity of the vendor notice, identify exactly which student and staff data fields <code>[District name]</code> syncs to the vendor, and check whether the district&#39;s own SSO or rostering credentials were exposed.</li>
+<li><strong>Enforce contractual and DPA protections (<code>GV.OC</code>, <code>GV.SC</code>, <code>ID.RA</code>):</strong> Locate the executed DPA, verify breach notification timelines and vendor forensic cooperation duties, and involve legal counsel and cyber insurance early.</li>
+<li><strong>Contain ongoing data flow and technical risk (<code>RS.MI</code>, <code>PR.AA</code>):</strong> Decide whether to suspend automated SIS rostering syncs, revoke API keys/OAuth tokens, or pause student logins while the vendor investigates.</li>
+<li><strong>Coordinate accurate, lawful communications (<code>RS.CO</code>, <code>RC.CO</code>):</strong> Align Superintendent, Legal, Communications/PIO, and Principals when the vendor&#39;s public timeline moves slower or faster than community rumors.</li>
+<li><strong>Improve third-party governance (<code>GV.SC</code>, <code>ID.IM</code>):</strong> Capture vendor inventory, data minimization, and DPA tracking improvements for the After-Action Report and CoSN CCRE Cybersecurity Rubric evidence.</li>
+</ol>
+<h2 id="participant-roster-by-role">Participant Roster by Role<a class="heading-anchor" href="#participant-roster-by-role" aria-label="Link to section: Participant Roster by Role">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Role</th>
+<th scope="col" style="text-align:left">Recommended Participation</th>
+<th scope="col" style="text-align:left">Focus During This Exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Legal / Data Privacy Officer</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">DPA review, statutory breach notification analysis, vendor accountability, privilege and insurer notice.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CIO / IT Director</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Technical Incident Commander, rostering/API disconnect call, vendor executive escalation, Cabinet brief.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Cybersecurity Lead</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Authenticating vendor notice, auditing SSO/API/SFTP keys, checking for secondary district compromise.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Communications / PIO</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Family, staff, and board messaging; coordinating or contrasting with vendor statements; media response.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Superintendent / Cabinet</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Executive decisions on pausing instructional tool use, board notification, family support posture.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Building Principals</strong></td>
+<td style="text-align:left">Recommended</td>
+<td style="text-align:left">Supporting teachers who lose access to the platform mid-week and fielding parent phone calls.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Finance / Operations (Procurement)</strong></td>
+<td style="text-align:left">Recommended</td>
+<td style="text-align:left">Contract status, renewal/termination remedies, insurance notice, cost recovery tracking.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="setup-and-materials">Setup and Materials<a class="heading-anchor" href="#setup-and-materials" aria-label="Link to section: Setup and Materials">#</a></h2>
+<ul>
+<li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> and <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a></li>
+<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a></li>
+<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
+<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
+<li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and <a href="../../templates/after-action-report.html">templates/after-action-report.md</a></li>
+<li><em>(Optional local prop)</em> A blank copy of <code>[District name]</code>&#39;s standard Data Privacy Agreement (DPA) to test how quickly staff locate the breach-notice clause.</li>
+</ul>
+<hr>
+<h2 id="timed-injects">Timed Injects<a class="heading-anchor" href="#timed-injects" aria-label="Link to section: Timed Injects">#</a></h2>
+<h3 id="inject-1-t-0-urgent-breach-notice-email-from-edtech-saas-vendor">Inject 1 (<code>T+0</code>): Urgent Breach Notice Email from Edtech SaaS Vendor<a class="heading-anchor" href="#inject-1-t-0-urgent-breach-notice-email-from-edtech-saas-vendor" aria-label="Link to section: Inject 1 (T+0): Urgent Breach Notice Email from Edtech SaaS Vendor">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>It is Thursday at 10:00 AM. The CIO / IT Director and Data Privacy Officer receive an email from the security team of a widely used <strong>third-party K-12 assessment and learning SaaS platform</strong> (<code>[Vendor X]</code>) that <code>[District name]</code> has used for grades 3 to 12 for four years. The email states that six days ago an unauthorized actor exploited a misconfigured cloud storage bucket and administrative support token inside the vendor&#39;s environment, and that <code>[District name]</code>&#39;s tenant data &quot;may have been accessed.&quot; The email attaches a brief FAQ link and asks <code>[District name]</code> to keep the notice confidential while the vendor completes its investigation.</p>
+<h4 id="role-specific-discussion-prompts">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Cybersecurity Lead:</strong> Before clicking any link in the notice, how do you verify this email is genuine and not a sophisticated phishing lure?</li>
+<li><strong>CIO / IT Director:</strong> What initial severity (<code>SEV-1</code> to <code>SEV-4</code>) do you assign, and who do you notify in the first 15 minutes?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> Can you locate the executed DPA and contract for <code>[Vendor X]</code> within 10 minutes? How do you respond to a vendor asking for &quot;confidentiality&quot; when state law or district policy may require disclosure?</li>
+<li><strong>Finance / Operations (Procurement):</strong> Do you know whether any individual schools or teachers also purchased separate add-ons or uploaded data to <code>[Vendor X]</code> outside central IT?</li>
+</ul>
+<h4 id="expected-actions">Expected Actions<a class="heading-anchor" href="#expected-actions" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Authenticate the vendor notice via a known-good phone number or official vendor account contact before opening links.</li>
+<li>Declare <strong><code>SEV-2</code> (High)</strong> (monitoring for escalation to <strong><code>SEV-1</code></strong> once student PII scope is confirmed), open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a>, and brief Superintendent and Legal.</li>
+<li>Pull the executed contract, Data Privacy Agreement (DPA), and data-sharing inventory to check exactly what data fields are synced (for example, student IDs, names, dates of birth, grade levels, demographic/IEP flags, parent emails, or assessment scores).</li>
+<li>Confirm with Legal Counsel that a vendor&#39;s request for confidentiality cannot override statutory public-district duties or prevent <code>[District name]</code> from consulting counsel, cyber insurance, or law enforcement.</li>
+</ul>
+<h4 id="facilitator-notes">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Ask a sharp, realistic question: <em>&quot;Right now today, if a vendor emailed us at 10:00 AM, how many minutes would it take <code>[District name]</code> to produce an exact list of every data field we send that vendor?&quot;</em></p>
+<hr>
+<h3 id="inject-2-t-15-over-shared-rostering-data-and-active-api-credentials-found">Inject 2 (<code>T+15</code>): Over-Shared Rostering Data and Active API Credentials Found<a class="heading-anchor" href="#inject-2-t-15-over-shared-rostering-data-and-active-api-credentials-found" aria-label="Link to section: Inject 2 (T+15): Over-Shared Rostering Data and Active API Credentials Found">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>At 10:20 AM, IT inspects <code>[District name]</code>&#39;s automated SIS rostering connector for <code>[Vendor X]</code>. They discover two troubling facts: (1) although the platform only needed student names, grade levels, and course rosters, an older nightly SFTP/API sync still exports <strong>student home addresses, guardian contact details, free/reduced-price eligibility flags, and special education status codes</strong> for both <strong>current students and three prior graduating classes</strong> (over 12,000 student records); and (2) the vendor&#39;s support portal had an active district API integration token that has not been rotated in two years.</p>
+<h4 id="role-specific-discussion-prompts-2">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-2" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Cybersecurity Lead &amp; CIO:</strong> Should you immediately pause the nightly SIS sync, revoke the API/SFTP integration credentials, and inspect district SSO/IdP logs for any unauthorized sign-ins using the vendor&#39;s integration?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> How does discovering three years of historical student records and special education/program flags expand the district&#39;s legal risk and data-minimization review?</li>
+<li><strong>Building Principals &amp; Superintendent:</strong> If IT pauses <code>[Vendor X]</code> logins or rostering syncs today during a grading/testing week, what immediate instructional fallback do schools need?</li>
+<li><strong>Finance / Operations:</strong> Should <code>[District name]</code> put its cyber insurance carrier on precautionary notice even though the breach happened inside the vendor&#39;s cloud?</li>
+</ul>
+<h4 id="expected-actions-2">Expected Actions<a class="heading-anchor" href="#expected-actions-2" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Immediately rotate or revoke all district API keys, SFTP credentials, and OAuth/SSO tokens connected to <code>[Vendor X]</code>, pause non-essential automated SIS data exports until the vendor proves remediation, and audit district IdP logs for any unexpected access originating from vendor IPs or service accounts.</li>
+<li>Preserve copies of the vendor&#39;s notice, sync configuration, exported field schema, and district audit logs as evidence.</li>
+<li>Place a precautionary notice call to <code>[Cyber insurer 24/7 hotline]</code> and engage legal counsel; many cyber policies include contingent or third-party data-event coverage and require prompt notice.</li>
+<li>Send written, structured technical questions to <code>[Vendor X]</code> demanding: exact dates of unauthorized access, exact <code>[District name]</code> tables/files affected, confirmation of whether exfiltration occurred, whether third-party forensics are engaged, and whether the vendor has notified law enforcement and CISA/MS-ISAC.</li>
+</ul>
+<h4 id="facilitator-notes-2">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-2" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Highlight <strong>data minimization</strong> (<code>PR.DS</code>): districts routinely over-share SIS fields during initial setup and forget to prune graduated cohorts. Note this as a major improvement opportunity for the AAR.</p>
+<hr>
+<h3 id="inject-3-t-30-national-news-breaks-before-vendor-confirms-district-details">Inject 3 (<code>T+30</code>): National News Breaks Before Vendor Confirms District Details<a class="heading-anchor" href="#inject-3-t-30-national-news-breaks-before-vendor-confirms-district-details" aria-label="Link to section: Inject 3 (T+30): National News Breaks Before Vendor Confirms District Details">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>At 1:00 PM (simulated progression), a national technology news outlet publishes a story revealing that <code>[Vendor X]</code> suffered a major breach affecting hundreds of U.S. school districts and that a threat actor claims to hold millions of student records. <code>[Vendor X]</code> has still not answered <code>[District name]</code>&#39;s written questions about which specific <code>[District name]</code> student fields were exfiltrated. Within twenty minutes, parents begin calling school front offices and emailing School Board members asking whether <code>[District name]</code> uses <code>[Vendor X]</code> and whether their children&#39;s data was stolen.</p>
+<h4 id="role-specific-discussion-prompts-3">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-3" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Communications / PIO:</strong> <code>[District name]</code>&#39;s use of <code>[Vendor X]</code> is public knowledge (parents see it on student devices). Do you issue a proactive holding statement to families and staff today even before the vendor finishes forensics, or wait?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> What phrases are safe and accurate to include in a holding statement, and what legal pitfalls must be avoided while facts remain unconfirmed?</li>
+<li><strong>Superintendent / Cabinet:</strong> How do you brief School Board members right now so they are not blindsided by parent emails?</li>
+<li><strong>Building Principals:</strong> What short script do school secretaries and teachers need so they respond consistently without guessing?</li>
+</ul>
+<h4 id="expected-actions-3">Expected Actions<a class="heading-anchor" href="#expected-actions-3" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Issue a prompt, transparent, counsel-reviewed holding statement to families, staff, and the Board (adapted from <a href="../../templates/comms-templates.html">templates/comms-templates.md</a>) confirming that: (1) <code>[District name]</code> uses <code>[Vendor X]</code>, (2) the vendor notified the district of a security incident inside the vendor&#39;s environment, (3) <code>[District name]</code>&#39;s own internal network was <strong>not</strong> breached (if verified by IT), (4) the district has paused data syncing and is pressing the vendor for confirmed details, and (5) affected families will be notified directly as soon as verified facts are established.</li>
+<li>Escalate formally to <strong><code>SEV-1</code></strong> if confirmed student PII exfiltration is verified or high public disruption occurs.</li>
+<li>Provide front-office staff and Board members with unified talking points and a single district inquiry inbox/FAQ page.</li>
+</ul>
+<h4 id="facilitator-notes-3">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-3" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Pause and ask: <em>&quot;What happens to family trust if parents learn from evening local news that our district uses <code>[Vendor X]</code> before hearing from us?&quot;</em> Proactive transparency (sticking strictly to verified facts) almost always outperforms silence.</p>
+<hr>
+<h3 id="inject-4-t-45-vendor-confirms-student-pii-exfiltration-and-disputes-notice-responsibility">Inject 4 (<code>T+45</code>): Vendor Confirms Student PII Exfiltration and Disputes Notice Responsibility<a class="heading-anchor" href="#inject-4-t-45-vendor-confirms-student-pii-exfiltration-and-disputes-notice-responsibility" aria-label="Link to section: Inject 4 (T+45): Vendor Confirms Student PII Exfiltration and Disputes Notice Responsibility">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>Two days later (simulated), <code>[Vendor X]</code>&#39;s external forensic firm confirms that the unauthorized actor <strong>exfiltrated <code>[District name]</code>&#39;s exported student roster tables</strong>, including student names, student IDs, dates of birth, home addresses, guardian contact details, and special education status flags for 12,400 current and former students. However, <code>[Vendor X]</code>&#39;s legal team states that as a service provider, they believe <strong>the school district</strong> is solely responsible for notifying families, state regulators, and paying for any required credit/identity monitoring or mailings.</p>
+<h4 id="role-specific-discussion-prompts-4">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-4" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Legal / Data Privacy Officer:</strong> How do you enforce the executed DPA&#39;s breach-remediation, indemnification, and notification-cost clauses? Under applicable state law and FERPA, who holds the legal duty to notify parents and state agencies?</li>
+<li><strong>Superintendent &amp; Finance / Operations:</strong> If the vendor delays or disputes paying for family notifications, should <code>[District name]</code> wait for a legal settlement or proceed with statutory notifications on time and pursue contractual reimbursement later?</li>
+<li><strong>Cybersecurity Lead &amp; CIO:</strong> What technical evidence must the vendor provide (independent forensic summary, SOC 2 / remediation attestation, certificate of deletion for unnecessary historical data) before <code>[District name]</code> decides whether to reconnect or terminate the platform?</li>
+</ul>
+<h4 id="expected-actions-4">Expected Actions<a class="heading-anchor" href="#expected-actions-4" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Legal Counsel (working with cyber insurer breach counsel) confirms statutory notification obligations and timelines under state student privacy / data breach statutes and FERPA (<strong>confirming all legal requirements with counsel</strong>); <code>[District name]</code> never misses a statutory deadline waiting on a vendor dispute.</li>
+<li>Legal sends a formal notice of breach / reservation of rights under the executed DPA demanding vendor cooperation, reimbursement of notification and monitoring costs (where provided by contract), and verified deletion of unneeded historical student data.</li>
+<li>CIO and Cybersecurity Lead keep automated SIS syncing paused and document conditions required for either safe resumption or orderly platform exit.</li>
+<li>Report the third-party K-12 breach details to MS-ISAC and CISA (<a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) to aid sector-wide defense.</li>
+</ul>
+<h4 id="facilitator-notes-4">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-4" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>This inject highlights why strong <strong>pre-contract DPA terms</strong> (like those in the sibling <em>Edtech Vendor Evaluation Kit</em>) matter so much during an incident. Capture any missing DPA clauses or unvetted &quot;shadow IT&quot; apps in the incident log.</p>
+<hr>
+<h3 id="inject-5-t-60-direct-family-notification-remediation-and-vendor-decision">Inject 5 (<code>T+60</code>): Direct Family Notification, Remediation, and Vendor Decision<a class="heading-anchor" href="#inject-5-t-60-direct-family-notification-remediation-and-vendor-decision" aria-label="Link to section: Inject 5 (T+60): Direct Family Notification, Remediation, and Vendor Decision">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>Simulated Day 10: Counsel has finalized the verified affected-individual list (including graduated alumni whose records were still in the vendor&#39;s tenant). Direct written notifications and a dedicated family FAQ/support page are ready for release. Meanwhile, teachers ask whether they will regain access to <code>[Vendor X]</code> or transition to an alternative tool for spring instruction.</p>
+<h4 id="role-specific-discussion-prompts-5">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-5" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Communications / PIO &amp; Legal:</strong> How do you ensure notifications reach both current families (in home languages) and former/graduated students whose addresses may be outdated?</li>
+<li><strong>CIO / IT Director &amp; Superintendent:</strong> What criteria determine whether <code>[District name]</code> keeps <code>[Vendor X]</code> under a corrected, minimized data sync or executes contract termination and demands a written Certificate of Data Deletion?</li>
+<li><strong>Cybersecurity Lead:</strong> What technical safeguards will prevent over-sharing SIS fields and stale API tokens across <strong>all</strong> other district edtech vendors going forward?</li>
+</ul>
+<h4 id="expected-actions-5">Expected Actions<a class="heading-anchor" href="#expected-actions-5" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Distribute counsel-approved direct notifications (including accessible and translated versions for families) plus a clear public FAQ explaining what happened, what data was affected, what <code>[District name]</code> has done, and what protective steps families can take.</li>
+<li>Establish a districtwide vendor rostering audit: trim every SIS connector to minimum necessary fields, automate graduation/exit purging, enforce annual API/SFTP credential rotation, and maintain a single central inventory of approved edtech apps and signed DPAs.</li>
+<li>Conduct the formal hotwash and file the After-Action Report as evidence for <strong>NIST CSF 2.0 <code>GV.SC</code></strong> and <strong>CoSN CCRE Stage 2 (third-party risk assessment)</strong>.</li>
+</ul>
+<hr>
+<h3 id="optional-inject-6-t-75-for-90-minute-sessions-teacher-uses-unapproved-replacement-tool">Optional Inject 6 (<code>T+75</code>, for 90-Minute Sessions): Teacher Uses Unapproved Replacement Tool<a class="heading-anchor" href="#optional-inject-6-t-75-for-90-minute-sessions-teacher-uses-unapproved-replacement-tool" aria-label="Link to section: Optional Inject 6 (T+75, for 90-Minute Sessions): Teacher Uses Unapproved Replacement Tool">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>While <code>[Vendor X]</code> is paused, IT discovers that a group of teachers uploaded class rosters and student assessment spreadsheets into a free consumer web app that has no signed DPA with <code>[District name]</code>.</p>
+<h4 id="role-specific-discussion-prompts-6">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-6" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Building Principals &amp; CIO:</strong> How do you support teachers with approved instructional alternatives quickly so staff do not turn to unvetted tools during an outage?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> What steps are required to remove student records from an unapproved free service?</li>
+</ul>
+<h4 id="expected-actions-6">Expected Actions<a class="heading-anchor" href="#expected-actions-6" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Communicate approved interim instructional workflows clearly through Principals, reinforce software-approval rules without shaming teachers, and work with Privacy/IT to request deletion of student records from the unapproved app.</li>
+</ul>
+<hr>
+<h2 id="hotwash-debrief-questions">Hotwash Debrief Questions<a class="heading-anchor" href="#hotwash-debrief-questions" aria-label="Link to section: Hotwash Debrief Questions">#</a></h2>
+<p>Use the final 10 to 15 minutes to capture immediate observations for <a href="../../templates/after-action-report.html">templates/after-action-report.md</a>:</p>
+<ol>
+<li>Could <code>[District name]</code> list every edtech SaaS vendor receiving student data, its exact exported fields, and its signed DPA location within 30 minutes today?</li>
+<li>Are our automated SIS rostering connectors minimized to required fields only, and do they purge former students automatically?</li>
+<li>Did we align quickly on when to inform families proactively versus waiting on a slow-moving vendor?</li>
+<li>Do our current DPAs clearly specify vendor breach notification windows (such as 24 to 72 hours), forensic cooperation, and reimbursement of notification costs?</li>
+<li>What top three supply-chain fixes will we complete in the next 30 days and record as CoSN CCRE evidence?</li>
+</ol>
+<h2 id="linked-templates">Linked Templates<a class="heading-anchor" href="#linked-templates" aria-label="Link to section: Linked Templates">#</a></h2>
+<ul>
+<li><a href="../../templates/incident-log.csv">Incident Log CSV</a></li>
+<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></li>
+<li><a href="../../templates/after-action-report.html">After-Action Report and Improvement Plan</a></li>
+<li><a href="../../templates/comms-templates.html">Communications Templates</a></li>
+<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="02-districtwide-ransomware.html"><span class="pager-dir">Previous</span><span class="pager-title">Scenario 02: Districtwide ransomware</span></a>
+<a class="pager-link pager-link--next" href="04-public-server-zero-day.html"><span class="pager-dir">Next</span><span class="pager-title">Scenario 04: Public server zero-day</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../../LICENSE">Code License (MIT)</a>
+        <a href="../../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+  
+</body>
+</html>

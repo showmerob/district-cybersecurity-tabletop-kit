@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using This Kit with AI Assistants | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Using This Kit with AI Assistants - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="role-cards.html">Role Cards</a>
+        <a class="header-link" href="standards-alignment.html">Standards</a>
+        <a class="header-link" href="using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html" aria-current="page">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html" aria-current="page">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Start here</span></li><li aria-current="page"><span>Use with AI assistants</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--neutral">Start here</span>
+  </div>
+</div>
+          <h1 class="page-title">Using This Kit with AI Assistants</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#before-you-start-strict-security-and-privacy-rules">Before You Start: Strict Security and Privacy Rules</a></li>
+<li><a class="page-toc-link" href="#humans-review-all-output">Humans Review All Output</a></li>
+<li><a class="page-toc-link" href="#which-files-to-load">Which Files to Load</a></li>
+<li><a class="page-toc-link" href="#setting-up-your-ai-assistant">Setting Up Your AI Assistant</a></li>
+<li><a class="page-toc-link" href="#starter-prompts">Starter Prompts</a></li>
+<li><a class="page-toc-link" href="#tips-for-better-results">Tips for Better Results</a></li>
+<li><a class="page-toc-link" href="#related-kit-resources">Related Kit Resources</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>AI assistants can help a district technology and leadership team prepare tabletop exercises, adapt role cards, synthesize anonymized hotwash notes, draft communication templates, and build readiness roadmaps from the <strong>Cybersecurity Tabletop and Incident Response Kit</strong> much faster.</p>
+<p>This kit remains the source of truth, and district staff make every security, operational, legal, and communication decision.</p>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart LR
+    A[&quot;1. Select Kit Files +&lt;br/&gt;Anonymized Notes Only&lt;br/&gt;(Zero logs, IPs, network&lt;br/&gt;diagrams, credentials, or PII)&quot;] --&gt; B[&quot;2. Run Prompt in&lt;br/&gt;District-Approved AI&lt;br/&gt;(Keep placeholders &amp;&lt;br/&gt;CSF 2.0 mappings)&quot;]
+    B --&gt; C[&quot;3. Staff Review &amp;&lt;br/&gt;Side-by-Side Check&lt;br/&gt;(Verify against playbook&lt;br/&gt;and local procedures)&quot;]
+    C --&gt; D[&quot;4. Leadership &amp;&lt;br/&gt;Legal Review&lt;br/&gt;(Confirm policy, notice&lt;br/&gt;rules &amp; accuracy)&quot;]
+    D --&gt; E[&quot;5. Use in Tabletop&lt;br/&gt;or District Binder&quot;]
+
+    classDef primary fill:#0B1F3A,stroke:#071529,color:#FFFFFF
+    classDef alert fill:#C2410C,stroke:#9A3412,color:#FFFFFF
+    classDef teal fill:#0E7490,stroke:#0B5D73,color:#FFFFFF
+    classDef done fill:#166534,stroke:#14532D,color:#FFFFFF
+    class A alert
+    class B primary
+    class C,D teal
+    class E done</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> A five-step horizontal workflow for using AI assistants safely with this kit. Step 1 selects kit files and strictly anonymized notes only, with zero real logs, IP addresses, network diagrams, credentials, or PII. Step 2 runs a grounded prompt in a district-approved AI assistant while keeping placeholders and CSF 2.0 mappings intact. Step 3 is staff review and side-by-side verification against the playbook and local procedures. Step 4 is leadership and legal review to confirm policy, notification rules, and accuracy. Step 5 is placing the verified output into a tabletop packet or district binder.</figcaption>
+</figure>
+<h2 id="before-you-start-strict-security-and-privacy-rules">Before You Start: Strict Security and Privacy Rules<a class="heading-anchor" href="#before-you-start-strict-security-and-privacy-rules" aria-label="Link to section: Before You Start: Strict Security and Privacy Rules">#</a></h2>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Security Warning: NEVER upload sensitive security or personal data to AI tools</strong></p>
+<p><strong>NEVER</strong> upload or paste real incident logs, IP addresses, hostnames, network diagrams, vulnerability scan results, credentials, system configurations, active incident details, cyber insurance policies, or student or staff personally identifiable information (PII) into AI tools. Use <strong>only district-approved accounts</strong> and strictly sanitized, non-sensitive inputs (such as this open-source kit and anonymized tabletop discussion notes).</p>
+</div>
+</div>
+<p>Follow these non-negotiable guardrails before opening any AI workspace:</p>
+<ul>
+<li><strong>Use only district-approved accounts:</strong> Work strictly inside district-managed education or enterprise accounts with institutional privacy and data-retention agreements, never personal consumer accounts.</li>
+<li><strong>Keep live incident and infrastructure data completely out of AI tools:</strong> Never paste firewall logs, SIEM alerts, endpoint telemetry, vulnerability scans, Active Directory exports, IP addresses, server hostnames, credentials, API keys, ransom notes containing district identifiers, or network architecture diagrams into any AI assistant.</li>
+<li><strong>Never upload student or staff PII:</strong> Strip all real names, email addresses, phone numbers, student IDs, employee IDs, and school-specific security details before pasting hotwash notes or draft templates.</li>
+<li><strong>Keep active SEV-1/SEV-2 legal privilege intact:</strong> Do not summarize active real-world incident investigations in AI tools without explicit approval from district legal counsel and breach counsel; pasting confidential investigation details into third-party tools can jeopardize legal privilege.</li>
+<li><strong>Check retention and training settings:</strong> Confirm with your district technology administrator that model training on uploaded files and chats is disabled for your district workspace.</li>
+</ul>
+<h2 id="humans-review-all-output">Humans Review All Output<a class="heading-anchor" href="#humans-review-all-output" aria-label="Link to section: Humans Review All Output">#</a></h2>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Important: Humans review all output</strong></p>
+<p>AI assistants can invent NIST control IDs, misstate state breach notification timelines, drop critical life-safety checks, or flatten important district nuances. Every scenario inject, role card edit, after-action report draft, communication template, or readiness roadmap produced with an AI assistant must be reviewed and edited line by line by district staff, checked against this kit&#39;s verified source files, and approved by appropriate district leaders (and legal counsel for any external or breach-related messaging) before use.</p>
+</div>
+</div>
+<h2 id="which-files-to-load">Which Files to Load<a class="heading-anchor" href="#which-files-to-load" aria-label="Link to section: Which Files to Load">#</a></h2>
+<p>Load only the kit files needed for your specific task. Keeping the context small produces cleaner, more verifiable drafts.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Kit File</th>
+<th scope="col" style="text-align:left">When to Load It</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a href="incident-response-playbook.html">docs/incident-response-playbook.md</a></td>
+<td style="text-align:left">When aligning scenarios, injects, or checklists to SEV-1 to SEV-4 criteria, first-hour steps, or decision trees.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="standards-alignment.html">docs/standards-alignment.md</a></td>
+<td style="text-align:left">When mapping tabletop findings or CoSN CCRE Cybersecurity Rubric (CR) gaps to verified NIST CSF 2.0 Categories and CCRE roadmap stages.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="scenarios/facilitator-guide.html">docs/scenarios/facilitator-guide.md</a></td>
+<td style="text-align:left">When planning exercise timing, ground rules, hotwash prompts, or NIST SP 800-84 AAR structure.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>docs/scenarios/01</code> through <code>04</code> (<a href="scenarios/index.html">Scenarios Hub</a>)</td>
+<td style="text-align:left">Load the <strong>single scenario file</strong> you want to tailor to your district&#39;s size, grade bands, or calendar.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="role-cards.html">docs/role-cards.md</a></td>
+<td style="text-align:left">When adapting the seven district role cards to a smaller or larger organizational chart.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="multi-agency-coordination.html">docs/multi-agency-coordination.md</a></td>
+<td style="text-align:left">When preparing a joint tabletop planning brief or partner invitation checklist.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="../templates/after-action-report.html">templates/after-action-report.md</a></td>
+<td style="text-align:left">When turning strictly anonymized hotwash notes into a structured NIST SP 800-84 AAR and Improvement Plan.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="../templates/comms-templates.html">templates/comms-templates.md</a></td>
+<td style="text-align:left">When adapting holding statements and updates for staff, families, the school board, or media.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></td>
+<td style="text-align:left">When organizing readiness gaps and CSF 2.0 priorities.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="ways-to-give-kit-files-to-an-assistant">Ways to Give Kit Files to an Assistant<a class="heading-anchor" href="#ways-to-give-kit-files-to-an-assistant" aria-label="Link to section: Ways to Give Kit Files to an Assistant">#</a></h3>
+<ul>
+<li><strong>Upload individual files:</strong> Download only the Markdown (<code>.md</code>) and CSV (<code>.csv</code>) files needed for your task and attach them to your district-approved assistant workspace.</li>
+<li><strong>Download the repository as a ZIP:</strong> Download the repository archive, unzip it locally, and upload only the specific docs and templates relevant to your current exercise. Never upload your filled-in local <code>contact-roster.csv</code> (which contains real phone numbers) or any live <code>incident-log.csv</code> from a real event.</li>
+<li><strong>Paste a single document:</strong> If your approved tool works best with pasted text, copy and paste just the relevant Markdown document alongside your prompt.</li>
+</ul>
+<h2 id="setting-up-your-ai-assistant">Setting Up Your AI Assistant<a class="heading-anchor" href="#setting-up-your-ai-assistant" aria-label="Link to section: Setting Up Your AI Assistant">#</a></h2>
+<p>The setup steps below cover four assistant platforms commonly available to school districts. They are listed as neutral examples, not endorsements. Use whichever platform your district has approved, and look for equivalent menu options if interfaces change.</p>
+<h3 id="google-gemini-gems-and-notebooklm">Google Gemini (Gems and NotebookLM)<a class="heading-anchor" href="#google-gemini-gems-and-notebooklm" aria-label="Link to section: Google Gemini (Gems and NotebookLM)">#</a></h3>
+<p>Districts on Google Workspace can ground kit files in a custom <strong>Gem</strong> in Gemini or in a source-grounded notebook in <strong>NotebookLM</strong>.</p>
+<h4 id="option-a-create-a-gem-in-gemini">Option A: Create a Gem in Gemini<a class="heading-anchor" href="#option-a-create-a-gem-in-gemini" aria-label="Link to section: Option A: Create a Gem in Gemini">#</a></h4>
+<ol>
+<li>Sign in to <strong>Gemini</strong> with your district-approved Google Workspace account.</li>
+<li>Open the option to create a new <strong>Gem</strong> and give it a clear name (for example, &quot;K-12 Tabletop Planning Assistant&quot;).</li>
+<li>In the instructions field, instruct the Gem to rely strictly on the uploaded kit files, keep <code>[District name]</code> style placeholders intact, cite only NIST CSF 2.0 Categories and standards facts present in the kit, never invent laws or control IDs, and remind staff that humans review all output.</li>
+<li>Upload the relevant kit Markdown and CSV files (never upload filled-in contact rosters, real logs, or network diagrams).</li>
+<li>Save the Gem and start a new conversation for each tabletop exercise or planning task.</li>
+</ol>
+<h4 id="option-b-use-notebooklm">Option B: Use NotebookLM<a class="heading-anchor" href="#option-b-use-notebooklm" aria-label="Link to section: Option B: Use NotebookLM">#</a></h4>
+<ol>
+<li>Sign in to <strong>NotebookLM</strong> with your district-approved Google account and create a new notebook (for example, &quot;Cybersecurity Tabletop Kit&quot;).</li>
+<li>Add the selected kit Markdown files as sources.</li>
+<li>Use the notebook to compare scenario objectives against <code>docs/standards-alignment.md</code>, draft facilitator reminders, or prepare non-sensitive briefing summaries grounded directly in the kit.</li>
+<li>Click the inline citations NotebookLM produces to verify every statement directly against the uploaded kit files before sharing internally.</li>
+</ol>
+<h3 id="chatgpt-projects-custom-gpts-chatgpt-edu-and-chatgpt-for-teachers">ChatGPT (Projects, Custom GPTs, ChatGPT Edu, and ChatGPT for Teachers)<a class="heading-anchor" href="#chatgpt-projects-custom-gpts-chatgpt-edu-and-chatgpt-for-teachers" aria-label="Link to section: ChatGPT (Projects, Custom GPTs, ChatGPT Edu, and ChatGPT for Teachers)">#</a></h3>
+<p>Where available, prefer district-managed <strong>ChatGPT Edu</strong> or <strong>ChatGPT for Teachers</strong> accounts over personal consumer accounts.</p>
+<h4 id="option-a-create-a-project">Option A: Create a Project<a class="heading-anchor" href="#option-a-create-a-project" aria-label="Link to section: Option A: Create a Project">#</a></h4>
+<ol>
+<li>Sign in to your district-approved <strong>ChatGPT</strong> account (<strong>ChatGPT Edu</strong> or <strong>ChatGPT for Teachers</strong> where available).</li>
+<li>Create a new <strong>Project</strong> dedicated to tabletop planning and playbook customization.</li>
+<li>Upload the relevant kit Markdown and CSV files to the Project knowledge area (excluding any file with real district phone numbers, logs, or PII).</li>
+<li>Add Project instructions directing ChatGPT to stay grounded strictly in the uploaded kit files, preserve <code>[District name]</code> style placeholders, never invent NIST control IDs, statutes, or URLs, and flag anything needing legal or technical verification.</li>
+<li>Open a separate chat inside the Project for each scenario or deliverable.</li>
+</ol>
+<h4 id="option-b-create-a-custom-gpt">Option B: Create a Custom GPT<a class="heading-anchor" href="#option-b-create-a-custom-gpt" aria-label="Link to section: Option B: Create a Custom GPT">#</a></h4>
+<ol>
+<li>If your district workspace supports <strong>Custom GPTs</strong>, create a private or team-only GPT for your cybersecurity readiness team.</li>
+<li>Add instructions requiring strict grounding in uploaded kit files, preservation of placeholders, and explicit flags for any item requiring legal counsel or IT confirmation.</li>
+<li>Upload the selected kit Markdown and CSV files as knowledge.</li>
+<li>Keep sharing restricted to authorized district staff.</li>
+</ol>
+<h3 id="claude-projects">Claude (Projects)<a class="heading-anchor" href="#claude-projects" aria-label="Link to section: Claude (Projects)">#</a></h3>
+<ol>
+<li>Sign in to your district-approved <strong>Claude</strong> account.</li>
+<li>Create a new <strong>Project</strong> for your district tabletop exercise program.</li>
+<li>Upload the selected kit Markdown and CSV files to Project Knowledge (never upload real logs, IPs, hostnames, credentials, or PII).</li>
+<li>Set Project Instructions directing Claude to rely solely on the uploaded kit files, keep all <code>[placeholder]</code> fields intact, use only verified NIST CSF 2.0 Categories from <code>docs/standards-alignment.md</code>, and list open decisions for human review.</li>
+<li>Start a fresh chat inside the Project for each scenario, role-card adaptation, or anonymized AAR draft.</li>
+</ol>
+<h3 id="microsoft-365-copilot">Microsoft 365 Copilot<a class="heading-anchor" href="#microsoft-365-copilot" aria-label="Link to section: Microsoft 365 Copilot">#</a></h3>
+<ol>
+<li>Sign in to your district-approved <strong>Microsoft 365 Copilot</strong> account.</li>
+<li>Store only the clean, public kit Markdown and CSV files (no real logs, IPs, network diagrams, or filled-in rosters) in a dedicated folder in SharePoint or OneDrive scoped to your readiness planning team.</li>
+<li>Where available in your Microsoft 365 Copilot workspace, create an <strong>agent</strong> or <strong>notebook</strong> grounded on that folder, with instructions to stay strictly grounded in the kit files, keep bracketed placeholders intact, and flag anything requiring legal or leadership confirmation.</li>
+<li>If agents or notebooks are not enabled in your tenant, reference or attach the selected kit files directly inside a Microsoft 365 Copilot chat and use the starter prompts below.</li>
+</ol>
+<h2 id="starter-prompts">Starter Prompts<a class="heading-anchor" href="#starter-prompts" aria-label="Link to section: Starter Prompts">#</a></h2>
+<p>Copy a prompt below and fill in only <strong>non-sensitive, generalized district context</strong> (such as approximate student count, number of schools, or general staffing model). Never paste real incident logs, IP addresses, hostnames, credentials, network diagrams, or student/staff PII.</p>
+<h3 id="1-tailor-a-tabletop-scenario-to-district-size-and-staffing">1. Tailor a Tabletop Scenario to District Size and Staffing<a class="heading-anchor" href="#1-tailor-a-tabletop-scenario-to-district-size-and-staffing" aria-label="Link to section: 1. Tailor a Tabletop Scenario to District Size and Staffing">#</a></h3>
+<p><em>When to use:</em> During Phase 1 planning (2 to 4 weeks before a drill) to adapt one of the four scenarios to a small rural district, mid-size suburban district, or large multi-campus district.</p>
+<pre><code class="language-text">Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (specifically the uploaded scenario file, docs/role-cards.md, and docs/scenarios/facilitator-guide.md). Do not invent NIST control IDs, laws, statistics, or vendor products.
+
+Task:
+1. Tailor the uploaded scenario for a K-12 district with approximately [Number of students, e.g., 2,500] students, [Number of schools, e.g., 5] schools, and an IT team of [Team size, e.g., 4 staff where the IT Director also serves as Cybersecurity Lead].
+2. Keep the exact T+0, T+15, T+30, T+45, T+60 (and optional T+75) inject cadence and all NIST CSF 2.0 objectives from the scenario.
+3. Adjust the participant roster and role-specific discussion prompts so combined roles are realistic for our staffing level without dropping any essential decision or handoff.
+4. Keep all bracketed placeholders like [District name] intact.
+5. End with a short list of 3 to 5 local details our Facilitator must verify before exercise day (for example, school start times, payroll cycle, or backup channels).
+</code></pre>
+<h3 id="2-generate-custom-injects-for-a-local-calendar-or-operational-wrinkle">2. Generate Custom Injects for a Local Calendar or Operational Wrinkle<a class="heading-anchor" href="#2-generate-custom-injects-for-a-local-calendar-or-operational-wrinkle" aria-label="Link to section: 2. Generate Custom Injects for a Local Calendar or Operational Wrinkle">#</a></h3>
+<p><em>When to use:</em> When you want to refresh a scenario for a repeat annual exercise (for example, during state assessment week, graduation week, or a winter weather morning).</p>
+<pre><code class="language-text">Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (specifically the uploaded scenario file and docs/incident-response-playbook.md). Do not invent laws, citations, or vendor names, and do not reference any real district or agency.
+
+Task:
+1. Propose 2 alternative injects (for T+30 and T+45) that fit the uploaded scenario during [Non-sensitive calendar window, e.g., state testing week or first week of school].
+2. For each inject, include:
+   - Scenario Update (Read Aloud) using [District name] placeholders
+   - Role-Specific Discussion Prompts across IT, Superintendent, Communications/PIO, Legal/Privacy, Principals, and Finance/Operations
+   - Expected Actions aligned to docs/incident-response-playbook.md
+   - Facilitator Notes highlighting one likely bottleneck
+3. Map each inject to the verified NIST CSF 2.0 Categories listed in docs/standards-alignment.md.
+4. Flag any operational assumptions our planning team should confirm before using the injects.
+</code></pre>
+<h3 id="3-adapt-role-cards-to-your-district-org-chart">3. Adapt Role Cards to Your District Org Chart<a class="heading-anchor" href="#3-adapt-role-cards-to-your-district-org-chart" aria-label="Link to section: 3. Adapt Role Cards to Your District Org Chart">#</a></h3>
+<p><em>When to use:</em> Before distributing role packets to cabinet members and principals when your district combines or splits the seven default kit roles.</p>
+<pre><code class="language-text">Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (specifically docs/role-cards.md and docs/incident-response-playbook.md). Do not invent real people's names, phone numbers, or external laws.
+
+Task:
+1. Adapt the seven role cards in docs/role-cards.md to match our generalized staffing structure:
+   [Describe role structure using titles only, e.g., &quot;Director of Technology covers both CIO and Cybersecurity Lead; Superintendent covers PIO with an Administrative Assistant; Business Manager covers Finance/Ops; Outside District Counsel is on call for Legal.&quot;]
+2. Ensure zero first-60-minute responsibilities from docs/role-cards.md are lost when roles are combined.
+3. For every adapted card, include a clear &quot;Backup Designee Needed&quot; line and keep all bracketed placeholders like [Out-of-band bridge / phone line] intact.
+4. Highlight any single points of failure where one title holds too many simultaneous first-hour tasks and suggest how to assign a backup role.
+</code></pre>
+<h3 id="4-summarize-anonymized-hotwash-notes-into-an-after-action-report">4. Summarize Anonymized Hotwash Notes into an After-Action Report<a class="heading-anchor" href="#4-summarize-anonymized-hotwash-notes-into-an-after-action-report" aria-label="Link to section: 4. Summarize Anonymized Hotwash Notes into an After-Action Report">#</a></h3>
+<p><em>When to use:</em> Within 10 business days after a tabletop exercise to convert strictly anonymized whiteboard notes into a clean draft following NIST SP 800-84.</p>
+<pre><code class="language-text">Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (specifically templates/after-action-report.md and docs/standards-alignment.md) and the anonymized tabletop hotwash notes pasted below. Do not invent findings, metrics, or dates not present in my notes.
+
+Task:
+1. Draft a completed After-Action Report and Improvement Plan following every section of templates/after-action-report.md.
+2. Keep the tone strictly blameless and systems-focused (test the plan, not the people).
+3. Map every Strength and Area for Improvement to verified NIST CSF 2.0 Functions and Categories from docs/standards-alignment.md and note which CoSN CCRE roadmap stage it supports (Build Your Foundation, Strengthen Your Team, or Lead with Resilience).
+4. Leave bracketed placeholders such as [Owner role] and [Target date] wherever my notes do not specify one.
+5. Add a short &quot;Verification Checklist for Humans&quot; listing items the Facilitator and CIO must confirm before filing this AAR as CoSN CCRE Cybersecurity Rubric evidence.
+
+Anonymized tabletop hotwash notes (verify zero real names, IPs, hostnames, logs, or PII before pasting):
+[Paste sanitized tabletop exercise notes here]
+</code></pre>
+<h3 id="5-draft-family-staff-board-and-media-communication-templates">5. Draft Family, Staff, Board, and Media Communication Templates<a class="heading-anchor" href="#5-draft-family-staff-board-and-media-communication-templates" aria-label="Link to section: 5. Draft Family, Staff, Board, and Media Communication Templates">#</a></h3>
+<p><em>When to use:</em> During peacetime preparedness (before an incident) to pre-stage plain-language holding statements and update templates for your Communications / PIO binder.</p>
+<pre><code class="language-text">Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (specifically templates/comms-templates.md and docs/incident-response-playbook.md). Do not invent legal advice, statutory timelines, or unverified claims.
+
+Task:
+1. Adapt the holding statement and follow-up templates in templates/comms-templates.md for a [Non-sensitive scenario type, e.g., morning network outage / ransomware disruption or third-party edtech vendor incident] tailored for a [District size/type, e.g., K-12 public district].
+2. Produce clean drafts for four audiences: (a) All Staff, (b) Families, (c) School Board Briefing, and (d) Media / Front-Office Script.
+3. Keep all bracketed placeholders like [District name], [Date and time], and [Public status URL] intact.
+4. Follow the kit's communication rules strictly: do not speculate on root cause, do not promise &quot;no data was accessed,&quot; and do not use the legal term &quot;confirmed data breach&quot; prior to forensic and legal clearance.
+5. End with a reminder that Communications/PIO, CIO, Superintendent, and Legal Counsel must review and approve every message before use.
+</code></pre>
+<h3 id="6-build-a-readiness-improvement-plan-from-ccre-self-assessment-gaps">6. Build a Readiness Improvement Plan from CCRE Self-Assessment Gaps<a class="heading-anchor" href="#6-build-a-readiness-improvement-plan-from-ccre-self-assessment-gaps" aria-label="Link to section: 6. Build a Readiness Improvement Plan from CCRE Self-Assessment Gaps">#</a></h3>
+<p><em>When to use:</em> After completing your CoSN Cybersecurity Rubric (CR) self-assessment, to turn high-level, non-sensitive gap themes into a 12-month tabletop and playbook roadmap.</p>
+<pre><code class="language-text">Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (specifically docs/standards-alignment.md, docs/scenarios/index.md, and templates/tabletop-readiness-checklist.csv) and the high-level, non-sensitive readiness gap themes I list below. Do not invent CoSN CR item numbers, maturity level labels, or technical vulnerabilities.
+
+Task:
+1. Organize my high-level readiness gaps across CoSN's three CCRE roadmap stages (Build Your Foundation, Strengthen Your Team, Lead with Resilience) and the verified NIST CSF 2.0 Functions in docs/standards-alignment.md.
+2. Recommend a prioritized 12-month quarterly sequence pairing specific kit scenarios (01 through 04), playbook updates, and templates to address those gaps.
+3. For each quarter, list the exact tangible artifacts (such as dated AARs, updated offline rosters, or tested backup restore logs) that can serve as verifiable evidence for our next CoSN Cybersecurity Rubric review (&quot;only mark levels supported by evidence&quot;).
+4. Keep all placeholders intact and flag decisions that require Superintendent, Board, or Finance approval.
+
+High-level readiness gap themes (do NOT paste vulnerability scans, IPs, configurations, or tool names):
+[List 3 to 6 high-level themes, e.g., &quot;Untested offline payroll plan; no recent tabletop with principals; vendor DPA inventory is decentralized; need standing contact with state CISO and CISA regional advisor&quot;]
+</code></pre>
+<h3 id="7-prepare-a-multi-agency-joint-tabletop-planning-brief">7. Prepare a Multi-Agency Joint Tabletop Planning Brief<a class="heading-anchor" href="#7-prepare-a-multi-agency-joint-tabletop-planning-brief" aria-label="Link to section: 7. Prepare a Multi-Agency Joint Tabletop Planning Brief">#</a></h3>
+<p><em>When to use:</em> 8 to 10 weeks before hosting a joint tabletop with city/county IT, state CISO staff, CISA regional advisors, or law enforcement.</p>
+<pre><code class="language-text">Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (specifically docs/multi-agency-coordination.md, docs/scenarios/facilitator-guide.md, and the uploaded scenario file). Never name real local agencies, cities, counties, or military units; keep generic role placeholders.
+
+Task:
+1. Draft a one-page invitation and planning brief for a 90-minute joint cybersecurity tabletop hosted by [District name] with [Generic partner list, e.g., city IT, county IT, state CISO liaison, and local law enforcement].
+2. Include proposed CSF 2.0 objectives, a high-level run-of-show, proposed TLP information-sharing ground rules, and a pre-exercise preparation checklist using the 8 to 10 week timeline in docs/multi-agency-coordination.md.
+3. Include a reminder that no student PII or live network credentials will be shared during the exercise and that legal counsel should review any formal MOU.
+4. Keep all bracketed placeholders intact.
+</code></pre>
+<h2 id="tips-for-better-results">Tips for Better Results<a class="heading-anchor" href="#tips-for-better-results" aria-label="Link to section: Tips for Better Results">#</a></h2>
+<ul>
+<li><strong>Sanitize before pasting, every single time:</strong> Read your pasted notes once specifically looking for real names, school names, server names, IP addresses, vendor account IDs, or phone numbers before hitting send.</li>
+<li><strong>Work one task at a time:</strong> Asking for a single tailored scenario or one anonymized AAR draft produces cleaner structure than asking for an entire emergency binder in one prompt.</li>
+<li><strong>Keep the kit open side by side:</strong> Verify NIST CSF 2.0 Category IDs, severity levels, and legal-review disclaimers directly against the repository files before sharing drafts with leadership.</li>
+<li><strong>Never use AI during an active <code>SEV-1</code> crisis without counsel clearance:</strong> During an active real-world incident, stick to your printed offline checklists, your panel IR firm, and breach counsel. Use AI assistants for <strong>pre-incident preparation</strong> and <strong>anonymized post-exercise improvement</strong>, not live forensic analysis.</li>
+</ul>
+<h2 id="related-kit-resources">Related Kit Resources<a class="heading-anchor" href="#related-kit-resources" aria-label="Link to section: Related Kit Resources">#</a></h2>
+<ul>
+<li><a href="index.html">Documentation Hub</a></li>
+<li><a href="standards-alignment.html">Standards Alignment Crosswalk</a></li>
+<li><a href="incident-response-playbook.html">Incident Response Playbook</a></li>
+<li><a href="scenarios/index.html">Tabletop Scenarios Hub</a></li>
+<li><a href="scenarios/facilitator-guide.html">Facilitator Guide</a></li>
+<li><a href="role-cards.html">Role Cards</a></li>
+<li><a href="multi-agency-coordination.html">Multi-Agency Coordination Guide</a></li>
+<li><a href="../templates/after-action-report.html">After-Action Report Template</a></li>
+<li><a href="../templates/comms-templates.html">Communications Templates</a></li>
+<li><a href="../CUSTOMIZE.html">Customizing This Kit</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="../templates/comms-templates.html"><span class="pager-dir">Previous</span><span class="pager-title">Communications templates</span></a>
+<a class="pager-link pager-link--next" href="sources.html"><span class="pager-dir">Next</span><span class="pager-title">Sources and attribution</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      fontSize: "15px",
+      primaryColor: "#EDF2F8",
+      primaryTextColor: "#0F172A",
+      primaryBorderColor: "#0B1F3A",
+      secondaryColor: "#ECFEFF",
+      secondaryTextColor: "#0F172A",
+      secondaryBorderColor: "#0E7490",
+      tertiaryColor: "#FFF7ED",
+      tertiaryTextColor: "#0F172A",
+      tertiaryBorderColor: "#C2410C",
+      lineColor: "#475569",
+      textColor: "#0F172A",
+      mainBkg: "#FFFFFF",
+      nodeBorder: "#0B1F3A",
+      clusterBkg: "#F8FAFC",
+      clusterBorder: "#CBD5E1",
+      edgeLabelBackground: "#FFFFFF"
+    },
+    flowchart: { useMaxWidth: true }
+  });
+}
+</script>
+</body>
+</html>

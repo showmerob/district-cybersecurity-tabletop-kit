@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>After-Action Report and Improvement Plan (AAR/IP) | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="After-Action Report and Improvement Plan (AAR/IP) - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="../docs/incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="../docs/scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="../docs/role-cards.html">Role Cards</a>
+        <a class="header-link" href="../docs/standards-alignment.html">Standards</a>
+        <a class="header-link" href="../docs/using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../docs/index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../docs/standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../docs/using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../docs/incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../docs/role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../docs/multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../docs/scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="../docs/scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="../docs/scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="../docs/scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="../docs/scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="../docs/scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="after-action-report.html" aria-current="page">After-action report template</a></li>
+<li><a class="nav-link" href="comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../docs/sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../docs/index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../docs/standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../docs/using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../docs/incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../docs/role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../docs/multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../docs/scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="../docs/scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="../docs/scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="../docs/scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="../docs/scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="../docs/scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="after-action-report.html" aria-current="page">After-action report template</a></li>
+<li><a class="nav-link" href="comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../docs/sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Templates &amp; sources</span></li><li aria-current="page"><span>After-action report template</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--recovery">ID.IM Improvement</span>
+    <span class="journey-step-label">CSF 2.0: Identify (ID), Recover (RC)</span>
+  </div>
+  <div class="journey-bar" role="img" aria-label="ID.IM Improvement: NIST CSF 2.0 functions Identify (ID), Recover (RC)"><span class="journey-seg" title="Govern (GV)"></span><span class="journey-seg is-current" title="Identify (ID)"></span><span class="journey-seg" title="Protect (PR)"></span><span class="journey-seg" title="Detect (DE)"></span><span class="journey-seg" title="Respond (RS)"></span><span class="journey-seg is-current" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">After-Action Report and Improvement Plan (AAR/IP)</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#1-exercise-or-incident-overview">1. Exercise or Incident Overview</a></li>
+<li><a class="page-toc-link" href="#2-participating-roles-and-agencies">2. Participating Roles and Agencies</a></li>
+<li><a class="page-toc-link" href="#3-executive-summary">3. Executive Summary</a></li>
+<li><a class="page-toc-link" href="#4-objectives-and-csf-2-0-capability-assessment">4. Objectives and CSF 2.0 Capability Assessment</a></li>
+<li><a class="page-toc-link" href="#5-key-strengths-to-sustain">5. Key Strengths to Sustain</a></li>
+<li><a class="page-toc-link" href="#6-areas-for-improvement-observed-gaps">6. Areas for Improvement (Observed Gaps)</a></li>
+<li><a class="page-toc-link" href="#7-improvement-plan-action-tracker">7. Improvement Plan (Action Tracker)</a></li>
+<li><a class="page-toc-link" href="#8-cosn-ccre-cybersecurity-rubric-cr-evidence-package">8. CoSN CCRE Cybersecurity Rubric (CR) Evidence Package</a></li>
+<li><a class="page-toc-link" href="#9-sign-off-and-next-exercise-date">9. Sign-Off and Next Exercise Date</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>Use this template after every tabletop exercise or real-world cybersecurity incident to document verified observations, strengths, gaps, and tracked corrective actions in alignment with <strong>NIST SP 800-84</strong>, <strong>NIST SP 800-61 Rev. 3</strong>, <strong>NIST CSF 2.0 (<code>ID.IM</code> Improvement)</strong>, and <strong>CoSN CCRE Cybersecurity Rubric (CR)</strong> evidence requirements.</p>
+<blockquote>
+<p><strong>Blameless reporting rule:</strong> Document system, process, playbook, tooling, and communication gaps, never personal blame. Keep real IP addresses, hostnames, credentials, and student or staff PII out of general-circulation copies.</p>
+</blockquote>
+<h2 id="1-exercise-or-incident-overview">1. Exercise or Incident Overview<a class="heading-anchor" href="#1-exercise-or-incident-overview" aria-label="Link to section: 1. Exercise or Incident Overview">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Field</th>
+<th scope="col" style="text-align:left">Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>District</strong></td>
+<td style="text-align:left"><code>[District name]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Event Type</strong></td>
+<td style="text-align:left"><code>[ ] Tabletop Exercise   [ ] Multi-Agency Joint Tabletop   [ ] Real-World Incident</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Scenario / Incident Title</strong></td>
+<td style="text-align:left"><code>[e.g., Scenario 02: Districtwide Ransomware]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Date and Duration</strong></td>
+<td style="text-align:left"><code>[YYYY-MM-DD, e.g., 2026-11-12, 90 minutes]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Facilitator / Incident Commander</strong></td>
+<td style="text-align:left"><code>[Role / Name]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Note Taker (Scribe)</strong></td>
+<td style="text-align:left"><code>[Role / Name]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Evaluator(s)</strong></td>
+<td style="text-align:left"><code>[Role / Name or External Partner Role]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Date AAR Published (Target: within 10 business days)</strong></td>
+<td style="text-align:left"><code>[YYYY-MM-DD]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Information Handling Marking (TLP)</strong></td>
+<td style="text-align:left"><code>[e.g., TLP:AMBER - Internal District Leadership Only]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="2-participating-roles-and-agencies">2. Participating Roles and Agencies<a class="heading-anchor" href="#2-participating-roles-and-agencies" aria-label="Link to section: 2. Participating Roles and Agencies">#</a></h2>
+<p>List every internal role and external partner represented (by title/role; attach separate sign-in sheet for CCRE evidence if needed):</p>
+<ul>
+<li><strong>Internal District Roles:</strong> <code>[e.g., CIO / IT Director, Cybersecurity Lead, Superintendent, Communications / PIO, Legal / Data Privacy Officer, 2 Building Principals, Finance / Operations Director]</code></li>
+<li><strong>External Partners (if joint exercise):</strong> <code>[e.g., City IT Lead, County IT Lead, State CISO Liaison, CISA Regional Advisor, Local Law Enforcement Liaison, or None]</code></li>
+<li><strong>Roles Absent or Represented by Backup:</strong> <code>[List any missing roles and note impact on handoffs]</code></li>
+</ul>
+<h2 id="3-executive-summary">3. Executive Summary<a class="heading-anchor" href="#3-executive-summary" aria-label="Link to section: 3. Executive Summary">#</a></h2>
+<p>Write 3 to 5 concise sentences summarizing what was exercised or occurred, how the team performed overall against core objectives, the top 2 strengths demonstrated, and the top 3 improvements prioritized over the next 30 to 90 days.</p>
+<p><code>[Insert plain-language executive summary suitable for Superintendent and School Board briefing.]</code></p>
+<h2 id="4-objectives-and-csf-2-0-capability-assessment">4. Objectives and CSF 2.0 Capability Assessment<a class="heading-anchor" href="#4-objectives-and-csf-2-0-capability-assessment" aria-label="Link to section: 4. Objectives and CSF 2.0 Capability Assessment">#</a></h2>
+<p>Evaluate each objective using an honest evidence standard aligned with CoSN&#39;s guidance (<strong>&quot;only mark levels supported by evidence&quot;</strong>):</p>
+<ul>
+<li><strong>Demonstrated (Evidence Verified):</strong> Team completed the action using current tools, written procedures, and live or printed contacts.</li>
+<li><strong>Partially Demonstrated (Friction Observed):</strong> Team reached the right answer conceptually, but lacked a printed contact, clear written authority, or tested technical process.</li>
+<li><strong>Gap Identified (Not Demonstrated):</strong> Plan, tool, backup, or role handoff was missing, outdated, or untested.</li>
+</ul>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">#</th>
+<th scope="col" style="text-align:left">Objective Tested</th>
+<th scope="col" style="text-align:left">NIST CSF 2.0 Category</th>
+<th scope="col" style="text-align:left">CoSN CCRE Roadmap Stage</th>
+<th scope="col" style="text-align:left">Rating (Demonstrated / Partial / Gap)</th>
+<th scope="col" style="text-align:left">Key Evidence Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left"><code>[Objective 1 from scenario]</code></td>
+<td style="text-align:left"><code>[e.g., DE.AE, RS.MA]</code></td>
+<td style="text-align:left"><code>[e.g., Stage 3: Lead with Resilience]</code></td>
+<td style="text-align:left"><code>[Rating]</code></td>
+<td style="text-align:left"><code>[Specific action or log entry observed]</code></td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left"><code>[Objective 2 from scenario]</code></td>
+<td style="text-align:left"><code>[e.g., RS.MI, PR.AA]</code></td>
+<td style="text-align:left"><code>[e.g., Stage 2: Strengthen Your Team]</code></td>
+<td style="text-align:left"><code>[Rating]</code></td>
+<td style="text-align:left"><code>[Specific action or log entry observed]</code></td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left"><code>[Objective 3 from scenario]</code></td>
+<td style="text-align:left"><code>[e.g., RS.CO, GV.RR]</code></td>
+<td style="text-align:left"><code>[e.g., Stage 3: Lead with Resilience]</code></td>
+<td style="text-align:left"><code>[Rating]</code></td>
+<td style="text-align:left"><code>[Specific action or log entry observed]</code></td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left"><code>[Objective 4 from scenario]</code></td>
+<td style="text-align:left"><code>[e.g., RC.RP, PR.IR]</code></td>
+<td style="text-align:left"><code>[e.g., Stage 3: Lead with Resilience]</code></td>
+<td style="text-align:left"><code>[Rating]</code></td>
+<td style="text-align:left"><code>[Specific action or log entry observed]</code></td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left"><code>[Objective 5 from scenario]</code></td>
+<td style="text-align:left"><code>[e.g., ID.IM]</code></td>
+<td style="text-align:left"><code>[e.g., Stage 1: Build Your Foundation]</code></td>
+<td style="text-align:left"><code>[Rating]</code></td>
+<td style="text-align:left"><code>[Specific action or log entry observed]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="5-key-strengths-to-sustain">5. Key Strengths to Sustain<a class="heading-anchor" href="#5-key-strengths-to-sustain" aria-label="Link to section: 5. Key Strengths to Sustain">#</a></h2>
+<ol>
+<li><strong><code>[Strength 1 title]</code></strong> (<code>[CSF 2.0 Category]</code>): <code>[Describe what worked well and why it should be preserved.]</code></li>
+<li><strong><code>[Strength 2 title]</code></strong> (<code>[CSF 2.0 Category]</code>): <code>[Describe what worked well and why it should be preserved.]</code></li>
+<li><strong><code>[Strength 3 title]</code></strong> (<code>[CSF 2.0 Category]</code>): <code>[Describe what worked well and why it should be preserved.]</code></li>
+</ol>
+<h2 id="6-areas-for-improvement-observed-gaps">6. Areas for Improvement (Observed Gaps)<a class="heading-anchor" href="#6-areas-for-improvement-observed-gaps" aria-label="Link to section: 6. Areas for Improvement (Observed Gaps)">#</a></h2>
+<ol>
+<li><strong><code>[Gap 1 title]</code></strong> (<code>[CSF 2.0 Category]</code>):<ul>
+<li><strong>Observation:</strong> <code>[What stalled, was missing, or relied on an untested assumption?]</code></li>
+<li><strong>Operational Impact:</strong> <code>[How would this delay containment, school safety, payroll, or legal compliance in a real event?]</code></li>
+<li><strong>Recommendation:</strong> <code>[Specific playbook, roster, training, or technical change required.]</code></li>
+</ul>
+</li>
+<li><strong><code>[Gap 2 title]</code></strong> (<code>[CSF 2.0 Category]</code>):<ul>
+<li><strong>Observation:</strong> <code>[Describe gap.]</code></li>
+<li><strong>Operational Impact:</strong> <code>[Describe impact.]</code></li>
+<li><strong>Recommendation:</strong> <code>[Describe fix.]</code></li>
+</ul>
+</li>
+<li><strong><code>[Gap 3 title]</code></strong> (<code>[CSF 2.0 Category]</code>):<ul>
+<li><strong>Observation:</strong> <code>[Describe gap.]</code></li>
+<li><strong>Operational Impact:</strong> <code>[Describe impact.]</code></li>
+<li><strong>Recommendation:</strong> <code>[Describe fix.]</code></li>
+</ul>
+</li>
+</ol>
+<h2 id="7-improvement-plan-action-tracker">7. Improvement Plan (Action Tracker)<a class="heading-anchor" href="#7-improvement-plan-action-tracker" aria-label="Link to section: 7. Improvement Plan (Action Tracker)">#</a></h2>
+<p>Track every corrective action to verified closure at 30, 60, and 90 days.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Action ID</th>
+<th scope="col" style="text-align:left">Corrective Action</th>
+<th scope="col" style="text-align:left">NIST CSF 2.0 Category</th>
+<th scope="col" style="text-align:left">CoSN CCRE Stage</th>
+<th scope="col" style="text-align:left">Priority (30 / 60 / 90 Day)</th>
+<th scope="col" style="text-align:left">Owner Role</th>
+<th scope="col" style="text-align:left">Target Date</th>
+<th scope="col" style="text-align:left">Verification Evidence Required</th>
+<th scope="col" style="text-align:left">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>IP-01</code></td>
+<td style="text-align:left"><code>[e.g., Print offline contact roster including cyber insurer 24/7 hotline for all 7 roles]</code></td>
+<td style="text-align:left"><code>GV.RR</code>, <code>RS.CO</code></td>
+<td style="text-align:left">Build Your Foundation</td>
+<td style="text-align:left">30 Day</td>
+<td style="text-align:left">CIO / IT Director</td>
+<td style="text-align:left"><code>[YYYY-MM-DD]</code></td>
+<td style="text-align:left">Signed distribution check of printed binders</td>
+<td style="text-align:left">Open</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>IP-02</code></td>
+<td style="text-align:left"><code>[e.g., Test full clean restore of SIS and payroll from immutable backup]</code></td>
+<td style="text-align:left"><code>PR.IR</code>, <code>RC.RP</code></td>
+<td style="text-align:left">Lead with Resilience</td>
+<td style="text-align:left">60 Day</td>
+<td style="text-align:left">Cybersecurity Lead</td>
+<td style="text-align:left"><code>[YYYY-MM-DD]</code></td>
+<td style="text-align:left">Dated restore test log with elapsed time</td>
+<td style="text-align:left">Open</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>IP-03</code></td>
+<td style="text-align:left"><code>[e.g., Enforce phishing-resistant MFA on all IT admin and payroll accounts]</code></td>
+<td style="text-align:left"><code>PR.AA</code></td>
+<td style="text-align:left">Strengthen Your Team</td>
+<td style="text-align:left">30 Day</td>
+<td style="text-align:left">CIO / IT Director</td>
+<td style="text-align:left"><code>[YYYY-MM-DD]</code></td>
+<td style="text-align:left">IdP policy export showing 100% enrollment</td>
+<td style="text-align:left">Open</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>IP-04</code></td>
+<td style="text-align:left"><code>[e.g., Audit SIS rostering connectors for data minimization and DPA currency]</code></td>
+<td style="text-align:left"><code>GV.SC</code>, <code>PR.DS</code></td>
+<td style="text-align:left">Strengthen Your Team</td>
+<td style="text-align:left">90 Day</td>
+<td style="text-align:left">Data Privacy Officer</td>
+<td style="text-align:left"><code>[YYYY-MM-DD]</code></td>
+<td style="text-align:left">Updated vendor inventory and DPA tracker</td>
+<td style="text-align:left">Open</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="8-cosn-ccre-cybersecurity-rubric-cr-evidence-package">8. CoSN CCRE Cybersecurity Rubric (CR) Evidence Package<a class="heading-anchor" href="#8-cosn-ccre-cybersecurity-rubric-cr-evidence-package" aria-label="Link to section: 8. CoSN CCRE Cybersecurity Rubric (CR) Evidence Package">#</a></h2>
+<p>Check off the artifacts archived together in <code>[District readiness archive location]</code> to substantiate your next CoSN Cybersecurity Rubric self-assessment review:</p>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Dated participant roster / sign-in sheet</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Completed <a href="incident-log.csv">Incident Log CSV</a> from the exercise</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Completed <a href="tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Final approved After-Action Report and Improvement Plan (this document)</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Copies of updated playbook, role cards, contact roster, or technical test logs showing Improvement Plan closure</span></li>
+</ul>
+<h2 id="9-sign-off-and-next-exercise-date">9. Sign-Off and Next Exercise Date<a class="heading-anchor" href="#9-sign-off-and-next-exercise-date" aria-label="Link to section: 9. Sign-Off and Next Exercise Date">#</a></h2>
+<ul>
+<li><strong>Reviewed by (CIO / IT Director):</strong> ________________________ <strong>Date:</strong> ____________</li>
+<li><strong>Reviewed by (Superintendent / Cabinet Sponsor):</strong> ________________________ <strong>Date:</strong> ____________</li>
+<li><strong>30-Day Progress Check Date:</strong> <code>[YYYY-MM-DD]</code></li>
+<li><strong>Next Scheduled Tabletop Exercise &amp; Scenario:</strong> <code>[YYYY-MM-DD, Scenario #]</code></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="../docs/scenarios/04-public-server-zero-day.html"><span class="pager-dir">Previous</span><span class="pager-title">Scenario 04: Public server zero-day</span></a>
+<a class="pager-link pager-link--next" href="comms-templates.html"><span class="pager-dir">Next</span><span class="pager-title">Communications templates</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  
+</body>
+</html>

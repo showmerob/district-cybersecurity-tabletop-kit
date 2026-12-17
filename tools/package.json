@@ -1,0 +1,11 @@
+{
+  "name": "district-cybersecurity-tabletop-kit-tools",
+  "private": true,
+  "description": "Static site generator, printable renderer, and verification tools for the Cybersecurity Tabletop and Incident Response Kit.",
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "marked": "^12.0.2",
+    "mermaid": "^11.17.2"
+  }
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources and Attribution | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Sources and Attribution - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="role-cards.html">Role Cards</a>
+        <a class="header-link" href="standards-alignment.html">Standards</a>
+        <a class="header-link" href="using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html" aria-current="page">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html" aria-current="page">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Templates &amp; sources</span></li><li aria-current="page"><span>Sources and attribution</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--secondary">Templates &amp; sources</span>
+  </div>
+</div>
+          <h1 class="page-title">Sources and Attribution</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#nist-national-institute-of-standards-and-technology">NIST (National Institute of Standards and Technology)</a></li>
+<li><a class="page-toc-link" href="#cosn-ccre-cybersecurity-readiness-for-education">CoSN CCRE (Cybersecurity Readiness for Education)</a></li>
+<li><a class="page-toc-link" href="#cisa-cybersecurity-and-infrastructure-security-agency">CISA (Cybersecurity and Infrastructure Security Agency)</a></li>
+<li><a class="page-toc-link" href="#k12-six-k12-security-information-exchange">K12 SIX (K12 Security Information eXchange)</a></li>
+<li><a class="page-toc-link" href="#other-partners-and-reporting-resources">Other Partners and Reporting Resources</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>Every framework, publication, and public-sector cybersecurity resource cited in the <strong>Cybersecurity Tabletop and Incident Response Kit</strong> is listed below with its verified URL.</p>
+<p>Where this kit recommends a local operational setting not mandated by law or a standard (such as SEV-1 to SEV-4 escalation cadences or default briefing intervals), it is explicitly labeled <strong>Kit default (set locally)</strong>.</p>
+<div class="callout callout-attribution">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><div class="callout-body">
+<p><strong>Attribution and independence notice:</strong> This kit is an independent open-source resource licensed under CC BY 4.0 (written content) and MIT (code). It is not affiliated with, sponsored by, or endorsed by any federal agency, consortium, or organization listed below. Nothing in this kit is legal advice.</p>
+</div>
+</div>
+<h2 id="nist-national-institute-of-standards-and-technology">NIST (National Institute of Standards and Technology)<a class="heading-anchor" href="#nist-national-institute-of-standards-and-technology" aria-label="Link to section: NIST (National Institute of Standards and Technology)">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Source</th>
+<th scope="col" style="text-align:left">Publication / Date</th>
+<th scope="col" style="text-align:left">URL(s)</th>
+<th scope="col" style="text-align:left">What We Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>NIST Cybersecurity Framework (CSF) 2.0</strong></td>
+<td style="text-align:left">NIST CSWP 29 (February 2024)</td>
+<td style="text-align:left"><a href="https://www.nist.gov/cyberframework" rel="noopener">NIST CSF Home<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Six core Functions (<code>GV</code>, <code>ID</code>, <code>PR</code>, <code>DE</code>, <code>RS</code>, <code>RC</code>) and verified Category identifiers used across the standards crosswalk, scenario objectives, readiness checklist, and after-action report.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>NIST SP 800-61 Rev. 3</strong> (<em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile</em>)</td>
+<td style="text-align:left">Final (April 2025; supersedes Rev. 2)</td>
+<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">CSRC Publication Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Shift from the previous four-phase incident response life cycle to the CSF 2.0 Functions (Table 1), event vs. adverse event vs. incident framing, and cross-functional incident response roles (Section 2.2).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>NIST SP 800-84</strong> (<em>Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities</em>)</td>
+<td style="text-align:left">Final (2006)</td>
+<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">CSRC Publication Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-84.pdf" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Tabletop exercise lifecycle (design, development, conduct, and evaluation), facilitator/note taker/evaluator roles, hotwash structure, and after-action report and improvement plan methodology.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="cosn-ccre-cybersecurity-readiness-for-education">CoSN CCRE (Cybersecurity Readiness for Education)<a class="heading-anchor" href="#cosn-ccre-cybersecurity-readiness-for-education" aria-label="Link to section: CoSN CCRE (Cybersecurity Readiness for Education)">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Source</th>
+<th scope="col" style="text-align:left">Publisher / Context</th>
+<th scope="col" style="text-align:left">URL</th>
+<th scope="col" style="text-align:left">What We Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>CoSN Cybersecurity Rubric (CR) Overview</strong></td>
+<td style="text-align:left">Consortium for School Networking (CoSN)</td>
+<td style="text-align:left"><a href="https://www.cosn.org/cybersecurity-rubric/" rel="noopener">cosn.org/cybersecurity-rubric/<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Background on the free NIST-aligned K-12 maturity self-assessment (originally developed through CC4E with ClassLink since 2023; transitioned to CoSN in June 2026 under CCRE) and guidance to mark only levels supported by evidence.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Download the Cybersecurity Rubric (CR) for Education</strong></td>
+<td style="text-align:left">CoSN</td>
+<td style="text-align:left"><a href="https://www.cosn.org/tools-and-resources/resource/download-the-cybersecurity-rubric-cr-for-education/" rel="noopener">Download CR Resource Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Available rubric formats (Google Sheets recommended, Excel, PDF, and AI-enabled CR Sidekick) and evidence-gathering approach.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CoSN&#39;s Cybersecurity Readiness for Education (CCRE): It Starts with Knowing Where You Are</strong></td>
+<td style="text-align:left">CoSN (September 29, 2026)</td>
+<td style="text-align:left"><a href="https://www.cosn.org/cosns-cybersecurity-readiness-for-education-ccre-it-starts-with-knowing-where-you-are/" rel="noopener">CoSN CCRE Roadmap Article<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Three-stage readiness roadmap (Build Your Foundation, Strengthen Your Team, Lead with Resilience) and readiness cycle framing (assessing, prioritizing, building capacity, implementing, and improving).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Become a CCRE</strong></td>
+<td style="text-align:left">CoSN</td>
+<td style="text-align:left"><a href="https://www.cosn.org/become-a-ccre/" rel="noopener">cosn.org/become-a-ccre/<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Details on the individual CCRE designation (passing the official assessment with 85% or higher after the &quot;Learn how to use the Cybersecurity Rubric (CR)&quot; course).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="cisa-cybersecurity-and-infrastructure-security-agency">CISA (Cybersecurity and Infrastructure Security Agency)<a class="heading-anchor" href="#cisa-cybersecurity-and-infrastructure-security-agency" aria-label="Link to section: CISA (Cybersecurity and Infrastructure Security Agency)">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Source</th>
+<th scope="col" style="text-align:left">Publisher / Context</th>
+<th scope="col" style="text-align:left">URL</th>
+<th scope="col" style="text-align:left">What We Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>CISA Tabletop Exercise Packages (CTEP)</strong></td>
+<td style="text-align:left">CISA</td>
+<td style="text-align:left"><a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages" rel="noopener">CISA CTEP Service Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Tabletop scenario structure, facilitation design patterns, and public-sector exercise alignment.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CISA K-12 Cybersecurity</strong></td>
+<td style="text-align:left">CISA</td>
+<td style="text-align:left"><a href="https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity" rel="noopener">CISA K-12 Cybersecurity Hub<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">K-12 cybersecurity best practices, regional engagement pathways, and school-focused readiness guidance.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Protecting Our Future: Partnering to Safeguard K-12 Organizations from Cybersecurity Threats</strong></td>
+<td style="text-align:left">CISA (2023)</td>
+<td style="text-align:left"><a href="https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/protecting-our-future-cybersecurity-k12" rel="noopener">Protecting Our Future Report Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">K-12 partnership model, collaboration across districts and public agencies, and practical priorities for resource-constrained school systems.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CISA / MS-ISAC #StopRansomware Ransomware Guide</strong></td>
+<td style="text-align:left">CISA &amp; MS-ISAC</td>
+<td style="text-align:left"><a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener">Ransomware Guide<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://www.cisa.gov/stopransomware" rel="noopener">#StopRansomware Hub<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Ransomware prevention, containment, offline backup protection, eradication, recovery sequencing, and federal guidance discouraging ransom payment.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CISA Incident Reporting</strong></td>
+<td style="text-align:left">CISA</td>
+<td style="text-align:left"><a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Official portal for reporting significant cyber incidents, ransomware, and actively exploited vulnerabilities to CISA.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="k12-six-k12-security-information-exchange">K12 SIX (K12 Security Information eXchange)<a class="heading-anchor" href="#k12-six-k12-security-information-exchange" aria-label="Link to section: K12 SIX (K12 Security Information eXchange)">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Source</th>
+<th scope="col" style="text-align:left">Publisher / Context</th>
+<th scope="col" style="text-align:left">URL</th>
+<th scope="col" style="text-align:left">What We Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>K12 SIX Home</strong></td>
+<td style="text-align:left">K12 Security Information eXchange</td>
+<td style="text-align:left"><a href="https://www.k12six.org/" rel="noopener">k12six.org<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">K-12 sector cybersecurity community context and threat-sharing alignment.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>K12 SIX K-12 Cybersecurity Essentials Series</strong></td>
+<td style="text-align:left">K12 SIX</td>
+<td style="text-align:left"><a href="https://www.k12six.org/essentials-series" rel="noopener">K-12 Cybersecurity Essentials Series<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Baseline K-12 cybersecurity governance, identity, backup, vulnerability management, third-party vendor risk, and incident response alignment in the standards crosswalk.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="other-partners-and-reporting-resources">Other Partners and Reporting Resources<a class="heading-anchor" href="#other-partners-and-reporting-resources" aria-label="Link to section: Other Partners and Reporting Resources">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Source</th>
+<th scope="col" style="text-align:left">Publisher / Context</th>
+<th scope="col" style="text-align:left">URL</th>
+<th scope="col" style="text-align:left">What We Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Multi-State Information Sharing and Analysis Center (MS-ISAC)</strong></td>
+<td style="text-align:left">Center for Internet Security (CIS)</td>
+<td style="text-align:left"><a href="https://www.cisecurity.org/ms-isac" rel="noopener">cisecurity.org/ms-isac<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Threat intelligence sharing, 24/7 security operations support, and incident reporting pathway for U.S. state, local, tribal, and territorial (SLTT) organizations including public K-12 school districts.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>FBI Internet Crime Complaint Center (IC3)</strong></td>
+<td style="text-align:left">Federal Bureau of Investigation (FBI)</td>
+<td style="text-align:left"><a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Federal cybercrime reporting portal for ransomware, extortion, business email compromise, account takeovers, and unauthorized network intrusions.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="using-with-ai-tools.html"><span class="pager-dir">Previous</span><span class="pager-title">Use with AI assistants</span></a>
+<a class="pager-link pager-link--next" href="../CUSTOMIZE.html"><span class="pager-dir">Next</span><span class="pager-title">Customize this kit</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  
+</body>
+</html>

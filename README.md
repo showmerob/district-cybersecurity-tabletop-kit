@@ -1,0 +1,80 @@
+# Cybersecurity Tabletop and Incident Response Kit
+
+An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **four ready-to-run 60 to 90 minute tabletop exercise scenarios**, **seven district role cards**, a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **fill-in templates and printables**.
+
+This kit sits alongside three sibling open-source kits for K-12 districts: the **District AI Guidelines Kit**, the **District Technology Guidelines Kit**, and the **Edtech Vendor Evaluation Kit**.
+
+> **Not legal advice:** Legal, privacy, breach notification, and law enforcement sections in this kit are provided for district planning and tabletop training. Always confirm statutory reporting timelines, cyber insurance terms, student privacy obligations, and incident disclosures with your district's legal counsel.
+
+## The Readiness and Response Flow
+
+<img src="assets/incident-flow.svg" alt="Six-stage cybersecurity readiness and incident response flow built on NIST CSF 2.0 and NIST SP 800-61 Rev. 3. Phase A covers 1 Assess and Govern, 2 Protect and Rehearse, and 3 Detect and Triage. Phase B covers 4 Contain and Preserve, 5 Eradicate and Recover, and 6 Hotwash and Improve. The foundation bar lists NIST CSF 2.0, NIST SP 800-61 Rev. 3, NIST SP 800-84, CoSN CCRE, K12 SIX, and CISA CTEP.">
+
+1. **Assess and govern ([docs/standards-alignment.md](docs/standards-alignment.md)):** Run a baseline self-assessment using the free CoSN Cybersecurity Rubric (CR) for Education, confirm incident roles and authorities, and build a standing multi-agency contact roster before an incident occurs.
+2. **Protect and rehearse ([docs/scenarios/index.md](docs/scenarios/index.md)):** Practice high-impact K-12 scenarios in blameless 60 to 90 minute tabletop exercises aligned to NIST SP 800-84 so staff test real handoffs without pressure.
+3. **Detect and triage ([docs/incident-response-playbook.md](docs/incident-response-playbook.md)):** Distinguish routine events from adverse events and confirmed cybersecurity incidents, assign SEV-1 to SEV-4 severity, and launch the first-hour checklist.
+4. **Contain and preserve ([docs/role-cards.md](docs/role-cards.md)):** Isolate affected systems or accounts without destroying forensic evidence, maintain chain of custody, move to out-of-band communications, and escalate to your cyber insurer, legal counsel, MS-ISAC, CISA, and law enforcement as needed.
+5. **Eradicate and recover ([docs/incident-response-playbook.md](docs/incident-response-playbook.md)):** Remove attacker persistence, restore from verified clean backups, sequence school and business services back online, and sustain clear updates for staff, families, and the board.
+6. **Hotwash and improve ([templates/after-action-report.md](templates/after-action-report.md)):** Run a structured hotwash immediately after every tabletop or real incident, publish an after-action report and improvement plan, and store the resulting evidence to support CoSN CCRE Cybersecurity Rubric maturity ratings.
+
+## What Is Inside
+
+### Core Documents
+
+| File | What It Provides |
+| :--- | :--- |
+| [docs/index.md](docs/index.md) | Documentation hub with quick-start paths by district role and readiness stage. |
+| [docs/standards-alignment.md](docs/standards-alignment.md) | Complete crosswalk mapping every kit component to NIST CSF 2.0 functions and verified category IDs, NIST SP 800-61 Rev. 3, NIST SP 800-84, CoSN CCRE (including the three readiness roadmap stages), K12 SIX Essentials, and CISA CTEP. |
+| [docs/incident-response-playbook.md](docs/incident-response-playbook.md) | SEV-1 to SEV-4 severity matrix, first-hour checklist, Detect-to-Improve Mermaid workflow, evidence preservation and chain of custody, three Mermaid decision trees (is this an incident, taking systems offline, calling outside help), legal notification review, and ransom demand handling. |
+| [docs/role-cards.md](docs/role-cards.md) | Responsibilities, decision lanes, and first-60-minute checklists for CIO / IT Director, Cybersecurity Lead, Superintendent / Cabinet, Communications / PIO, Legal / Data Privacy Officer, Building Principals, and Finance / Operations. |
+| [docs/multi-agency-coordination.md](docs/multi-agency-coordination.md) | District-neutral guide to building standing pre-incident relationships and running joint tabletops with city and county IT, state CISO or state IT agencies, National Guard cyber units, MS-ISAC, CISA regional staff, FBI field offices and local law enforcement, and cyber insurance carriers. |
+| [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) | Practical guide for using this kit with district-approved AI assistants, featuring strict security guardrails (never upload real incident logs, IPs, hostnames, network diagrams, credentials, or PII), setup steps, and seven ready-to-paste starter prompts. |
+| [docs/sources.md](docs/sources.md) | Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit. |
+
+### Tabletop Exercise Suite (`docs/scenarios/`)
+
+| Scenario or Guide | Focus and Timing |
+| :--- | :--- |
+| [docs/scenarios/index.md](docs/scenarios/index.md) | Scenario selector, annual drill cadence, and how to pair scenarios with the CCRE readiness cycle. |
+| [docs/scenarios/facilitator-guide.md](docs/scenarios/facilitator-guide.md) | NIST SP 800-84 exercise planning, design, facilitator/note taker/evaluator roles, no-fault ground rules, timing, hotwash debrief, and after-action reporting. |
+| [docs/scenarios/01-phishing-account-takeover.md](docs/scenarios/01-phishing-account-takeover.md) | **60 to 90 minutes:** Spoofed cloud-drive share invitation and lookalike domain lead to compromised staff and administrator accounts, malicious mailbox rules, and internal phishing. |
+| [docs/scenarios/02-districtwide-ransomware.md](docs/scenarios/02-districtwide-ransomware.md) | **60 to 90 minutes:** Encryption discovered before school opens, payroll and student information system (SIS) impact, ransom demand, and data leak threat. |
+| [docs/scenarios/03-vendor-data-breach.md](docs/scenarios/03-vendor-data-breach.md) | **60 to 90 minutes:** A third-party edtech SaaS provider notifies the district that student personally identifiable information (PII) was exposed. |
+| [docs/scenarios/04-public-server-zero-day.md](docs/scenarios/04-public-server-zero-day.md) | **60 to 90 minutes:** Actively exploited flaw in a public-facing district web server requiring emergency patching, threat hunting, and containment of possible compromise. |
+
+### Templates and Print-Ready One-Pagers
+
+| Resource | Format(s) |
+| :--- | :--- |
+| First-Hour Incident Response One-Pager | [Printable HTML](printables/first-hour-incident-response.html) \| [PDF](printables/first-hour-incident-response.pdf) |
+| Facilitator Quick Reference One-Pager | [Printable HTML](printables/facilitator-quick-reference.html) \| [PDF](printables/facilitator-quick-reference.pdf) |
+| Role Cards Quick Sheet One-Pager | [Printable HTML](printables/role-cards-quick-sheet.html) \| [PDF](printables/role-cards-quick-sheet.pdf) |
+| Incident Log | [CSV](templates/incident-log.csv) |
+| After-Action Report and Improvement Plan | [Markdown / Web](templates/after-action-report.md) |
+| Tabletop Readiness Checklist (CSF 2.0 mapped) | [CSV](templates/tabletop-readiness-checklist.csv) |
+| Communications Templates (Staff, Families, Board, Media) | [Markdown / Web](templates/comms-templates.md) |
+| Internal and External Contact Roster | [CSV](templates/contact-roster.csv) |
+
+## How to Customize and Rebuild
+
+See [CUSTOMIZE.md](CUSTOMIZE.md) to replace `[District name]` style placeholders, populate your offline contact roster and cyber insurance hotline, tailor severity thresholds, and schedule your district's annual tabletop cadence.
+
+### Using This Kit with AI Assistants
+
+District teams can load kit files into a district-approved AI assistant to tailor scenarios to district size, generate custom injects, adapt role cards, summarize anonymized hotwash notes into an after-action report, or draft communication templates. See [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) for strict data-handling rules, setup instructions, and ready-to-paste starter prompts. Never upload real incident logs, IP addresses, hostnames, network diagrams, vulnerability scans, credentials, configurations, or student or staff PII to AI tools, and have district staff review all output.
+
+To rebuild HTML pages and printables locally:
+
+```bash
+cd tools && npm install && cd ..
+node tools/build-site.mjs
+node tools/render-printables.mjs
+node tools/check-site.mjs
+```
+
+## License Summary
+
+This repository uses two open licenses:
+
+- **Code, static site generator, stylesheets, and HTML (`index.html`, `404.html`, `assets/`, `tools/`):** MIT License. See [LICENSE](LICENSE).
+- **Written documentation, playbook, scenarios, role cards, templates, and printables:** Creative Commons Attribution 4.0 International (CC BY 4.0). See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).

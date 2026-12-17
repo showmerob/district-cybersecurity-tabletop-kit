@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agency Coordination Guide | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Multi-Agency Coordination Guide - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="role-cards.html">Role Cards</a>
+        <a class="header-link" href="standards-alignment.html">Standards</a>
+        <a class="header-link" href="using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html" aria-current="page">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html" aria-current="page">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Incident response</span></li><li aria-current="page"><span>Multi-agency coordination</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--accent">Govern, Identify &amp; Respond</span>
+    <span class="journey-step-label">CSF 2.0: Govern (GV), Identify (ID), Respond (RS)</span>
+  </div>
+  <div class="journey-bar journey-bar--accent" role="img" aria-label="Govern, Identify &amp; Respond: NIST CSF 2.0 functions Govern (GV), Identify (ID), Respond (RS)"><span class="journey-seg is-current" title="Govern (GV)"></span><span class="journey-seg is-current" title="Identify (ID)"></span><span class="journey-seg" title="Protect (PR)"></span><span class="journey-seg" title="Detect (DE)"></span><span class="journey-seg is-current" title="Respond (RS)"></span><span class="journey-seg" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Multi-Agency Coordination Guide</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#standing-partner-ecosystem">Standing Partner Ecosystem</a></li>
+<li><a class="page-toc-link" href="#standing-intergovernmental-working-group-model">Standing Intergovernmental Working Group Model</a></li>
+<li><a class="page-toc-link" href="#contact-roster-template">Contact Roster Template</a></li>
+<li><a class="page-toc-link" href="#information-sharing-agreement-and-mou-checklist">Information-Sharing Agreement and MOU Checklist</a></li>
+<li><a class="page-toc-link" href="#joint-exercise-planning-timeline">Joint Exercise Planning Timeline</a></li>
+<li><a class="page-toc-link" href="#how-to-invite-a-red-team-or-exercise-partner">How to Invite a Red Team or Exercise Partner</a></li>
+<li><a class="page-toc-link" href="#related-resources">Related Resources</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>The worst time to exchange business cards with your city IT director, state CISO, CISA regional staff, National Guard cyber unit, or FBI field office is at 6:00 AM during a ransomware attack. Strong K-12 cyber resilience depends on <strong>standing pre-incident relationships</strong> and <strong>joint tabletop exercises</strong> built during calm weeks so public-sector partners already know your district&#39;s people, escalation paths, and sharing boundaries before an emergency strikes.</p>
+<p>This guide aligns with <strong>NIST CSF 2.0 (<code>GV.OC</code>, <code>GV.RR</code>, <code>GV.SC</code>, <code>ID.RA</code>, <code>RS.CO</code>)</strong>, <strong>NIST SP 800-61 Rev. 3</strong>, <strong>NIST SP 800-84</strong>, and <strong>CISA&#39;s <em>Protecting Our Future</em></strong> K-12 partnership model.</p>
+<blockquote>
+<p><strong>District-neutral design note:</strong> Replace generic partner labels below with your own local, regional, and state contacts in <a href="../templates/contact-roster.csv">templates/contact-roster.csv</a>. Never store confidential partner direct-dial numbers or internal network details in public repositories.</p>
+</blockquote>
+<h2 id="standing-partner-ecosystem">Standing Partner Ecosystem<a class="heading-anchor" href="#standing-partner-ecosystem" aria-label="Link to section: Standing Partner Ecosystem">#</a></h2>
+<p>Every school district sits inside a broader public-sector defense community. Building lightweight, standing touchpoints with these seven partner groups multiplies a district&#39;s capacity at zero or low cost:</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Partner Group</th>
+<th scope="col" style="text-align:left">What They Bring Before an Incident</th>
+<th scope="col" style="text-align:left">What They Bring During an Incident</th>
+<th scope="col" style="text-align:left">How to Start the Relationship</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>City and County IT Teams</strong></td>
+<td style="text-align:left">Shared local threat alerts, peer tabletops, lessons from municipal networks, potential mutual-aid hardware (clean laptops, hotspots, command space).</td>
+<td style="text-align:left">Rapid indicator sharing when local public agencies are targeted together; practical operational backup and peer surge advice.</td>
+<td style="text-align:left">Propose a quarterly 60-minute intergovernmental IT coffee or working group uniting your district, your city IT team, your county IT team, and neighboring school districts.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>State CISO or State IT Agency</strong></td>
+<td style="text-align:left">State-level threat advisories, K-12 cybersecurity grant or shared-service programs, alignment with state reporting portals and state emergency management.</td>
+<td style="text-align:left">Statewide visibility across affected districts, escalation to state emergency operations, coordination of state-authorized cyber response resources.</td>
+<td style="text-align:left">Register your CIO / Cybersecurity Lead on your state CISO or state education agency security distribution list and invite a liaison to observe an annual tabletop.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>National Guard Cyber Units</strong></td>
+<td style="text-align:left">Defensive cyber outreach, vulnerability or architecture assessments (where offered through state channels), joint tabletop facilitation, and authorized red-team or blue-team training exercises.</td>
+<td style="text-align:left">State-authorized emergency cyber response surge (activated through your state emergency management agency and Governor&#39;s office channels, never by informal direct dispatch).</td>
+<td style="text-align:left">Coordinate through your state IT agency, state CISO, or state emergency management office to learn how your state&#39;s National Guard cyber units partner with public K-12 districts for outreach and joint exercises.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>MS-ISAC (Multi-State Information Sharing and Analysis Center)</strong></td>
+<td style="text-align:left">Free membership for U.S. public K-12 school districts (<a href="https://www.cisecurity.org/ms-isac" rel="noopener">cisecurity.org/ms-isac<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), threat advisories, malicious domain alerts, and K-12 peer working groups.</td>
+<td style="text-align:left">24/7 Security Operations Center (SOC) incident triage guidance, malware analysis support, and sector-wide IOC alerts.</td>
+<td style="text-align:left">Enroll <code>[District name]</code> before an incident, verify authorized contacts annually, and keep the MS-ISAC 24/7 SOC number printed in your offline binder.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>CISA Regional Staff</strong></td>
+<td style="text-align:left">Free regional Cybersecurity Advisors (CSAs), K-12 guidance (<a href="https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity" rel="noopener">CISA K-12 Hub<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), vulnerability scanning services, and CISA Tabletop Exercise Packages (<a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages" rel="noopener">CTEP<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</td>
+<td style="text-align:left">Technical coordination, adversary TTP correlation across K-12 targets, voluntary incident intake via <a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, and <code>#StopRansomware</code> guidance.</td>
+<td style="text-align:left">Contact your CISA regional office to meet your regional Cybersecurity Advisor and invite them to co-facilitate or observe a district or regional tabletop.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>FBI Field Office and Local Law Enforcement</strong></td>
+<td style="text-align:left">Pre-incident cyber liaison introduction, briefing on current K-12 ransomware/BEC trends, clarity on evidence preservation expectations.</td>
+<td style="text-align:left">Criminal investigation, potential access to known ransomware decryptors, deconfliction during extortion threats, and official reporting via <a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> and local police.</td>
+<td style="text-align:left">Schedule a 30-minute introductory meeting with your local police department liaison and regional FBI cyber squad outreach contact alongside your Superintendent and Legal Counsel.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Cyber Insurance Carrier (and Panel Partners)</strong></td>
+<td style="text-align:left">Pre-approved panel list of breach counsel and incident response firms, policy notice requirements, and underwriting readiness feedback.</td>
+<td style="text-align:left">Immediate 24/7 claim activation, panel breach counsel under legal privilege, panel forensic IR firm, and coverage for response and notification costs per policy terms.</td>
+<td style="text-align:left">Review your cyber policy annually with Finance and Legal; confirm whether carrier approval is required <strong>before</strong> calling an IR firm, and confirm panel firm contact details before renewal.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="standing-intergovernmental-working-group-model">Standing Intergovernmental Working Group Model<a class="heading-anchor" href="#standing-intergovernmental-working-group-model" aria-label="Link to section: Standing Intergovernmental Working Group Model">#</a></h2>
+<p>Many resilient communities form a simple, low-bureaucracy <strong>intergovernmental cybersecurity working group</strong> bringing together your school district IT leadership, your city IT team, your county IT team, neighboring districts, and periodic guests from your state CISO office, CISA regional staff, and state National Guard cyber outreach units.</p>
+<ul>
+<li><strong>Meeting rhythm (Kit default, set locally):</strong> Meet quarterly for 60 to 90 minutes, rotating host locations across district, city, and county offices.</li>
+<li><strong>Standard agenda:</strong> (1) 15-minute threat and phishing trend roundtable (sanitized indicators only), (2) 20-minute deep dive on one shared topic (such as MFA hardening, immutable backups, or third-party vendor risk), (3) 15-minute review of upcoming joint tabletop dates or mutual-aid logistics, and (4) contact roster verification.</li>
+<li><strong>Trust rule:</strong> Follow a clear sharing rule (such as Traffic Light Protocol, TLP) so peers can discuss lessons learned candidly without fear of unauthorized public disclosure.</li>
+</ul>
+<h2 id="contact-roster-template">Contact Roster Template<a class="heading-anchor" href="#contact-roster-template" aria-label="Link to section: Contact Roster Template">#</a></h2>
+<p>Maintain one unified internal and external contact roster in <a href="../templates/contact-roster.csv">templates/contact-roster.csv</a> and store printed copies offline. Include:</p>
+<ul>
+<li><strong>Internal core team:</strong> Primary and backup names, roles, work phones, mobile phones, and out-of-band contact methods for all seven district roles.</li>
+<li><strong>Cyber insurance &amp; panel:</strong> Carrier name, policy number, policy effective dates, 24/7 breach hotline, pre-approved breach counsel, and pre-approved IR firm.</li>
+<li><strong>Public-sector &amp; law enforcement:</strong> City IT lead, county IT lead, neighboring district peer CIO, state CISO / state IT agency, state emergency management / National Guard liaison channel, MS-ISAC 24/7 SOC, CISA regional Cybersecurity Advisor, local police non-emergency/cyber liaison, and regional FBI field office cyber desk.</li>
+<li><strong>Critical vendors:</strong> Internet service provider (ISP), identity provider support, SIS vendor security contact, payroll/bank fraud desk, and backup mass-notification provider.</li>
+</ul>
+<h2 id="information-sharing-agreement-and-mou-checklist">Information-Sharing Agreement and MOU Checklist<a class="heading-anchor" href="#information-sharing-agreement-and-mou-checklist" aria-label="Link to section: Information-Sharing Agreement and MOU Checklist">#</a></h2>
+<p>Before sharing sensitive telemetry, borrowing mutual-aid equipment, or hosting hands-on technical exercises with outside agencies, review these items with <code>[District name]</code> legal counsel:</p>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Scope and purpose:</strong> Clearly state whether the agreement covers routine threat-indicator sharing, joint tabletop exercises, mutual-aid equipment lending, or emergency surge support.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Data boundaries and student privacy:</strong> Explicitly prohibit sharing raw student personally identifiable information (PII) or FERPA-protected education records unless strictly authorized by law and counsel. Limit routine cyber threat sharing to sanitized technical indicators (IPs, domains, file hashes, attack patterns).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Information handling and TLP markings:</strong> Define how shared alerts and exercise observations are labeled (for example, TLP:RED, TLP:AMBER, TLP:GREEN, TLP:CLEAR) and who may view them.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Public records and confidentiality review:</strong> Confirm with legal counsel how your state&#39;s public records / open-meetings laws treat cybersecurity vulnerability records, exercise after-action reports, and intergovernmental communications.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Liability, insurance, and cost terms:</strong> Clarify that voluntary tabletop participation and threat sharing are no-cost, and define responsibility for any loaned mutual-aid equipment (such as laptops or hotspots).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Points of contact and annual review:</strong> Name organizational roles (not just individual people) as points of contact and set an annual review date.</span></li>
+</ul>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Not legal advice:</strong> Have <code>[District name]</code> legal counsel draft or approve any Memorandum of Understanding (MOU), mutual-aid agreement, or non-disclosure agreement before execution.</p>
+</div>
+</div>
+<h2 id="joint-exercise-planning-timeline">Joint Exercise Planning Timeline<a class="heading-anchor" href="#joint-exercise-planning-timeline" aria-label="Link to section: Joint Exercise Planning Timeline">#</a></h2>
+<p>Running a multi-agency tabletop (for example, inviting city/county IT, your state CISO liaison, CISA regional staff, and local law enforcement) takes <strong>8 to 10 weeks</strong> of light, structured preparation so partner calendars align cleanly.</p>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart LR
+    W8[&quot;Weeks -10 to -8&lt;br/&gt;Align Partners &amp; Date&lt;br/&gt;Confirm participating agencies,&lt;br/&gt;scope, and host location&quot;]
+    W6[&quot;Weeks -6 to -5&lt;br/&gt;Pick Scenario &amp; Roles&lt;br/&gt;Select kit scenario, name&lt;br/&gt;Facilitator, Scribe &amp; Evaluators&quot;]
+    W4[&quot;Weeks -4 to -3&lt;br/&gt;Tailor Injects &amp; Sharing&lt;br/&gt;Add partner escalation injects;&lt;br/&gt;confirm TLP &amp; MOU/guest rules&quot;]
+    W2[&quot;Weeks -2 to -1&lt;br/&gt;Dry Run &amp; Packets&lt;br/&gt;Verify audio/room, print role&lt;br/&gt;cards &amp; sanitized rosters&quot;]
+    W0[&quot;Exercise Day&lt;br/&gt;60 to 90 min Drill +&lt;br/&gt;15 min Joint Hotwash&quot;]
+    W2P[&quot;Days +1 to +14&lt;br/&gt;Joint AAR &amp; Evidence&lt;br/&gt;Share sanitized AAR/IP;&lt;br/&gt;update rosters &amp; CCRE CR&quot;]
+
+    W8 --&gt; W6 --&gt; W4 --&gt; W2 --&gt; W0 --&gt; W2P
+
+    classDef navy fill:#0B1F3A,stroke:#071529,color:#FFFFFF
+    classDef teal fill:#0E7490,stroke:#0B5D73,color:#FFFFFF
+    classDef alert fill:#C2410C,stroke:#9A3412,color:#FFFFFF
+    classDef green fill:#166534,stroke:#14532D,color:#FFFFFF
+    class W8,W6,W4,W2 navy
+    class W0 alert
+    class W2P green</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> A six-milestone horizontal timeline for planning a multi-agency tabletop exercise. Weeks -10 to -8 align partners, scope, and host location. Weeks -6 to -5 select the scenario and name the Facilitator, Scribe, and Evaluators. Weeks -4 to -3 tailor injects for partner escalations and confirm TLP and guest sharing rules. Weeks -2 to -1 conduct a dry run and print role cards and sanitized rosters. Exercise Day runs the 60 to 90 minute drill plus a 15-minute joint hotwash. Days +1 to +14 produce a sanitized joint After-Action Report and Improvement Plan, update rosters, and file CoSN CCRE evidence.</figcaption>
+</figure>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Milestone</th>
+<th scope="col" style="text-align:left">Lead Role(s)</th>
+<th scope="col" style="text-align:left">Key Deliverables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Weeks -10 to -8</strong></td>
+<td style="text-align:left">CIO / IT Director &amp; Partner Liaison</td>
+<td style="text-align:left">Confirm participating agencies, exercise date, room/virtual bridge, and top 3 joint objectives (such as cross-agency IOC sharing or mutual-aid handoffs).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Weeks -6 to -5</strong></td>
+<td style="text-align:left">Facilitator &amp; CIO</td>
+<td style="text-align:left">Select a base scenario from <a href="scenarios/index.html">docs/scenarios/index.md</a> (Scenarios 02 and 04 work especially well for multi-agency drills) and confirm Facilitator, Note Taker, and neutral Evaluator.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Weeks -4 to -3</strong></td>
+<td style="text-align:left">Facilitator, Legal &amp; Partners</td>
+<td style="text-align:left">Add 1 or 2 partner-specific discussion prompts at <code>T+30</code> and <code>T+45</code>; confirm TLP handling rules so guests know nothing sensitive leaves the room.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Weeks -2 to -1</strong></td>
+<td style="text-align:left">Facilitator &amp; Scribe</td>
+<td style="text-align:left">Hold a 30-minute facilitator/partner walkthrough; print packets and verify participant roster.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Exercise Day</strong></td>
+<td style="text-align:left">All Roles + Guests</td>
+<td style="text-align:left">Read no-fault ground rules and TLP handling rules; conduct timed injects; hold 15-minute joint hotwash capturing cross-agency friction points.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Days +1 to +14</strong></td>
+<td style="text-align:left">Facilitator, CIO &amp; Evaluators</td>
+<td style="text-align:left">Distribute sanitized <a href="../templates/after-action-report.html">After-Action Report</a>; update <a href="../templates/contact-roster.csv">templates/contact-roster.csv</a>; archive district copy as CoSN CCRE evidence.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="how-to-invite-a-red-team-or-exercise-partner">How to Invite a Red Team or Exercise Partner<a class="heading-anchor" href="#how-to-invite-a-red-team-or-exercise-partner" aria-label="Link to section: How to Invite a Red Team or Exercise Partner">#</a></h2>
+<p>Once a district has mastered discussion-based tabletops, inviting a trusted public-sector exercise partner, a state National Guard cyber or red-team unit (through state channels), or an authorized third-party assessor can test real detection and response workflows safely.</p>
+<h3 id="two-ways-to-engage-a-red-team-or-exercise-partner">Two Ways to Engage a Red Team or Exercise Partner<a class="heading-anchor" href="#two-ways-to-engage-a-red-team-or-exercise-partner" aria-label="Link to section: Two Ways to Engage a Red Team or Exercise Partner">#</a></h3>
+<ol>
+<li><strong>Discussion-based adversary advisor (Lowest Risk, High Value):</strong> Invite a National Guard cyber specialist, CISA regional advisor, or trusted peer security engineer to sit in your tabletop as an <strong>Adversary Observer</strong> or <strong>Evaluator</strong>. They do not touch your live network; instead, they sharpen realistic injects and explain how real attackers pivot after initial access.</li>
+<li><strong>Authorized technical / purple-team exercise (Requires Formal Controls):</strong> Engage an authorized state, National Guard, or vetted commercial red-team partner to execute tightly scoped, pre-approved technical simulations alongside your defenders (blue team).</li>
+</ol>
+<h3 id="mandatory-safeguards-before-any-live-technical-or-red-team-exercise">Mandatory Safeguards Before Any Live Technical or Red-Team Exercise<a class="heading-anchor" href="#mandatory-safeguards-before-any-live-technical-or-red-team-exercise" aria-label="Link to section: Mandatory Safeguards Before Any Live Technical or Red-Team Exercise">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Written Rules of Engagement (ROE):</strong> Define exact in-scope IP ranges/systems, explicit <strong>out-of-scope systems</strong> (such as life-safety, 911 phones, HVAC, bell/PA, student health records, and live state-testing platforms), permitted techniques, and testing windows (never during major state testing or payroll cutoff windows).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Executive and legal sign-off:</strong> Obtain written authorization signed by the Superintendent, CIO, and Legal Counsel before any packet is sent.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Trusted &quot;White Cell&quot; and deconfliction:</strong> Name one internal coordinator who knows the exact exercise schedule and source IPs so real-world alerts are never confused with exercise traffic, and notify your managed SOC / MS-ISAC in advance if needed.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Immediate &quot;stop-work&quot; authority:</strong> Establish a 24/7 phone number and explicit stop phrase so <code>[District name]</code> can halt testing within minutes if an unexpected outage or real-world incident occurs.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Mandatory debrief and remediation handoff:</strong> Require a plain-language executive summary, prioritized technical findings mapped to NIST CSF 2.0, and a joint blue-team/red-team debrief so internal IT learns how to detect each technique going forward.</span></li>
+</ul>
+<h2 id="related-resources">Related Resources<a class="heading-anchor" href="#related-resources" aria-label="Link to section: Related Resources">#</a></h2>
+<ul>
+<li><a href="../templates/contact-roster.csv">Contact Roster CSV</a></li>
+<li><a href="scenarios/facilitator-guide.html">Facilitator Guide</a></li>
+<li><a href="incident-response-playbook.html">Incident Response Playbook</a></li>
+<li><a href="standards-alignment.html">Standards Alignment Crosswalk</a></li>
+<li><a href="sources.html">Sources and Attribution</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="role-cards.html"><span class="pager-dir">Previous</span><span class="pager-title">Role cards</span></a>
+<a class="pager-link pager-link--next" href="scenarios/index.html"><span class="pager-dir">Next</span><span class="pager-title">Tabletop scenarios hub</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      fontSize: "15px",
+      primaryColor: "#EDF2F8",
+      primaryTextColor: "#0F172A",
+      primaryBorderColor: "#0B1F3A",
+      secondaryColor: "#ECFEFF",
+      secondaryTextColor: "#0F172A",
+      secondaryBorderColor: "#0E7490",
+      tertiaryColor: "#FFF7ED",
+      tertiaryTextColor: "#0F172A",
+      tertiaryBorderColor: "#C2410C",
+      lineColor: "#475569",
+      textColor: "#0F172A",
+      mainBkg: "#FFFFFF",
+      nodeBorder: "#0B1F3A",
+      clusterBkg: "#F8FAFC",
+      clusterBorder: "#CBD5E1",
+      edgeLabelBackground: "#FFFFFF"
+    },
+    flowchart: { useMaxWidth: true }
+  });
+}
+</script>
+</body>
+</html>

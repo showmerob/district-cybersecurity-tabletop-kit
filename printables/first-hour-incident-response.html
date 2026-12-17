@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Hour Incident Response One-Pager | Cybersecurity Tabletop and Incident Response Kit</title>
+  <style>
+    :root { --accent: #0B1F3A; --stripe: #C2410C; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(11, 31, 58, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+    }
+    .card-header {
+      background: var(--accent, #0B1F3A);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #0B1F3A);
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.1pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(11, 31, 58, 0.32);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.5in;
+      flex-shrink: 0;
+      font-size: 8.4pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--stripe, #0E7490); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 7.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .panel {
+      border: 1.3px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #0B1F3A));
+      border-radius: 7px;
+      padding: 7.5px 9.5px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: #EDF2F8; border-color: #B8CBE0; --panel-accent: #0B1F3A; }
+    .panel--teal { background: #ECFEFF; border-color: #A5F3FC; --panel-accent: #0E7490; }
+    .panel--alert { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #C2410C; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel-head {
+      font-size: 8.9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #0B1F3A));
+      margin-bottom: 4.5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 8.6pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.2px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #EDF2F8; font-weight: 700; color: #0B1F3A; }
+    .sev-tag { display: inline-block; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-size: 7.8pt; }
+    .sev-1 { background: #C2410C; color: #FFFFFF; }
+    .sev-2 { background: #FFF7ED; color: #C2410C; border: 1px solid #C2410C; }
+    .sev-3 { background: #ECFEFF; color: #0E7490; border: 1px solid #0E7490; }
+    .sev-4 { background: #F1F5F9; color: #334155; border: 1px solid #94A3B8; }
+    .strip {
+      border-radius: 7px;
+      padding: 6.5px 9.5px;
+      border: 1.3px solid #B8CBE0;
+      background: #F8FAFC;
+      font-size: 8.4pt;
+      line-height: 1.3;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.3px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.7pt;
+      color: #475569;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Desk Reference | Incident Playbook</span>
+        <h1>First-Hour Incident Response Checklist</h1>
+        <div class="meta">[District name] | Out-of-Band Bridge: ______________________ | Incident Log: templates/incident-log.csv</div>
+      </div>
+      <div class="tagline-box"><strong>Golden Rule:</strong> Stabilize, preserve evidence, and move to out-of-band comms. Never delete logs or pay ransom without leadership, counsel, insurer, and law enforcement.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel">
+        <h2 class="panel-head">1. Severity Triage Matrix (Kit Default, Confirm Locally)</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:11%">Level</th><th style="width:36%">Criteria &amp; Examples</th><th style="width:27%">Immediate Notifications</th><th style="width:26%">Decision Authority</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="sev-tag sev-1">SEV-1</span></td><td><strong>Critical:</strong> Active ransomware, domain/IdP compromise, confirmed student/staff PII theft, multi-school outage.</td><td>CIO, Cyber Lead, Superintendent, Legal, PIO, Cyber Insurer, MS-ISAC, CISA, FBI/Law Enforcement.</td><td>Superintendent (school ops) &amp; CIO (isolation/shutdown) with Counsel.</td></tr>
+            <tr><td><span class="sev-tag sev-2">SEV-2</span></td><td><strong>High:</strong> Compromised admin or multiple staff accounts, exploited public server, vendor breach notice affecting district.</td><td>CIO, Cyber Lead, Legal/Privacy, Cabinet liaison, Cyber Insurer (notice check), MS-ISAC.</td><td>CIO / IT Director &amp; Cybersecurity Lead; Legal for privacy/notice.</td></tr>
+            <tr><td><span class="sev-tag sev-3">SEV-3</span></td><td><strong>Medium:</strong> Single non-admin phished account, isolated malware on one endpoint, contained unauthorized access attempt.</td><td>Cybersecurity Lead, IT Operations, affected building/department supervisor.</td><td>Cybersecurity Lead / IT Operations Lead.</td></tr>
+            <tr><td><span class="sev-tag sev-4">SEV-4</span></td><td><strong>Low:</strong> Unsuccessful phishing wave, blocked scan, policy violation with no data or system exposure.</td><td>IT Security queue; summary in weekly security review.</td><td>IT Security / Help Desk analyst.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="grid-3">
+        <section class="panel panel--alert">
+          <h2 class="panel-head">Minutes 0 to 15: Verify &amp; Open</h2>
+          <ul class="list">
+            <li>[ ] Confirm adverse event is real (check second source; rule out outage).</li>
+            <li>[ ] Assign initial severity (SEV-1 to SEV-4).</li>
+            <li>[ ] Name Incident Commander &amp; Scribe; open <code>incident-log.csv</code> with UTC/local timestamps.</li>
+            <li>[ ] Move response team to out-of-band phone/SMS/bridge if email or IdP is suspect.</li>
+            <li>[ ] Capture live volatile state before rebooting anything.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--teal">
+          <h2 class="panel-head">Minutes 15 to 30: Contain &amp; Preserve</h2>
+          <ul class="list">
+            <li>[ ] Isolate affected endpoints/VLANs (prefer network quarantine over power-off).</li>
+            <li>[ ] Disable compromised accounts, revoke active SSO/OAuth sessions, check mailbox rules.</li>
+            <li>[ ] Snapshot/export IdP, firewall, EDR, and cloud audit logs before rotation.</li>
+            <li>[ ] Protect and verify offline/immutable backups.</li>
+            <li>[ ] Brief Superintendent &amp; Legal on verified facts only.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--tint">
+          <h2 class="panel-head">Minutes 30 to 60: Escalate &amp; Hold</h2>
+          <ul class="list">
+            <li>[ ] Call cyber insurer hotline (request panel IR firm &amp; breach counsel before signing third-party contracts).</li>
+            <li>[ ] Notify MS-ISAC, CISA, and local law enforcement / FBI IC3 for SEV-1 or confirmed intrusion.</li>
+            <li>[ ] Draft holding statement (PIO + Legal review); do not speculate on root cause or scope.</li>
+            <li>[ ] Confirm school operations status with Principals &amp; Finance/Ops.</li>
+            <li>[ ] Set next command briefing cadence (every 60 to 120 min).</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h2 class="panel-head">2. Evidence Preservation &amp; Offline Tradeoffs</h2>
+          <ul class="list">
+            <li><strong>Preserve before wiping:</strong> Never reimage a host or delete a compromised mailbox before forensic copies and logs are secured.</li>
+            <li><strong>Chain of custody:</strong> Log who collected each artifact, exact timestamp, hash (if available), storage location, and every handoff.</li>
+            <li><strong>Taking systems offline:</strong> Isolate first when spread is active; coordinate shutdown of life-safety, phones, HVAC, or bell/PA systems with Facilities and Superintendent.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--alert">
+          <h2 class="panel-head">3. Ransom Demands &amp; Legal Notice Rules</h2>
+          <ul class="list">
+            <li><strong>Ransom guidance:</strong> FBI and CISA strongly discourage paying ransom; payment does not guarantee recovery or deletion of stolen data.</li>
+            <li><strong>No solo engagement:</strong> Never reply to threat actors or negotiate without Superintendent, Legal Counsel, Cyber Insurer, and Law Enforcement.</li>
+            <li><strong>Breach notice:</strong> Do not declare a legal "data breach" in public or email until Legal Counsel confirms facts against state law and FERPA.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="strip">
+        <strong>Fill-In Emergency Contacts (Keep Printed Copy Offline):</strong><br>
+        CIO / IT Director: ______________________ | Cyber Lead: ______________________ | Superintendent: ______________________<br>
+        Legal Counsel: _________________________ | Cyber Insurer 24/7 Hotline &amp; Policy #: _______________________________________<br>
+        MS-ISAC SOC: __________________________ | CISA Regional / cisa.gov/report | FBI Field Office / ic3.gov | Local Police: ____________
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Cybersecurity Tabletop and Incident Response Kit | Full playbook &amp; decision trees: docs/incident-response-playbook.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facilitator Quick Reference One-Pager | Cybersecurity Tabletop and Incident Response Kit</title>
+  <style>
+    :root { --accent: #0E7490; --stripe: #0B1F3A; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(11, 31, 58, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+    }
+    .card-header {
+      background: var(--accent, #0B1F3A);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #0B1F3A);
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.1pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(11, 31, 58, 0.32);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.5in;
+      flex-shrink: 0;
+      font-size: 8.4pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--stripe, #0E7490); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 7.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .panel {
+      border: 1.3px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #0B1F3A));
+      border-radius: 7px;
+      padding: 7.5px 9.5px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: #EDF2F8; border-color: #B8CBE0; --panel-accent: #0B1F3A; }
+    .panel--teal { background: #ECFEFF; border-color: #A5F3FC; --panel-accent: #0E7490; }
+    .panel--alert { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #C2410C; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel-head {
+      font-size: 8.9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #0B1F3A));
+      margin-bottom: 4.5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 8.6pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.2px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #EDF2F8; font-weight: 700; color: #0B1F3A; }
+    .sev-tag { display: inline-block; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-size: 7.8pt; }
+    .sev-1 { background: #C2410C; color: #FFFFFF; }
+    .sev-2 { background: #FFF7ED; color: #C2410C; border: 1px solid #C2410C; }
+    .sev-3 { background: #ECFEFF; color: #0E7490; border: 1px solid #0E7490; }
+    .sev-4 { background: #F1F5F9; color: #334155; border: 1px solid #94A3B8; }
+    .strip {
+      border-radius: 7px;
+      padding: 6.5px 9.5px;
+      border: 1.3px solid #B8CBE0;
+      background: #F8FAFC;
+      font-size: 8.4pt;
+      line-height: 1.3;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.3px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.7pt;
+      color: #475569;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">NIST SP 800-84 Exercise Aid</span>
+        <h1>Tabletop Facilitator Quick Reference</h1>
+        <div class="meta">Scenario: ___________________________ | Date: ____________ | Facilitator: ___________________ | Note Taker: ___________________</div>
+      </div>
+      <div class="tagline-box"><strong>Core Principle:</strong> Test the plan, not the people. Every gap found in a tabletop is a win you did not have to pay for in a real incident.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel">
+        <h2 class="panel-head">1. Standard 60 to 90 Minute Exercise Run-of-Show</h2>
+        <table class="mini">
+          <thead>
+            <tr><th style="width:15%">Clock</th><th style="width:22%">Segment</th><th style="width:63%">Facilitator Actions &amp; Pacing Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>-10 to 0 min</strong></td><td>Room &amp; Packet Setup</td><td>Distribute printed role cards, incident log, and contact roster. Verify timer, whiteboard, and note taker readiness. Confirm real-world "no-duff" stop phrase.</td></tr>
+            <tr><td><strong>0 to 10 min</strong></td><td>Welcome &amp; Ground Rules</td><td>State exercise objectives and CSF 2.0 focus. Read no-fault rules aloud. Confirm participants speak for their role using today's real policies, not ideal future tools.</td></tr>
+            <tr><td><strong>T+0 (10 min)</strong></td><td>Inject 1: Initial Signal</td><td>Read Inject 1 verbatim. Ask IT/Cyber to triage severity and name Incident Commander. Keep room from jumping ahead to recovery.</td></tr>
+            <tr><td><strong>T+15 (12 min)</strong></td><td>Inject 2: Escalation</td><td>Introduce scope expansion. Pull in Superintendent, Legal, and Ops/Principals. Test out-of-band comms and containment tradeoffs.</td></tr>
+            <tr><td><strong>T+30 (12 min)</strong></td><td>Inject 3: Complication</td><td>Introduce operational, media, vendor, or ransom twist. Check decision authority, insurer call, and draft holding statement.</td></tr>
+            <tr><td><strong>T+45 (12 min)</strong></td><td>Inject 4: Pressure Peak</td><td>Force a hard call (offline systems, law enforcement, board/family update, evidence preservation). Log unresolved policy questions.</td></tr>
+            <tr><td><strong>T+60 (10 min)</strong></td><td>Inject 5: Recovery &amp; Hand-Off</td><td>Shift to eradication verification, clean restore order, and sustained comms. Optionally run T+75 inject for 90-minute sessions.</td></tr>
+            <tr><td><strong>Final 15 min</strong></td><td>Hotwash Debrief</td><td>Collect immediate reactions while fresh: 3 strengths, 3 gaps, top 3 30-day actions. Assign AAR owner before dismissing the room.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel panel--tint">
+          <h2 class="panel-head">2. Exercise Control Roles (SP 800-84)</h2>
+          <ul class="list">
+            <li><strong>Facilitator:</strong> Controls pacing, reads injects, draws out quieter roles, parks side-tangents in a "parking lot", protects the blameless tone.</li>
+            <li><strong>Note Taker / Scribe:</strong> Records timestamped decisions, missing contacts, unclear authorities, and verbatim policy questions in the incident log.</li>
+            <li><strong>Evaluator:</strong> Observes actions against expected objectives and CSF 2.0 categories; scores readiness evidence for the AAR and CoSN CCRE CR.</li>
+            <li><strong>Participants:</strong> Respond in role using actual current capabilities ("play the district we have today").</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--teal">
+          <h2 class="panel-head">3. Ground Rules (Read Aloud at Start)</h2>
+          <ul class="list">
+            <li><strong>No-fault learning environment:</strong> We are testing plans, playbooks, and handoffs, never grading individuals.</li>
+            <li><strong>No fighting the scenario:</strong> Accept injects as given even if you think a control would have blocked it; note the control as a strength and keep moving.</li>
+            <li><strong>No real-world panic:</strong> Prefix any live phone or email test with "EXERCISE, EXERCISE, EXERCISE" or simulate external calls in the room.</li>
+            <li><strong>Real-world stop phrase:</strong> Say "REAL-WORLD PAUSE" immediately if an actual district emergency occurs during the drill.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel panel--alert">
+          <h2 class="panel-head">4. Prompts When Discussion Stalls or Drifts</h2>
+          <ul class="list">
+            <li><em>"Assume that tool is unavailable right now. What is Plan B?"</em></li>
+            <li><em>"Who specifically has authority to make that call if the [Role] is unreachable?"</em></li>
+            <li><em>"Let's hear from [Principals / PIO / Legal / Finance]: what do you need from IT in the next 15 minutes?"</em></li>
+            <li><em>"Good question for the parking lot. Given only what we know at T+30, what decision do we make right now?"</em></li>
+          </ul>
+        </section>
+
+        <section class="panel panel--green">
+          <h2 class="panel-head">5. Hotwash Debrief &amp; CCRE Evidence Capture</h2>
+          <ul class="list">
+            <li>What worked well today that we should protect and repeat?</li>
+            <li>Where did handoffs, contact numbers, or decision authority stall?</li>
+            <li>Which assumption turned out to be missing from our written playbook?</li>
+            <li><strong>Within 10 business days:</strong> Publish <code>templates/after-action-report.md</code> with owners and target dates, then file the AAR as evidence for your CoSN CCRE CR ratings.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="card-footer">
+      <span>Cybersecurity Tabletop and Incident Response Kit | Full guide: docs/scenarios/facilitator-guide.html</span>
+      <span>Content: CC BY 4.0 | Aligned to NIST SP 800-84</span>
+    </footer>
+  </div>
+</body>
+</html>

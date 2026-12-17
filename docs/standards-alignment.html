@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standards Alignment Crosswalk | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Standards Alignment Crosswalk - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="role-cards.html">Role Cards</a>
+        <a class="header-link" href="standards-alignment.html">Standards</a>
+        <a class="header-link" href="using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html" aria-current="page">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html" aria-current="page">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Start here</span></li><li aria-current="page"><span>Standards alignment</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill">CSF 2.0 + CCRE + SP 800-61r3</span>
+    <span class="journey-step-label">CSF 2.0: Govern (GV), Identify (ID), Protect (PR), Detect (DE), Respond (RS), Recover (RC)</span>
+  </div>
+  <div class="journey-bar" role="img" aria-label="CSF 2.0 + CCRE + SP 800-61r3: NIST CSF 2.0 functions Govern (GV), Identify (ID), Protect (PR), Detect (DE), Respond (RS), Recover (RC)"><span class="journey-seg is-current" title="Govern (GV)"></span><span class="journey-seg is-current" title="Identify (ID)"></span><span class="journey-seg is-current" title="Protect (PR)"></span><span class="journey-seg is-current" title="Detect (DE)"></span><span class="journey-seg is-current" title="Respond (RS)"></span><span class="journey-seg is-current" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Standards Alignment Crosswalk</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#how-nist-sp-800-61-rev-3-shifts-incident-response-to-csf-2-0-functions">How NIST SP 800-61 Rev. 3 Shifts Incident Response to CSF 2.0 Functions</a></li>
+<li><a class="page-toc-link" href="#using-cosn-ccre-and-tabletop-evidence-together">Using CoSN CCRE and Tabletop Evidence Together</a></li>
+<li><a class="page-toc-link" href="#complete-kit-component-crosswalk">Complete Kit Component Crosswalk</a></li>
+<li><a class="page-toc-link" href="#verified-nist-csf-2-0-category-reference">Verified NIST CSF 2.0 Category Reference</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>This kit is built on established federal cybersecurity standards and K-12 education readiness frameworks so district teams can use one common vocabulary with superintendents, school boards, insurers, auditors, and public-sector partners.</p>
+<p>Every kit document, tabletop scenario, role card, template, and printable is mapped below to six core references:</p>
+<ul>
+<li><strong>NIST Cybersecurity Framework (CSF) 2.0</strong> (NIST CSWP 29, February 2024)</li>
+<li><strong>NIST SP 800-61 Rev. 3</strong> (<em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile</em>, April 2025)</li>
+<li><strong>NIST SP 800-84</strong> (<em>Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities</em>, 2006)</li>
+<li><strong>CoSN Cybersecurity Readiness for Education (CCRE)</strong> and the <strong>Cybersecurity Rubric (CR) for Education</strong></li>
+<li><strong>K12 SIX K-12 Cybersecurity Essentials Series</strong></li>
+<li><strong>CISA Tabletop Exercise Packages (CTEP)</strong></li>
+</ul>
+<div class="callout callout-attribution">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><div class="callout-body">
+<p><strong>Attribution and accuracy note:</strong> All NIST CSF 2.0 Function and Category identifiers below are verified directly against <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" rel="noopener">NIST CSWP 29<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>. Because the CoSN Cybersecurity Rubric (CR) is aligned to the NIST Cybersecurity Framework, this crosswalk maps each kit component to the verified NIST CSF 2.0 Functions and Categories and to CoSN&#39;s three CCRE readiness roadmap stages rather than duplicating proprietary rubric item numbers.</p>
+</div>
+</div>
+<h2 id="how-nist-sp-800-61-rev-3-shifts-incident-response-to-csf-2-0-functions">How NIST SP 800-61 Rev. 3 Shifts Incident Response to CSF 2.0 Functions<a class="heading-anchor" href="#how-nist-sp-800-61-rev-3-shifts-incident-response-to-csf-2-0-functions" aria-label="Link to section: How NIST SP 800-61 Rev. 3 Shifts Incident Response to CSF 2.0 Functions">#</a></h2>
+<p>In April 2025, NIST finalized <strong>SP 800-61 Rev. 3</strong>, superseding Rev. 2. Rather than treating incident response as a standalone four-phase loop separated from daily security operations, SP 800-61 Rev. 3 organizes incident response recommendations directly as a <strong>CSF 2.0 Community Profile</strong> across all six CSF 2.0 Functions:</p>
+<ul>
+<li><strong>Govern (<code>GV</code>), Identify (<code>ID</code>), and Protect (<code>PR</code>)</strong> cover prevention, preparation, risk reduction, and continuous improvement based on lessons learned.</li>
+<li><strong>Detect (<code>DE</code>), Respond (<code>RS</code>), and Recover (<code>RC</code>)</strong> cover discovering, analyzing, prioritizing, containing, eradicating, communicating about, and recovering from cybersecurity incidents.</li>
+<li><strong>Identify Improvement (<code>ID.IM</code>)</strong> connects active response and post-incident review back into ongoing governance, training, and technical controls.</li>
+</ul>
+<figure class="diagram">
+<div class="diagram-canvas">
+<pre class="mermaid">flowchart LR
+    subgraph PREP[&quot;Preparation &amp; Continuous Improvement&quot;]
+        GV[&quot;Govern (GV)&lt;br/&gt;Roles, policy, supply chain&quot;]
+        ID[&quot;Identify (ID)&lt;br/&gt;Assets, risk, ID.IM lessons&quot;]
+        PR[&quot;Protect (PR)&lt;br/&gt;Access, training, resilience&quot;]
+    end
+
+    subgraph IR[&quot;Active Incident Response&quot;]
+        DE[&quot;Detect (DE)&lt;br/&gt;Monitoring &amp; event analysis&quot;]
+        RS[&quot;Respond (RS)&lt;br/&gt;Manage, analyze, comms, mitigate&quot;]
+        RC[&quot;Recover (RC)&lt;br/&gt;Recovery plan &amp; comms&quot;]
+    end
+
+    GV --&gt; DE
+    ID --&gt; DE
+    PR --&gt; DE
+    DE --&gt; RS
+    RS --&gt; RC
+    RC --&gt;|&quot;Hotwash, AAR &amp; Improvement Plan (ID.IM)&quot;| ID
+
+    classDef navy fill:#0B1F3A,stroke:#071529,color:#FFFFFF
+    classDef teal fill:#0E7490,stroke:#0B5D73,color:#FFFFFF
+    classDef alert fill:#C2410C,stroke:#9A3412,color:#FFFFFF
+    class GV,ID,PR navy
+    class DE,RC teal
+    class RS alert</pre>
+<noscript><p class="diagram-noscript">Interactive diagram requires JavaScript. See the diagram description below for a text version.</p></noscript>
+</div>
+<figcaption class="diagram-caption"><strong>Diagram description:</strong> A horizontal flow showing how NIST SP 800-61 Rev. 3 maps incident response to NIST CSF 2.0 Functions. The left group shows Preparation and Continuous Improvement across Govern (GV), Identify (ID), and Protect (PR). Those feed into Active Incident Response on the right across Detect (DE), Respond (RS), and Recover (RC). A feedback arrow from Recover returns to Identify (ID.IM) through hotwash debriefs, after-action reports, and improvement plans.</figcaption>
+</figure>
+<p>NIST SP 800-61 Rev. 3 Table 1 maps the previous Rev. 2 incident response life cycle phases directly to CSF 2.0 Functions:</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Previous SP 800-61 Rev. 2 Phase</th>
+<th scope="col" style="text-align:left">Corresponding CSF 2.0 Functions in SP 800-61 Rev. 3</th>
+<th scope="col" style="text-align:left">Primary Kit Resources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Preparation</strong></td>
+<td style="text-align:left"><strong>Govern (<code>GV</code>)</strong>, <strong>Identify (<code>ID</code>, all Categories)</strong>, <strong>Protect (<code>PR</code>)</strong></td>
+<td style="text-align:left"><a href="standards-alignment.html">Standards Alignment</a>, <a href="role-cards.html">Role Cards</a>, <a href="multi-agency-coordination.html">Multi-Agency Coordination</a>, <a href="scenarios/facilitator-guide.html">Facilitator Guide</a>, <a href="../templates/contact-roster.csv">Contact Roster</a>, <a href="../templates/tabletop-readiness-checklist.csv">Readiness Checklist</a></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Detection and Analysis</strong></td>
+<td style="text-align:left"><strong>Detect (<code>DE</code>)</strong>, <strong>Identify (<code>ID.IM</code> Improvement)</strong></td>
+<td style="text-align:left"><a href="incident-response-playbook.html">Incident Response Playbook</a>, <a href="../templates/incident-log.csv">Incident Log</a>, Scenarios 01 to 04</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Containment, Eradication, and Recovery</strong></td>
+<td style="text-align:left"><strong>Respond (<code>RS</code>)</strong>, <strong>Recover (<code>RC</code>)</strong>, <strong>Identify (<code>ID.IM</code> Improvement)</strong></td>
+<td style="text-align:left"><a href="incident-response-playbook.html">Incident Response Playbook</a>, <a href="role-cards.html">Role Cards</a>, <a href="../templates/comms-templates.html">Communications Templates</a>, <a href="../printables/first-hour-incident-response.html">First-Hour One-Pager</a>, Scenarios 01 to 04</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Post-Incident Activity</strong></td>
+<td style="text-align:left"><strong>Identify (<code>ID.IM</code> Improvement)</strong></td>
+<td style="text-align:left"><a href="scenarios/facilitator-guide.html">Facilitator Guide (Hotwash and AAR)</a>, <a href="../templates/after-action-report.html">After-Action Report Template</a>, CoSN CCRE CR evidence updates</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="using-cosn-ccre-and-tabletop-evidence-together">Using CoSN CCRE and Tabletop Evidence Together<a class="heading-anchor" href="#using-cosn-ccre-and-tabletop-evidence-together" aria-label="Link to section: Using CoSN CCRE and Tabletop Evidence Together">#</a></h2>
+<p>The <strong>Cybersecurity Rubric (CR) for Education</strong> is a free K-12 self-assessment framework originally developed by ClassLink and a coalition of education organizations through the Cybersecurity Coalition for Education (CC4E) and available since 2023. In June 2026, the CC4E work transitioned to CoSN (the Consortium for School Networking) and became part of CoSN&#39;s <strong>Cybersecurity Readiness for Education (CCRE)</strong> initiative.</p>
+<p>The CR is aligned with the NIST Cybersecurity Framework, based on a maturity model, and available in Google Sheets (recommended), Excel, PDF, and the AI-enabled CR Sidekick (Google Sheets). CoSN frames readiness as <strong>&quot;a cycle of assessing, prioritizing, building capacity, implementing, and improving&quot;</strong> organized into three roadmap stages:</p>
+<ol>
+<li><strong>Build Your Foundation:</strong> Use the CCRE Cybersecurity Rubric and CR Sidekick to assess current maturity, identify gaps, and build a prioritized readiness roadmap.</li>
+<li><strong>Strengthen Your Team:</strong> Build capacity through professional learning, targeted training, practical tools, authentication strategies, third-party risk assessment, and learning alongside other K-12 practitioners.</li>
+<li><strong>Lead with Resilience:</strong> Treat policy, governance, funding, advocacy, incident response, recovery, and continuous improvement as core organizational leadership responsibilities.</li>
+</ol>
+<h3 id="recommended-four-step-evidence-workflow">Recommended Four-Step Evidence Workflow<a class="heading-anchor" href="#recommended-four-step-evidence-workflow" aria-label="Link to section: Recommended Four-Step Evidence Workflow">#</a></h3>
+<p>CoSN guidance instructs districts to gather existing documentation (such as policies, training records, and access controls) and <strong>&quot;only mark levels supported by evidence.&quot;</strong> This kit helps districts produce concrete, auditable evidence rather than relying on optimistic assumptions:</p>
+<ol>
+<li><strong>Assess honestly first:</strong> Complete your baseline self-assessment in the <a href="https://www.cosn.org/tools-and-resources/resource/download-the-cybersecurity-rubric-cr-for-education/" rel="noopener">CoSN Cybersecurity Rubric (CR)<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> using existing written evidence. Mark any untested incident response or recovery capability conservatively.</li>
+<li><strong>Select a tabletop targeting your top gaps:</strong> Pick one of the four scenarios in <a href="scenarios/index.html">docs/scenarios/index.md</a> that exercises the specific CSF 2.0 functions where your CR self-assessment showed lower maturity (for example, Scenario 01 for authentication and account takeover, Scenario 02 for ransomware recovery and executive decisions, Scenario 03 for third-party vendor breaches, or Scenario 04 for vulnerability triage).</li>
+<li><strong>Run the exercise and capture artifacts:</strong> Use <a href="../templates/incident-log.csv">templates/incident-log.csv</a> and <a href="../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a> during the exercise, then finalize <a href="../templates/after-action-report.html">templates/after-action-report.md</a> within 10 business days.</li>
+<li><strong>Update CR maturity ratings with documented evidence:</strong> File the dated participant sign-in sheet, completed incident log, after-action report, improvement plan, and revised playbook or contact roster together. Only raise a CR maturity rating after an exercise demonstrates the capability or after improvement plan actions have been implemented and verified.</li>
+</ol>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Note on individual CCRE recognition:</strong> CoSN also offers an individual CCRE designation, earned by passing the official assessment with 85% or higher after completing the &quot;Learn how to use the Cybersecurity Rubric (CR)&quot; course (<a href="https://www.cosn.org/become-a-ccre/" rel="noopener">Become a CCRE<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</p>
+</div>
+</div>
+<h2 id="complete-kit-component-crosswalk">Complete Kit Component Crosswalk<a class="heading-anchor" href="#complete-kit-component-crosswalk" aria-label="Link to section: Complete Kit Component Crosswalk">#</a></h2>
+<p>Every deliverable in this repository is mapped below across all six standards and frameworks.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Kit Component</th>
+<th scope="col" style="text-align:left">NIST CSF 2.0 Functions &amp; Verified Categories</th>
+<th scope="col" style="text-align:left">NIST SP 800-61 Rev. 3 Alignment</th>
+<th scope="col" style="text-align:left">NIST SP 800-84 Alignment</th>
+<th scope="col" style="text-align:left">CoSN CCRE Roadmap Stage</th>
+<th scope="col" style="text-align:left">K12 SIX Essentials &amp; CISA CTEP Alignment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><a href="incident-response-playbook.html">Incident Response Playbook</a></strong></td>
+<td style="text-align:left"><code>GV.PO</code>, <code>GV.RR</code>, <code>DE.AE</code>, <code>RS.MA</code>, <code>RS.AN</code>, <code>RS.CO</code>, <code>RS.MI</code>, <code>RC.RP</code>, <code>RC.CO</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Core CSF 2.0 Community Profile operational guide (event vs. incident triage, containment, eradication, recovery, comms, lessons learned)</td>
+<td style="text-align:left">Reference plan tested during tabletop exercises</td>
+<td style="text-align:left">Stage 3: Lead with Resilience (and Stage 1 baseline plan)</td>
+<td style="text-align:left">K12 SIX incident response planning; CISA CTEP core response playbook reference; CISA/MS-ISAC <code>#StopRansomware</code> guidance</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="role-cards.html">Role Cards</a></strong></td>
+<td style="text-align:left"><code>GV.RR</code>, <code>GV.OC</code>, <code>RS.MA</code>, <code>RS.CO</code>, <code>RC.CO</code></td>
+<td style="text-align:left">Section 2.2 incident response roles and responsibilities (leadership, handlers, IT, legal, public affairs, operations)</td>
+<td style="text-align:left">Participant role definitions for exercise conduct</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team; Stage 3: Lead with Resilience</td>
+<td style="text-align:left">K12 SIX governance and leadership accountability; CISA CTEP participant role packets</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="standards-alignment.html">Standards Alignment</a></strong></td>
+<td style="text-align:left"><code>GV.OC</code>, <code>GV.RM</code>, <code>GV.OV</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Table 1 lifecycle mapping from Rev. 2 phases to CSF 2.0 Functions</td>
+<td style="text-align:left">Connects exercise evaluation to organizational risk management</td>
+<td style="text-align:left">Stage 1: Build Your Foundation; Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Crosswalks K12 SIX Essentials and CISA CTEP into a single K-12 governance map</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="multi-agency-coordination.html">Multi-Agency Coordination</a></strong></td>
+<td style="text-align:left"><code>GV.OC</code>, <code>GV.RR</code>, <code>GV.SC</code>, <code>ID.RA</code>, <code>RS.CO</code>, <code>RC.CO</code></td>
+<td style="text-align:left">Coordination with external parties, law enforcement, CSIRTs/ISACs, insurers, and contracted handlers</td>
+<td style="text-align:left">Multi-organization exercise planning, control, and rules of engagement</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team; Stage 3: Lead with Resilience</td>
+<td style="text-align:left">CISA K-12 partnership model (&quot;Protecting Our Future&quot;); MS-ISAC and CISA CTEP joint exercise collaboration</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="scenarios/index.html">Scenarios Hub</a></strong></td>
+<td style="text-align:left"><code>ID.IM</code>, <code>PR.AT</code>, <code>DE.AE</code>, <code>RS.MA</code>, <code>RC.RP</code></td>
+<td style="text-align:left">Annual exercise cadence covering preparation, detection, response, and recovery</td>
+<td style="text-align:left">Program-level tabletop selection and progression planning</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team</td>
+<td style="text-align:left">Mirrors CISA CTEP K-12 scenario library structure; supports K12 SIX annual exercise practices</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="scenarios/facilitator-guide.html">Facilitator Guide</a></strong></td>
+<td style="text-align:left"><code>GV.RR</code>, <code>PR.AT</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Operationalizes continuous improvement (<code>ID.IM</code>) and workforce readiness (<code>PR.AT</code>)</td>
+<td style="text-align:left">Full tabletop lifecycle: planning, design, development, conduct, hotwash, AAR/IP</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team; Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Aligns with CISA CTEP facilitation methodology (facilitator, note taker, evaluator, blameless hotwash)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="scenarios/01-phishing-account-takeover.html">Scenario 01: Phishing and Account Takeover</a></strong></td>
+<td style="text-align:left"><code>PR.AA</code>, <code>PR.AT</code>, <code>DE.CM</code>, <code>DE.AE</code>, <code>RS.MA</code>, <code>RS.AN</code>, <code>RS.MI</code>, <code>RS.CO</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Identity/credential compromise triage, mailbox rule eradication, and internal communication</td>
+<td style="text-align:left">Ready-to-run timed tabletop (<code>T+0</code> to <code>T+75</code>) with role prompts and hotwash</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team (authentication &amp; staff training)</td>
+<td style="text-align:left">K12 SIX MFA and account protection essentials; CISA CTEP phishing/account compromise scenario pattern</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="scenarios/02-districtwide-ransomware.html">Scenario 02: Districtwide Ransomware</a></strong></td>
+<td style="text-align:left"><code>GV.RR</code>, <code>PR.IR</code>, <code>PR.DS</code>, <code>DE.AE</code>, <code>RS.MA</code>, <code>RS.MI</code>, <code>RS.CO</code>, <code>RC.RP</code>, <code>RC.CO</code>, <code>ID.IM</code></td>
+<td style="text-align:left">High-severity containment, offline isolation, backup recovery, external escalation, and ransom policy</td>
+<td style="text-align:left">Ready-to-run timed tabletop (<code>T+0</code> to <code>T+75</code>) testing executive and technical coordination</td>
+<td style="text-align:left">Stage 3: Lead with Resilience (incident response &amp; recovery)</td>
+<td style="text-align:left">CISA/MS-ISAC <code>#StopRansomware</code> Ransomware Guide; K12 SIX backup and recovery essentials; CISA CTEP ransomware scenario</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="scenarios/03-vendor-data-breach.html">Scenario 03: Vendor Data Breach</a></strong></td>
+<td style="text-align:left"><code>GV.OC</code>, <code>GV.SC</code>, <code>ID.AM</code>, <code>ID.RA</code>, <code>RS.AN</code>, <code>RS.CO</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Third-party / supply chain incident coordination (<code>GV.SC</code>), legal/privacy review, and stakeholder notification</td>
+<td style="text-align:left">Ready-to-run timed tabletop (<code>T+0</code> to <code>T+75</code>) for legal, privacy, IT, and comms</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team (third-party risk); Stage 3: Lead with Resilience</td>
+<td style="text-align:left">K12 SIX third-party vendor security and student data privacy focus; CISA CTEP supply chain / data exposure pattern</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="scenarios/04-public-server-zero-day.html">Scenario 04: Public Server Zero-Day</a></strong></td>
+<td style="text-align:left"><code>ID.AM</code>, <code>ID.RA</code>, <code>PR.PS</code>, <code>DE.CM</code>, <code>DE.AE</code>, <code>RS.AN</code>, <code>RS.MI</code>, <code>RC.RP</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Rapid vulnerability triage, emergency patching, threat hunting, and containment of active exploitation</td>
+<td style="text-align:left">Ready-to-run timed tabletop (<code>T+0</code> to <code>T+75</code>) testing patch management and hunting</td>
+<td style="text-align:left">Stage 1: Build Your Foundation (asset visibility); Stage 2: Strengthen Your Team</td>
+<td style="text-align:left">K12 SIX vulnerability and patch management essentials; CISA CTEP exploited vulnerability response pattern</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="using-with-ai-tools.html">Using This Kit with AI Assistants</a></strong></td>
+<td style="text-align:left"><code>GV.PO</code>, <code>PR.AT</code>, <code>PR.DS</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Supports drafting and post-exercise synthesis while enforcing data protection boundaries</td>
+<td style="text-align:left">Accelerates scenario tailoring and anonymized AAR drafting</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team</td>
+<td style="text-align:left">Supports safe K-12 operational tooling without exposing sensitive security or student data</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="../templates/incident-log.csv">Incident Log CSV</a></strong></td>
+<td style="text-align:left"><code>DE.AE</code>, <code>RS.MA</code>, <code>RS.AN</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Chronological event, decision, action, and chain-of-custody tracking</td>
+<td style="text-align:left">Scribe/note taker documentation artifact during conduct</td>
+<td style="text-align:left">Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Supports CISA/FBI/insurer evidence documentation and K12 SIX incident tracking</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="../templates/after-action-report.html">After-Action Report Template</a></strong></td>
+<td style="text-align:left"><code>ID.IM</code>, <code>GV.OV</code>, <code>GV.RM</code></td>
+<td style="text-align:left">Post-incident lessons learned and improvement tracking (<code>ID.IM</code>)</td>
+<td style="text-align:left">Core NIST SP 800-84 AAR and Improvement Plan deliverable</td>
+<td style="text-align:left">Stage 1: Build Your Foundation (CR evidence); Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Mirrors CISA CTEP AAR/IP structure and feeds next CCRE CR self-assessment cycle</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></strong></td>
+<td style="text-align:left"><code>GV.RR</code>, <code>GV.PO</code>, <code>GV.SC</code>, <code>ID.AM</code>, <code>PR.AA</code>, <code>PR.IR</code>, <code>DE.CM</code>, <code>RS.MA</code>, <code>RS.CO</code>, <code>RC.RP</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Evaluates preparation, response, and recovery maturity across all six CSF 2.0 Functions</td>
+<td style="text-align:left">Pre-exercise readiness audit and evaluator scoring rubric</td>
+<td style="text-align:left">Stage 1: Build Your Foundation; Stage 2: Strengthen Your Team</td>
+<td style="text-align:left">Bridges CCRE CR self-assessment evidence with K12 SIX baseline controls</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="../templates/comms-templates.html">Communications Templates</a></strong></td>
+<td style="text-align:left"><code>RS.CO</code>, <code>RC.CO</code>, <code>GV.OC</code></td>
+<td style="text-align:left">Internal and external incident and recovery communications</td>
+<td style="text-align:left">Supports PIO/Communications inject execution during drills</td>
+<td style="text-align:left">Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Aligns with CISA K-12 transparent stakeholder communication guidance</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="../templates/contact-roster.csv">Contact Roster CSV</a></strong></td>
+<td style="text-align:left"><code>GV.RR</code>, <code>GV.SC</code>, <code>RS.CO</code></td>
+<td style="text-align:left">Pre-staged internal, insurer, IR firm, ISAC, CISA, and law enforcement contacts</td>
+<td style="text-align:left">Pre-exercise packet item verified during tabletops</td>
+<td style="text-align:left">Stage 1: Build Your Foundation; Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Supports CISA/MS-ISAC/FBI rapid notification paths</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="../printables/first-hour-incident-response.html">First-Hour One-Pager</a></strong></td>
+<td style="text-align:left"><code>DE.AE</code>, <code>RS.MA</code>, <code>RS.CO</code>, <code>RS.MI</code></td>
+<td style="text-align:left">Condensed first-hour triage, isolation, preservation, and escalation card</td>
+<td style="text-align:left">Quick-reference job aid placed on tabletop tables</td>
+<td style="text-align:left">Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Supports <code>#StopRansomware</code> rapid containment and escalation checklist</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="../printables/facilitator-quick-reference.html">Facilitator Quick Reference</a></strong></td>
+<td style="text-align:left"><code>PR.AT</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Supports consistent exercise delivery and improvement capture</td>
+<td style="text-align:left">Condensed NIST SP 800-84 run-of-show, roles, and hotwash card</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team</td>
+<td style="text-align:left">Mirrors CISA CTEP facilitator pocket guide practices</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="../printables/role-cards-quick-sheet.html">Role Cards Quick Sheet</a></strong></td>
+<td style="text-align:left"><code>GV.RR</code>, <code>RS.MA</code>, <code>RS.CO</code>, <code>RC.CO</code></td>
+<td style="text-align:left">Condensed multi-role coordination sheet across leadership, IT, legal, comms, and ops</td>
+<td style="text-align:left">Printed handout for tabletop participants and offline binders</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team; Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Reinforces K12 SIX cross-functional leadership participation</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="index.html">Documentation Hub</a>, <a href="../README.html">README</a>, <a href="../CUSTOMIZE.html">CUSTOMIZE</a>, <a href="sources.html">Sources</a></strong></td>
+<td style="text-align:left"><code>GV.OC</code>, <code>GV.PO</code>, <code>PR.AT</code></td>
+<td style="text-align:left">Entry points for adopting, localizing, and maintaining an incident response program</td>
+<td style="text-align:left">Program onboarding and customization guidance</td>
+<td style="text-align:left">Stage 1: Build Your Foundation</td>
+<td style="text-align:left">Connects district leadership to verified K-12 federal and coalition references</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="verified-nist-csf-2-0-category-reference">Verified NIST CSF 2.0 Category Reference<a class="heading-anchor" href="#verified-nist-csf-2-0-category-reference" aria-label="Link to section: Verified NIST CSF 2.0 Category Reference">#</a></h2>
+<p>For quick reference during exercises and after-action reporting, these are the verified NIST CSF 2.0 Category identifiers from <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" rel="noopener">NIST CSWP 29<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> used across this kit:</p>
+<ul>
+<li><strong>Govern (<code>GV</code>):</strong> <code>GV.OC</code> (Organizational Context), <code>GV.RM</code> (Risk Management Strategy), <code>GV.RR</code> (Roles, Responsibilities, and Authorities), <code>GV.PO</code> (Policy), <code>GV.OV</code> (Oversight), <code>GV.SC</code> (Cybersecurity Supply Chain Risk Management)</li>
+<li><strong>Identify (<code>ID</code>):</strong> <code>ID.AM</code> (Asset Management), <code>ID.RA</code> (Risk Assessment), <code>ID.IM</code> (Improvement)</li>
+<li><strong>Protect (<code>PR</code>):</strong> <code>PR.AA</code> (Identity Management, Authentication, and Access Control), <code>PR.AT</code> (Awareness and Training), <code>PR.DS</code> (Data Security), <code>PR.PS</code> (Platform Security), <code>PR.IR</code> (Technology Infrastructure Resilience)</li>
+<li><strong>Detect (<code>DE</code>):</strong> <code>DE.CM</code> (Continuous Monitoring), <code>DE.AE</code> (Adverse Event Analysis)</li>
+<li><strong>Respond (<code>RS</code>):</strong> <code>RS.MA</code> (Incident Management), <code>RS.AN</code> (Incident Analysis), <code>RS.CO</code> (Incident Response Reporting and Communication), <code>RS.MI</code> (Incident Mitigation)</li>
+<li><strong>Recover (<code>RC</code>):</strong> <code>RC.RP</code> (Incident Recovery Plan Execution), <code>RC.CO</code> (Incident Recovery Communication)</li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="index.html"><span class="pager-dir">Previous</span><span class="pager-title">Documentation hub</span></a>
+<a class="pager-link pager-link--next" href="incident-response-playbook.html"><span class="pager-dir">Next</span><span class="pager-title">Incident response playbook</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/vendor/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: "strict",
+    theme: "base",
+    themeVariables: {
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      fontSize: "15px",
+      primaryColor: "#EDF2F8",
+      primaryTextColor: "#0F172A",
+      primaryBorderColor: "#0B1F3A",
+      secondaryColor: "#ECFEFF",
+      secondaryTextColor: "#0F172A",
+      secondaryBorderColor: "#0E7490",
+      tertiaryColor: "#FFF7ED",
+      tertiaryTextColor: "#0F172A",
+      tertiaryBorderColor: "#C2410C",
+      lineColor: "#475569",
+      textColor: "#0F172A",
+      mainBkg: "#FFFFFF",
+      nodeBorder: "#0B1F3A",
+      clusterBkg: "#F8FAFC",
+      clusterBorder: "#CBD5E1",
+      edgeLabelBackground: "#FFFFFF"
+    },
+    flowchart: { useMaxWidth: true }
+  });
+}
+</script>
+</body>
+</html>
