@@ -1,10 +1,18 @@
 # Cybersecurity Tabletop and Incident Response Kit
 
-An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **four ready-to-run 60 to 90 minute tabletop exercise scenarios**, **seven district role cards**, a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **fill-in templates and printables**.
+An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **five ready-to-run 60 to 90 minute tabletop exercise scenarios**, **seven district role cards**, a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **fill-in templates and printables**.
 
 This kit sits alongside three sibling open-source kits for K-12 districts: the **District AI Guidelines Kit**, the **District Technology Guidelines Kit**, and the **Edtech Vendor Evaluation Kit**.
 
 > **Not legal advice:** Legal, privacy, breach notification, and law enforcement sections in this kit are provided for district planning and tabletop training. Always confirm statutory reporting timelines, cyber insurance terms, student privacy obligations, and incident disclosures with your district's legal counsel.
+
+## Why AI-Accelerated Attacks Compress the First Hour
+
+Attackers are now using agentic AI frameworks to automate intrusions. ARTEX, an open-source, multi-agent AI penetration-testing framework released on GitHub in July 2026, connects to external large language models to automate reconnaissance, vulnerability discovery, credential testing, and exploitation with limited human input. The original repository was removed in October 2026, but forks remain active. In November and December 2026, the FBI, Microsoft Threat Intelligence, CrowdStrike, Palo Alto Networks Unit 42, and the UK NCSC documented state-backed and criminal actors using ARTEX in real intrusions.
+
+For K-12 defenders, the important point is that ARTEX generally exploits familiar weaknesses, such as internet-facing logins, web applications, compromised credentials, and unpatched or overlooked services, rather than novel zero-days, but at machine speed. The FBI reports some intrusions progressing from initial targeting to privileged access in under three hours, and Microsoft reports that ARTEX can advance from reconnaissance to persistent, privileged access in a matter of minutes, depending on the attacker's configuration and the target's defenses. Because automated multi-agent scans often trade stealth for speed, they can also be noisier and detectable earlier if logging and alerting are tuned.
+
+That compressed timeline is why practicing the first 15 to 60 minutes matters. Districts that have rehearsed who verifies an alert, who can disable accounts or isolate systems, and who calls the insurer, MS-ISAC, and law enforcement can act in minutes instead of hours. [Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack)](docs/scenarios/05-ai-accelerated-intrusion.md) rehearses exactly that window, and the [Incident Response Playbook](docs/incident-response-playbook.md) includes focused guidance on AI-accelerated intrusions. See [Sources and Attribution](docs/sources.md) for the advisories.
 
 ## The Readiness and Response Flow
 
@@ -29,7 +37,7 @@ This kit sits alongside three sibling open-source kits for K-12 districts: the *
 | [docs/role-cards.md](docs/role-cards.md) | Responsibilities, decision lanes, and first-60-minute checklists for CIO / IT Director, Cybersecurity Lead, Superintendent / Cabinet, Communications / PIO, Legal / Data Privacy Officer, Building Principals, and Finance / Operations. |
 | [docs/multi-agency-coordination.md](docs/multi-agency-coordination.md) | District-neutral guide to building standing pre-incident relationships and running joint tabletops with city and county IT, state CISO or state IT agencies, National Guard cyber units, MS-ISAC, CISA regional staff, FBI field offices and local law enforcement, and cyber insurance carriers. |
 | [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) | Practical guide for using this kit with district-approved AI assistants, featuring strict security guardrails (never upload real incident logs, IPs, hostnames, network diagrams, credentials, or PII), setup steps, and seven ready-to-paste starter prompts. |
-| [docs/sources.md](docs/sources.md) | Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit. |
+| [docs/sources.md](docs/sources.md) | Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit, plus FBI, Microsoft, CrowdStrike, Palo Alto Networks Unit 42, and UK NCSC reporting on ARTEX and AI-assisted intrusions. |
 
 ### Tabletop Exercise Suite (`docs/scenarios/`)
 
@@ -41,6 +49,7 @@ This kit sits alongside three sibling open-source kits for K-12 districts: the *
 | [docs/scenarios/02-districtwide-ransomware.md](docs/scenarios/02-districtwide-ransomware.md) | **60 to 90 minutes:** Encryption discovered before school opens, payroll and student information system (SIS) impact, ransom demand, and data leak threat. |
 | [docs/scenarios/03-vendor-data-breach.md](docs/scenarios/03-vendor-data-breach.md) | **60 to 90 minutes:** A third-party edtech SaaS provider notifies the district that student personally identifiable information (PII) was exposed. |
 | [docs/scenarios/04-public-server-zero-day.md](docs/scenarios/04-public-server-zero-day.md) | **60 to 90 minutes:** Actively exploited flaw in a public-facing district web server requiring emergency patching, threat hunting, and containment of possible compromise. |
+| [docs/scenarios/05-ai-accelerated-intrusion.md](docs/scenarios/05-ai-accelerated-intrusion.md) | **60 to 90 minutes:** Noisy automated reconnaissance by an ARTEX-style agentic framework against internet-facing portals, rapid credential and web application exploitation, and a lateral movement and privileged access attempt within the same morning. |
 
 ### Templates and Print-Ready One-Pagers
 

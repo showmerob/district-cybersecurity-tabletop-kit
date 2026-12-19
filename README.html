@@ -61,6 +61,7 @@
 <li><a class="nav-link" href="docs/scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
 <li><a class="nav-link" href="docs/scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
 <li><a class="nav-link" href="docs/scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="docs/scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
@@ -115,6 +116,7 @@
 <li><a class="nav-link" href="docs/scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
 <li><a class="nav-link" href="docs/scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
 <li><a class="nav-link" href="docs/scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="docs/scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
@@ -151,20 +153,25 @@
         <nav class="page-toc" aria-label="On this page">
   <h2 class="page-toc-title">On this page</h2>
   <ul class="page-toc-list">
-    <li><a class="page-toc-link" href="#the-readiness-and-response-flow">The Readiness and Response Flow</a></li>
+    <li><a class="page-toc-link" href="#why-ai-accelerated-attacks-compress-the-first-hour">Why AI-Accelerated Attacks Compress the First Hour</a></li>
+<li><a class="page-toc-link" href="#the-readiness-and-response-flow">The Readiness and Response Flow</a></li>
 <li><a class="page-toc-link" href="#what-is-inside">What Is Inside</a></li>
 <li><a class="page-toc-link" href="#how-to-customize-and-rebuild">How to Customize and Rebuild</a></li>
 <li><a class="page-toc-link" href="#license-summary">License Summary</a></li>
   </ul>
 </nav>
         <div class="doc-content">
-<p>An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical <strong>incident response playbook</strong>, <strong>four ready-to-run 60 to 90 minute tabletop exercise scenarios</strong>, <strong>seven district role cards</strong>, a <strong>multi-agency coordination guide</strong>, an explicit <strong>standards alignment crosswalk</strong>, and <strong>fill-in templates and printables</strong>.</p>
+<p>An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical <strong>incident response playbook</strong>, <strong>five ready-to-run 60 to 90 minute tabletop exercise scenarios</strong>, <strong>seven district role cards</strong>, a <strong>multi-agency coordination guide</strong>, an explicit <strong>standards alignment crosswalk</strong>, and <strong>fill-in templates and printables</strong>.</p>
 <p>This kit sits alongside three sibling open-source kits for K-12 districts: the <strong>District AI Guidelines Kit</strong>, the <strong>District Technology Guidelines Kit</strong>, and the <strong>Edtech Vendor Evaluation Kit</strong>.</p>
 <div class="callout callout-warning">
 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
 <p><strong>Not legal advice:</strong> Legal, privacy, breach notification, and law enforcement sections in this kit are provided for district planning and tabletop training. Always confirm statutory reporting timelines, cyber insurance terms, student privacy obligations, and incident disclosures with your district&#39;s legal counsel.</p>
 </div>
 </div>
+<h2 id="why-ai-accelerated-attacks-compress-the-first-hour">Why AI-Accelerated Attacks Compress the First Hour<a class="heading-anchor" href="#why-ai-accelerated-attacks-compress-the-first-hour" aria-label="Link to section: Why AI-Accelerated Attacks Compress the First Hour">#</a></h2>
+<p>Attackers are now using agentic AI frameworks to automate intrusions. ARTEX, an open-source, multi-agent AI penetration-testing framework released on GitHub in July 2026, connects to external large language models to automate reconnaissance, vulnerability discovery, credential testing, and exploitation with limited human input. The original repository was removed in October 2026, but forks remain active. In November and December 2026, the FBI, Microsoft Threat Intelligence, CrowdStrike, Palo Alto Networks Unit 42, and the UK NCSC documented state-backed and criminal actors using ARTEX in real intrusions.</p>
+<p>For K-12 defenders, the important point is that ARTEX generally exploits familiar weaknesses, such as internet-facing logins, web applications, compromised credentials, and unpatched or overlooked services, rather than novel zero-days, but at machine speed. The FBI reports some intrusions progressing from initial targeting to privileged access in under three hours, and Microsoft reports that ARTEX can advance from reconnaissance to persistent, privileged access in a matter of minutes, depending on the attacker&#39;s configuration and the target&#39;s defenses. Because automated multi-agent scans often trade stealth for speed, they can also be noisier and detectable earlier if logging and alerting are tuned.</p>
+<p>That compressed timeline is why practicing the first 15 to 60 minutes matters. Districts that have rehearsed who verifies an alert, who can disable accounts or isolate systems, and who calls the insurer, MS-ISAC, and law enforcement can act in minutes instead of hours. <a href="docs/scenarios/05-ai-accelerated-intrusion.html">Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack)</a> rehearses exactly that window, and the <a href="docs/incident-response-playbook.html">Incident Response Playbook</a> includes focused guidance on AI-accelerated intrusions. See <a href="docs/sources.html">Sources and Attribution</a> for the advisories.</p>
 <h2 id="the-readiness-and-response-flow">The Readiness and Response Flow<a class="heading-anchor" href="#the-readiness-and-response-flow" aria-label="Link to section: The Readiness and Response Flow">#</a></h2>
 <img src="assets/incident-flow.svg" alt="Six-stage cybersecurity readiness and incident response flow built on NIST CSF 2.0 and NIST SP 800-61 Rev. 3. Phase A covers 1 Assess and Govern, 2 Protect and Rehearse, and 3 Detect and Triage. Phase B covers 4 Contain and Preserve, 5 Eradicate and Recover, and 6 Hotwash and Improve. The foundation bar lists NIST CSF 2.0, NIST SP 800-61 Rev. 3, NIST SP 800-84, CoSN CCRE, K12 SIX, and CISA CTEP.">
 
@@ -213,7 +220,7 @@
 </tr>
 <tr>
 <td style="text-align:left"><a href="docs/sources.html">docs/sources.md</a></td>
-<td style="text-align:left">Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit.</td>
+<td style="text-align:left">Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit, plus FBI, Microsoft, CrowdStrike, Palo Alto Networks Unit 42, and UK NCSC reporting on ARTEX and AI-assisted intrusions.</td>
 </tr>
 </tbody>
 </table>
@@ -251,6 +258,10 @@
 <tr>
 <td style="text-align:left"><a href="docs/scenarios/04-public-server-zero-day.html">docs/scenarios/04-public-server-zero-day.md</a></td>
 <td style="text-align:left"><strong>60 to 90 minutes:</strong> Actively exploited flaw in a public-facing district web server requiring emergency patching, threat hunting, and containment of possible compromise.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="docs/scenarios/05-ai-accelerated-intrusion.html">docs/scenarios/05-ai-accelerated-intrusion.md</a></td>
+<td style="text-align:left"><strong>60 to 90 minutes:</strong> Noisy automated reconnaissance by an ARTEX-style agentic framework against internet-facing portals, rapid credential and web application exploitation, and a lateral movement and privileged access attempt within the same morning.</td>
 </tr>
 </tbody>
 </table>

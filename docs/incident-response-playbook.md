@@ -44,6 +44,30 @@ Print and keep the companion [First-Hour Incident Response One-Pager](../printab
 - [ ] **Check school and business operations:** Coordinate with Building Principals (phones, PA/bells, doors, paper attendance) and Finance / Operations (payroll, banking fraud alerts, transportation, nutrition).
 - [ ] **Lock the command cadence:** Schedule the next cross-functional briefing (60 minutes for SEV-1) and assign owners for open technical, legal, and operational questions.
 
+## AI-Accelerated and Agentic Intrusions
+
+Agentic offensive frameworks such as ARTEX use multiple AI agents connected to external large language models to automate reconnaissance, vulnerability discovery, credential testing, and exploitation with limited human input. Advisories and research published by the FBI (November 2026), Microsoft Threat Intelligence (November 2026), CrowdStrike (December 2026), Palo Alto Networks Unit 42 (November and December 2026), and the UK NCSC (November 2026) document state-backed and criminal actors using ARTEX in real intrusions (see [Sources and Attribution](sources.md)).
+
+The defensive takeaway is practical: these tools generally exploit familiar weaknesses, such as internet-facing logins, web applications, compromised or weak credentials, and forgotten or legacy services, rather than novel zero-days, but at machine speed. Plan for a first hour in which reconnaissance, initial access, and privilege escalation can happen within minutes or a few hours. The same automation often trades stealth for speed and generates noisy traffic, which gives tuned logging and alerting a chance to catch it early.
+
+### Before an Incident (Kit Default, Set Locally)
+
+- **Harden internet-facing logins and MFA:** Enforce phishing-resistant MFA for staff, remote access, and administrative accounts, remove shared accounts where possible, and require Help Desk identity verification before any password reset or MFA change (`PR.AA`).
+- **Know and reduce what is exposed:** Maintain an inventory of internet-facing portals and services, retire forgotten or legacy sites, and restrict administrative interfaces to trusted networks or authenticated access (`ID.AM`, `PR.PS`).
+- **Apply least privilege:** Limit over-privileged accounts, service accounts, and application permissions so a compromised account cannot quickly reach identity or administrative systems (`PR.AA`).
+- **Detect high-velocity automated reconnaissance and scanning:** Collect and retain web, WAF, identity provider, and firewall logs, and alert on bursts of varied requests, rapid retries, unusual error rates, and spikes in failed sign-ins across multiple portals (`DE.CM`, `DE.AE`).
+- **Make after-hours alerts actionable:** Confirm who receives and escalates alerts overnight, on weekends, and during breaks.
+
+### During the First 15 to 60 Minutes
+
+- **Treat noisy automated activity as a possible intrusion in progress:** Correlate alerts across portals and identity logs instead of dismissing each event as routine scanning.
+- **Use pre-authorized containment:** Disable compromised accounts, revoke sessions and tokens, block abusive sources where effective, and temporarily restrict exposed portals based on decisions agreed before the incident (`RS.MA`, `RS.MI`).
+- **Preserve evidence while containing:** Export identity, cloud audit, web, and firewall logs before rotation, and avoid irreversible changes before evidence is captured.
+- **Escalate early:** Because timelines are compressed, contact the cyber insurer, MS-ISAC, CISA, hosted vendors, and law enforcement sooner rather than later for SEV-1 or suspected SEV-2 incidents.
+- **Keep communications factual:** Describe verified impacts and actions, and avoid speculating about attacker tools or attribution.
+
+Practice this window with [Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack)](scenarios/05-ai-accelerated-intrusion.md).
+
 ## Incident Response Workflow (Detect to Improve)
 
 This workflow aligns active operational steps (Detect, Analyze, Contain, Eradicate, Recover, Improve) to the NIST CSF 2.0 Functions and Categories used in NIST SP 800-61 Rev. 3.

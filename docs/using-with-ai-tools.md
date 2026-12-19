@@ -52,7 +52,7 @@ Load only the kit files needed for your specific task. Keeping the context small
 | [docs/incident-response-playbook.md](incident-response-playbook.md) | When aligning scenarios, injects, or checklists to SEV-1 to SEV-4 criteria, first-hour steps, or decision trees. |
 | [docs/standards-alignment.md](standards-alignment.md) | When mapping tabletop findings or CoSN CCRE Cybersecurity Rubric (CR) gaps to verified NIST CSF 2.0 Categories and CCRE roadmap stages. |
 | [docs/scenarios/facilitator-guide.md](scenarios/facilitator-guide.md) | When planning exercise timing, ground rules, hotwash prompts, or NIST SP 800-84 AAR structure. |
-| `docs/scenarios/01` through `04` ([Scenarios Hub](scenarios/index.md)) | Load the **single scenario file** you want to tailor to your district's size, grade bands, or calendar. |
+| `docs/scenarios/01` through `05` ([Scenarios Hub](scenarios/index.md)) | Load the **single scenario file** you want to tailor to your district's size, grade bands, or calendar. |
 | [docs/role-cards.md](role-cards.md) | When adapting the seven district role cards to a smaller or larger organizational chart. |
 | [docs/multi-agency-coordination.md](multi-agency-coordination.md) | When preparing a joint tabletop planning brief or partner invitation checklist. |
 | [templates/after-action-report.md](../templates/after-action-report.md) | When turning strictly anonymized hotwash notes into a structured NIST SP 800-84 AAR and Improvement Plan. |
@@ -128,7 +128,7 @@ Copy a prompt below and fill in only **non-sensitive, generalized district conte
 
 ### 1. Tailor a Tabletop Scenario to District Size and Staffing
 
-*When to use:* During Phase 1 planning (2 to 4 weeks before a drill) to adapt one of the four scenarios to a small rural district, mid-size suburban district, or large multi-campus district.
+*When to use:* During Phase 1 planning (2 to 4 weeks before a drill) to adapt one of the five scenarios to a small rural district, mid-size suburban district, or large multi-campus district.
 
 ```text
 Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (specifically the uploaded scenario file, docs/role-cards.md, and docs/scenarios/facilitator-guide.md). Do not invent NIST control IDs, laws, statistics, or vendor products.
@@ -216,7 +216,7 @@ Use only the uploaded Cybersecurity Tabletop and Incident Response Kit files (sp
 
 Task:
 1. Organize my high-level readiness gaps across CoSN's three CCRE roadmap stages (Build Your Foundation, Strengthen Your Team, Lead with Resilience) and the verified NIST CSF 2.0 Functions in docs/standards-alignment.md.
-2. Recommend a prioritized 12-month quarterly sequence pairing specific kit scenarios (01 through 04), playbook updates, and templates to address those gaps.
+2. Recommend a prioritized 12-month quarterly sequence pairing specific kit scenarios (01 through 05), playbook updates, and templates to address those gaps.
 3. For each quarter, list the exact tangible artifacts (such as dated AARs, updated offline rosters, or tested backup restore logs) that can serve as verifiable evidence for our next CoSN Cybersecurity Rubric review ("only mark levels supported by evidence").
 4. Keep all placeholders intact and flag decisions that require Superintendent, Board, or Finance approval.
 

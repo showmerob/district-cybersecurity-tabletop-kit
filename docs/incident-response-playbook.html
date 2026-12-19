@@ -61,6 +61,7 @@
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
 <li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
 <li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
@@ -115,6 +116,7 @@
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
 <li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
 <li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
@@ -165,6 +167,7 @@
   <ul class="page-toc-list">
     <li><a class="page-toc-link" href="#severity-matrix-sev-1-to-sev-4">Severity Matrix (SEV-1 to SEV-4)</a></li>
 <li><a class="page-toc-link" href="#first-hour-checklist-minutes-0-to-60">First-Hour Checklist (Minutes 0 to 60)</a></li>
+<li><a class="page-toc-link" href="#ai-accelerated-and-agentic-intrusions">AI-Accelerated and Agentic Intrusions</a></li>
 <li><a class="page-toc-link" href="#incident-response-workflow-detect-to-improve">Incident Response Workflow (Detect to Improve)</a></li>
 <li><a class="page-toc-link" href="#evidence-preservation-and-chain-of-custody">Evidence Preservation and Chain of Custody</a></li>
 <li><a class="page-toc-link" href="#decision-trees">Decision Trees</a></li>
@@ -255,6 +258,26 @@
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Check school and business operations:</strong> Coordinate with Building Principals (phones, PA/bells, doors, paper attendance) and Finance / Operations (payroll, banking fraud alerts, transportation, nutrition).</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Lock the command cadence:</strong> Schedule the next cross-functional briefing (60 minutes for SEV-1) and assign owners for open technical, legal, and operational questions.</span></li>
 </ul>
+<h2 id="ai-accelerated-and-agentic-intrusions">AI-Accelerated and Agentic Intrusions<a class="heading-anchor" href="#ai-accelerated-and-agentic-intrusions" aria-label="Link to section: AI-Accelerated and Agentic Intrusions">#</a></h2>
+<p>Agentic offensive frameworks such as ARTEX use multiple AI agents connected to external large language models to automate reconnaissance, vulnerability discovery, credential testing, and exploitation with limited human input. Advisories and research published by the FBI (November 2026), Microsoft Threat Intelligence (November 2026), CrowdStrike (December 2026), Palo Alto Networks Unit 42 (November and December 2026), and the UK NCSC (November 2026) document state-backed and criminal actors using ARTEX in real intrusions (see <a href="sources.html">Sources and Attribution</a>).</p>
+<p>The defensive takeaway is practical: these tools generally exploit familiar weaknesses, such as internet-facing logins, web applications, compromised or weak credentials, and forgotten or legacy services, rather than novel zero-days, but at machine speed. Plan for a first hour in which reconnaissance, initial access, and privilege escalation can happen within minutes or a few hours. The same automation often trades stealth for speed and generates noisy traffic, which gives tuned logging and alerting a chance to catch it early.</p>
+<h3 id="before-an-incident-kit-default-set-locally">Before an Incident (Kit Default, Set Locally)<a class="heading-anchor" href="#before-an-incident-kit-default-set-locally" aria-label="Link to section: Before an Incident (Kit Default, Set Locally)">#</a></h3>
+<ul>
+<li><strong>Harden internet-facing logins and MFA:</strong> Enforce phishing-resistant MFA for staff, remote access, and administrative accounts, remove shared accounts where possible, and require Help Desk identity verification before any password reset or MFA change (<code>PR.AA</code>).</li>
+<li><strong>Know and reduce what is exposed:</strong> Maintain an inventory of internet-facing portals and services, retire forgotten or legacy sites, and restrict administrative interfaces to trusted networks or authenticated access (<code>ID.AM</code>, <code>PR.PS</code>).</li>
+<li><strong>Apply least privilege:</strong> Limit over-privileged accounts, service accounts, and application permissions so a compromised account cannot quickly reach identity or administrative systems (<code>PR.AA</code>).</li>
+<li><strong>Detect high-velocity automated reconnaissance and scanning:</strong> Collect and retain web, WAF, identity provider, and firewall logs, and alert on bursts of varied requests, rapid retries, unusual error rates, and spikes in failed sign-ins across multiple portals (<code>DE.CM</code>, <code>DE.AE</code>).</li>
+<li><strong>Make after-hours alerts actionable:</strong> Confirm who receives and escalates alerts overnight, on weekends, and during breaks.</li>
+</ul>
+<h3 id="during-the-first-15-to-60-minutes">During the First 15 to 60 Minutes<a class="heading-anchor" href="#during-the-first-15-to-60-minutes" aria-label="Link to section: During the First 15 to 60 Minutes">#</a></h3>
+<ul>
+<li><strong>Treat noisy automated activity as a possible intrusion in progress:</strong> Correlate alerts across portals and identity logs instead of dismissing each event as routine scanning.</li>
+<li><strong>Use pre-authorized containment:</strong> Disable compromised accounts, revoke sessions and tokens, block abusive sources where effective, and temporarily restrict exposed portals based on decisions agreed before the incident (<code>RS.MA</code>, <code>RS.MI</code>).</li>
+<li><strong>Preserve evidence while containing:</strong> Export identity, cloud audit, web, and firewall logs before rotation, and avoid irreversible changes before evidence is captured.</li>
+<li><strong>Escalate early:</strong> Because timelines are compressed, contact the cyber insurer, MS-ISAC, CISA, hosted vendors, and law enforcement sooner rather than later for SEV-1 or suspected SEV-2 incidents.</li>
+<li><strong>Keep communications factual:</strong> Describe verified impacts and actions, and avoid speculating about attacker tools or attribution.</li>
+</ul>
+<p>Practice this window with <a href="scenarios/05-ai-accelerated-intrusion.html">Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack)</a>.</p>
 <h2 id="incident-response-workflow-detect-to-improve">Incident Response Workflow (Detect to Improve)<a class="heading-anchor" href="#incident-response-workflow-detect-to-improve" aria-label="Link to section: Incident Response Workflow (Detect to Improve)">#</a></h2>
 <p>This workflow aligns active operational steps (Detect, Analyze, Contain, Eradicate, Recover, Improve) to the NIST CSF 2.0 Functions and Categories used in NIST SP 800-61 Rev. 3.</p>
 <figure class="diagram">

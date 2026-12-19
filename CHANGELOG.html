@@ -61,6 +61,7 @@
 <li><a class="nav-link" href="docs/scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
 <li><a class="nav-link" href="docs/scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
 <li><a class="nav-link" href="docs/scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="docs/scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
@@ -115,6 +116,7 @@
 <li><a class="nav-link" href="docs/scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
 <li><a class="nav-link" href="docs/scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
 <li><a class="nav-link" href="docs/scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="docs/scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
@@ -152,8 +154,22 @@
         <div class="doc-content">
 <p>All notable changes to the Cybersecurity Tabletop and Incident Response Kit are documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/" rel="noopener">Keep a Changelog<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>.</p>
-<h2 id="0-1-0-2026-12-16">[0.1.0] - 2026-12-16<a class="heading-anchor" href="#0-1-0-2026-12-16" aria-label="Link to section: [0.1.0] - 2026-12-16">#</a></h2>
+<h2 id="0-2-0-2026-12-19">[0.2.0] - 2026-12-19<a class="heading-anchor" href="#0-2-0-2026-12-19" aria-label="Link to section: [0.2.0] - 2026-12-19">#</a></h2>
 <h3 id="added">Added<a class="heading-anchor" href="#added" aria-label="Link to section: Added">#</a></h3>
+<ul>
+<li><strong>Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack) (<code>docs/scenarios/05-ai-accelerated-intrusion.md</code>):</strong> New ready-to-run 60 to 90 minute tabletop with timed injects from noisy automated reconnaissance against internet-facing portals (<code>T+0</code>) through rapid credential and web application exploitation (<code>T+15</code>), lateral movement and a privileged access attempt (<code>T+30</code>), containment, vendor and law enforcement escalation, and communications (<code>T+45</code>), recovery and hardening (<code>T+60</code>), and an optional regional <code>T+75</code> inject, plus role prompts, expected actions, facilitator notes, and hotwash questions.</li>
+<li><strong>&quot;Why AI-Accelerated Attacks Compress the First Hour&quot; sections</strong> in <code>README.md</code> and <code>docs/index.md</code>, explaining how agentic frameworks such as ARTEX compress intrusion timelines and why practicing the first 15 to 60 minutes matters.</li>
+<li><strong>AI-Accelerated and Agentic Intrusions subsection</strong> in <code>docs/incident-response-playbook.md</code> covering hardening internet-facing logins and MFA, reducing exposed services, least privilege, detecting high-velocity automated reconnaissance, after-hours escalation, and compressing containment decisions in the first 15 to 60 minutes.</li>
+<li><strong>ARTEX and AI-assisted intrusion sources</strong> in <code>docs/sources.md</code>: FBI FLASH (November 13, 2026), Microsoft Threat Intelligence (November 25, 2026), CrowdStrike (December 10, 2026), Palo Alto Networks Unit 42 (November 11 and December 15, 2026), and UK NCSC (November 24, 2026).</li>
+<li>Scenario 05 row in the standards alignment crosswalk (<code>docs/standards-alignment.md</code>), a Scenario 05 note in the facilitator guide, and an optional emerging threat refresher slot in the scenarios hub cadence.</li>
+</ul>
+<h3 id="changed">Changed<a class="heading-anchor" href="#changed" aria-label="Link to section: Changed">#</a></h3>
+<ul>
+<li>Scenario counts updated from four to five across <code>README.md</code>, <code>docs/index.md</code>, <code>docs/scenarios/index.md</code>, <code>docs/using-with-ai-tools.md</code>, <code>docs/standards-alignment.md</code>, <code>index.html</code>, and <code>tools/README.md</code>.</li>
+<li>Site navigation, pager order, and journey pill in <code>tools/build-site.mjs</code> now include Scenario 05, and <code>tools/check-site.mjs</code> now verifies five numbered scenarios.</li>
+</ul>
+<h2 id="0-1-0-2026-12-16">[0.1.0] - 2026-12-16<a class="heading-anchor" href="#0-1-0-2026-12-16" aria-label="Link to section: [0.1.0] - 2026-12-16">#</a></h2>
+<h3 id="added-2">Added<a class="heading-anchor" href="#added-2" aria-label="Link to section: Added">#</a></h3>
 <ul>
 <li>Initial release of the open-source, district-neutral, and vendor-neutral <strong>Cybersecurity Tabletop and Incident Response Kit</strong>, sitting alongside the District AI Guidelines Kit, the District Technology Guidelines Kit, and the Edtech Vendor Evaluation Kit.</li>
 <li><strong>Standards Alignment Crosswalk (<code>docs/standards-alignment.md</code>):</strong> Explicit mapping of every kit document, scenario, role card, template, and printable to NIST CSF 2.0 functions and verified category IDs, NIST SP 800-61 Rev. 3 (including the shift from the old four-phase lifecycle to CSF 2.0 functions), NIST SP 800-84, CoSN CCRE (Cybersecurity Rubric for Education and the three readiness roadmap stages: Build Your Foundation, Strengthen Your Team, Lead with Resilience), K12 SIX Essentials, and CISA CTEP.</li>

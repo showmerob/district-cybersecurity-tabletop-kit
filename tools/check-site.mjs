@@ -3,7 +3,7 @@
  * Verification script for the Cybersecurity Tabletop and Incident Response Kit.
  * Checks:
  *  1. Every .md file (excluding tools/README.md) has a sibling .html file.
- *  2. All four tabletop scenarios exist in docs/scenarios/.
+ *  2. All five tabletop scenarios exist in docs/scenarios/.
  *  3. Every printables/*.html has sibling .pdf and .png files.
  *  4. No broken relative href/src links in any .html file.
  *  5. Every rendered doc HTML page has nav and breadcrumbs.
@@ -53,14 +53,14 @@ for (const rel of allFiles) {
   }
 }
 
-// 2. Check all 4 tabletop scenarios exist
+// 2. Check all 5 tabletop scenarios exist
 const scenarioFiles = allFiles.filter(
   (rel) =>
     rel.startsWith("docs/scenarios/") &&
-    /\/0[1-4]-.*\.md$/.test(rel)
+    /\/0[1-5]-.*\.md$/.test(rel)
 );
-if (scenarioFiles.length !== 4) {
-  errors.push(`Expected 4 numbered tabletop scenario Markdown files in docs/scenarios/, found ${scenarioFiles.length}`);
+if (scenarioFiles.length !== 5) {
+  errors.push(`Expected 5 numbered tabletop scenario Markdown files in docs/scenarios/, found ${scenarioFiles.length}`);
 }
 
 // 3. Check printables HTML -> PDF & PNG

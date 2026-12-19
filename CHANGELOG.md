@@ -4,6 +4,19 @@ All notable changes to the Cybersecurity Tabletop and Incident Response Kit are 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-19
+
+### Added
+- **Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack) (`docs/scenarios/05-ai-accelerated-intrusion.md`):** New ready-to-run 60 to 90 minute tabletop with timed injects from noisy automated reconnaissance against internet-facing portals (`T+0`) through rapid credential and web application exploitation (`T+15`), lateral movement and a privileged access attempt (`T+30`), containment, vendor and law enforcement escalation, and communications (`T+45`), recovery and hardening (`T+60`), and an optional regional `T+75` inject, plus role prompts, expected actions, facilitator notes, and hotwash questions.
+- **"Why AI-Accelerated Attacks Compress the First Hour" sections** in `README.md` and `docs/index.md`, explaining how agentic frameworks such as ARTEX compress intrusion timelines and why practicing the first 15 to 60 minutes matters.
+- **AI-Accelerated and Agentic Intrusions subsection** in `docs/incident-response-playbook.md` covering hardening internet-facing logins and MFA, reducing exposed services, least privilege, detecting high-velocity automated reconnaissance, after-hours escalation, and compressing containment decisions in the first 15 to 60 minutes.
+- **ARTEX and AI-assisted intrusion sources** in `docs/sources.md`: FBI FLASH (November 13, 2026), Microsoft Threat Intelligence (November 25, 2026), CrowdStrike (December 10, 2026), Palo Alto Networks Unit 42 (November 11 and December 15, 2026), and UK NCSC (November 24, 2026).
+- Scenario 05 row in the standards alignment crosswalk (`docs/standards-alignment.md`), a Scenario 05 note in the facilitator guide, and an optional emerging threat refresher slot in the scenarios hub cadence.
+
+### Changed
+- Scenario counts updated from four to five across `README.md`, `docs/index.md`, `docs/scenarios/index.md`, `docs/using-with-ai-tools.md`, `docs/standards-alignment.md`, `index.html`, and `tools/README.md`.
+- Site navigation, pager order, and journey pill in `tools/build-site.mjs` now include Scenario 05, and `tools/check-site.mjs` now verifies five numbered scenarios.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

@@ -61,6 +61,7 @@
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
 <li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
 <li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
@@ -115,6 +116,7 @@
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
 <li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
 <li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
@@ -156,6 +158,7 @@
 <li><a class="page-toc-link" href="#cisa-cybersecurity-and-infrastructure-security-agency">CISA (Cybersecurity and Infrastructure Security Agency)</a></li>
 <li><a class="page-toc-link" href="#k12-six-k12-security-information-exchange">K12 SIX (K12 Security Information eXchange)</a></li>
 <li><a class="page-toc-link" href="#other-partners-and-reporting-resources">Other Partners and Reporting Resources</a></li>
+<li><a class="page-toc-link" href="#artex-and-ai-assisted-intrusions">ARTEX and AI-Assisted Intrusions</a></li>
   </ul>
 </nav>
         <div class="doc-content">
@@ -333,6 +336,57 @@
 <td style="text-align:left">Federal Bureau of Investigation (FBI)</td>
 <td style="text-align:left"><a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
 <td style="text-align:left">Federal cybercrime reporting portal for ransomware, extortion, business email compromise, account takeovers, and unauthorized network intrusions.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="artex-and-ai-assisted-intrusions">ARTEX and AI-Assisted Intrusions<a class="heading-anchor" href="#artex-and-ai-assisted-intrusions" aria-label="Link to section: ARTEX and AI-Assisted Intrusions">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Source</th>
+<th scope="col" style="text-align:left">Publisher / Date</th>
+<th scope="col" style="text-align:left">URL</th>
+<th scope="col" style="text-align:left">What We Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Threat Overview of ARTEX Autonomous Penetration Testing Framework</strong> (FLASH-20261113-001)</td>
+<td style="text-align:left">Federal Bureau of Investigation (FBI), November 13, 2026</td>
+<td style="text-align:left"><a href="https://www.ic3.gov/CSA/2026/261113.pdf" rel="noopener">FBI FLASH PDF (hosted on IC3)<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">ARTEX as an open-source, LLM-driven multi-agent penetration testing platform released on GitHub in July 2026, with the original repository removed in October 2026 and forks and copies remaining available; some intrusions progressing from initial targeting to privileged access in under three hours; high volumes of forensically noisy traffic; recommendations to inventory and reduce internet-facing exposure and preserve evidence.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>What defenders need to know about ARTEX, the agentic AI framework threat actors abuse</strong></td>
+<td style="text-align:left">Microsoft Threat Intelligence, November 25, 2026</td>
+<td style="text-align:left"><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/" rel="noopener">Microsoft Security Blog<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">State-sponsored and financially motivated actors integrating ARTEX; automation of reconnaissance, credential attacks, and web application exploitation; possible progression from reconnaissance to persistent, privileged access in minutes; ARTEX using common, pre-existing techniques; behavioral detection based on many varied requests in a brief time; guidance to reduce internet-facing exposure, secure credentials, and limit lateral movement.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>New Details Emerge on VAPOR PANDA&#39;s Ongoing Global ARTEX Campaign</strong></td>
+<td style="text-align:left">CrowdStrike, December 10, 2026</td>
+<td style="text-align:left"><a href="https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/" rel="noopener">CrowdStrike Blog<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Scale and tempo of an ARTEX campaign targeting approximately 290 organizations; noisy agent activity, including large volumes of password attempts; agents finding and exploiting weaknesses faster and at greater scale than human operators.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ARTEX and AI-Powered Red Teaming Tools: What Defenders Need to Know</strong></td>
+<td style="text-align:left">Palo Alto Networks Unit 42, November 11, 2026</td>
+<td style="text-align:left"><a href="https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/" rel="noopener">Unit 42<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">ARTEX as an open-source, multi-agent AI penetration testing framework first published in mid-2026 and widely forked; observed use in intrusion attempts; targeting of internet-exposed identity workflows and APIs.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>ARTEX Agentic Offensive Framework (AOF) Use Tied to CL-CRI-1331</strong></td>
+<td style="text-align:left">Palo Alto Networks Unit 42 timely threat intelligence, December 15, 2026</td>
+<td style="text-align:left"><a href="https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt" rel="noopener">Unit 42 timely threat intel (GitHub)<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">ARTEX use linked to a criminal extortion cluster, showing financially motivated as well as state-backed abuse.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Familiar weaknesses, exploited faster: defending against agentic cyber attacks</strong></td>
+<td style="text-align:left">UK National Cyber Security Centre (NCSC), November 24, 2026</td>
+<td style="text-align:left"><a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" rel="noopener">NCSC Blog<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Rise in AI-assisted attacks using agentic offensive frameworks; exploitation of familiar, unmitigated weaknesses rather than novel ones; frameworks trading stealth for speed and generating detectable traffic; guidance on knowing what is exposed, detection through log correlation, patching, and strong authentication.</td>
 </tr>
 </tbody>
 </table>

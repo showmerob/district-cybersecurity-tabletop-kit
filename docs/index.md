@@ -6,13 +6,17 @@ This kit sits alongside the **District AI Guidelines Kit**, the **District Techn
 
 > **Not legal advice:** Legal, privacy, breach notice, and law enforcement sections in this kit support district planning and training. Always confirm statutory obligations, cyber insurance requirements, and incident disclosures with your district's legal counsel.
 
+## Why AI-Accelerated Attacks Compress the First Hour
+
+Agentic AI frameworks such as ARTEX now let attackers automate reconnaissance, credential testing, and exploitation at machine speed, compressing the path from initial targeting to privileged access to minutes or under three hours, according to FBI and Microsoft reporting. These attacks mostly exploit familiar weaknesses, and their noisy automation can be detected earlier when logging and alerting are tuned. Practicing the first 15 to 60 minutes is how district teams prepare to respond at that pace. Start with the playbook's AI-accelerated intrusions guidance and [Scenario 05](scenarios/05-ai-accelerated-intrusion.md).
+
 ## Core Incident Response and Readiness Guides
 
 | Guide | What It Provides | Companion Templates & Printables |
 | :--- | :--- | :--- |
 | **[Incident Response Playbook](incident-response-playbook.md)** | SEV-1 to SEV-4 severity matrix, first-hour checklist, Detect-to-Improve Mermaid workflow, evidence preservation and chain of custody, three Mermaid decision trees (incident determination, offline tradeoffs, calling outside help), legal review, and ransom demand handling. | [First-Hour One-Pager HTML](../printables/first-hour-incident-response.html) \| [PDF](../printables/first-hour-incident-response.pdf) \| [Incident Log CSV](../templates/incident-log.csv) |
 | **[Role Cards](role-cards.md)** | Clear decision lanes, responsibilities, and first-60-minute checklists for seven district roles: CIO / IT Director, Cybersecurity Lead, Superintendent / Cabinet, Communications / PIO, Legal / Data Privacy Officer, Building Principals, and Finance / Operations. | [Role Cards Quick Sheet HTML](../printables/role-cards-quick-sheet.html) \| [PDF](../printables/role-cards-quick-sheet.pdf) \| [Contact Roster CSV](../templates/contact-roster.csv) |
-| **[Tabletop Exercise Suite](scenarios/index.md)** | NIST SP 800-84 facilitator guide plus four 60 to 90 minute scenarios (phishing and account takeover, districtwide ransomware, vendor data breach, and public server zero-day) with timed injects, role prompts, expected actions, and hotwash questions. | [Facilitator Quick Reference HTML](../printables/facilitator-quick-reference.html) \| [PDF](../printables/facilitator-quick-reference.pdf) \| [After-Action Report](../templates/after-action-report.md) |
+| **[Tabletop Exercise Suite](scenarios/index.md)** | NIST SP 800-84 facilitator guide plus five 60 to 90 minute scenarios (phishing and account takeover, districtwide ransomware, vendor data breach, public server zero-day, and AI-accelerated automated intrusion) with timed injects, role prompts, expected actions, and hotwash questions. | [Facilitator Quick Reference HTML](../printables/facilitator-quick-reference.html) \| [PDF](../printables/facilitator-quick-reference.pdf) \| [After-Action Report](../templates/after-action-report.md) |
 | **[Multi-Agency Coordination](multi-agency-coordination.md)** | How to build standing relationships before an incident and run joint tabletops with city/county IT, state CISO or IT agency, National Guard cyber units, MS-ISAC, CISA regional staff, FBI field offices and local law enforcement, and cyber insurers. | [Contact Roster CSV](../templates/contact-roster.csv) \| [Readiness Checklist CSV](../templates/tabletop-readiness-checklist.csv) |
 
 ## Standards, Templates, and Supporting Guides
@@ -23,7 +27,7 @@ This kit sits alongside the **District AI Guidelines Kit**, the **District Techn
 | **[After-Action Report Template](../templates/after-action-report.md)** | Structured NIST SP 800-84 after-action report and improvement plan with CSF 2.0 mapping and CCRE evidence tracking. |
 | **[Communications Templates](../templates/comms-templates.md)** | Ready-to-adapt holding statements and follow-up updates for staff, families, school board members, and news media with bracketed placeholders. |
 | **[Using This Kit with AI Assistants](using-with-ai-tools.md)** | Strict security rules (never upload real logs, network details, credentials, or PII), setup instructions for district-approved AI assistants, and seven starter prompts grounded in this kit. |
-| **[Sources and Attribution](sources.md)** | Complete list of verified NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 references used in this kit. |
+| **[Sources and Attribution](sources.md)** | Complete list of verified NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 references used in this kit, plus advisories on ARTEX and AI-assisted intrusions. |
 | **[Customize This Kit](../CUSTOMIZE.md)** | Step-by-step instructions to replace placeholders, build your offline binder, set local severity thresholds, and schedule annual tabletops. |
 
 ## Quick Start by Role

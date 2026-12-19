@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack) | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack) - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../../index.html">
+        <img class="site-brand-icon" src="../../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="index.html">Scenarios</a>
+        <a class="header-link" href="../role-cards.html">Role Cards</a>
+        <a class="header-link" href="../standards-alignment.html">Standards</a>
+        <a class="header-link" href="../using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="05-ai-accelerated-intrusion.html" aria-current="page">05: AI-accelerated intrusion</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="05-ai-accelerated-intrusion.html" aria-current="page">05: AI-accelerated intrusion</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="index.html">Tabletop exercises</a></li><li aria-current="page"><span>05: AI-accelerated intrusion</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--alert">Scenario 05: 60 to 90 min</span>
+    <span class="journey-step-label">CSF 2.0: Protect (PR), Detect (DE), Respond (RS)</span>
+  </div>
+  <div class="journey-bar journey-bar--alert" role="img" aria-label="Scenario 05: 60 to 90 min: NIST CSF 2.0 functions Protect (PR), Detect (DE), Respond (RS)"><span class="journey-seg" title="Govern (GV)"></span><span class="journey-seg" title="Identify (ID)"></span><span class="journey-seg is-current" title="Protect (PR)"></span><span class="journey-seg is-current" title="Detect (DE)"></span><span class="journey-seg is-current" title="Respond (RS)"></span><span class="journey-seg" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack)</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#exercise-objectives-mapped-to-nist-csf-2-0">Exercise Objectives (Mapped to NIST CSF 2.0)</a></li>
+<li><a class="page-toc-link" href="#participant-roster-by-role">Participant Roster by Role</a></li>
+<li><a class="page-toc-link" href="#setup-and-materials">Setup and Materials</a></li>
+<li><a class="page-toc-link" href="#timed-injects">Timed Injects</a></li>
+<li><a class="page-toc-link" href="#hotwash-debrief-questions">Hotwash Debrief Questions</a></li>
+<li><a class="page-toc-link" href="#linked-templates">Linked Templates</a></li>
+<li><a class="page-toc-link" href="#related-resources">Related Resources</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p><strong>Duration:</strong> 60 to 90 minutes (5 core injects plus optional <code>T+75</code> inject)<br><strong>Scenario Summary:</strong> An agentic offensive framework such as ARTEX, a multi-agent AI penetration-testing framework that attackers have abused since 2026, drives a high-velocity, automated attack against <code>[District name]</code>&#39;s internet-facing portals. Noisy reconnaissance against staff, family, and vendor-facing logins escalates to rapid credential and web application exploitation, then to lateral movement and a privileged access attempt, all within the same morning. The district must detect the automated pattern early, make containment decisions in minutes rather than days, and coordinate vendors, public-sector partners, law enforcement, and communications.</p>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Facilitator note:</strong> Reporting from the FBI, Microsoft Threat Intelligence, CrowdStrike, Palo Alto Networks Unit 42, and the UK NCSC describes ARTEX and similar agentic frameworks exploiting familiar weaknesses (internet-facing logins, web applications, compromised or weak credentials, and overlooked legacy services) rather than novel techniques, but at machine speed. The FBI reports some intrusions progressing from initial targeting to privileged access in under three hours, and Microsoft reports that, depending on configuration and defenses, ARTEX can advance from reconnaissance to persistent, privileged access in minutes. This scenario tests external asset visibility (<code>ID.AM</code>), identity hardening (<code>PR.AA</code>), detection of high-velocity automated activity (<code>DE.CM</code>, <code>DE.AE</code>), and fast, pre-authorized containment (<code>RS.MA</code>, <code>RS.MI</code>).</p>
+</div>
+</div>
+<h2 id="exercise-objectives-mapped-to-nist-csf-2-0">Exercise Objectives (Mapped to NIST CSF 2.0)<a class="heading-anchor" href="#exercise-objectives-mapped-to-nist-csf-2-0" aria-label="Link to section: Exercise Objectives (Mapped to NIST CSF 2.0)">#</a></h2>
+<ol>
+<li><strong>Recognize automated, high-velocity reconnaissance early (<code>DE.CM</code>, <code>DE.AE</code>):</strong> Distinguish bursts of varied requests, rapid retries, and spikes in failed logins across multiple portals from routine scanning, and decide who reviews alerts outside business hours.</li>
+<li><strong>Harden and protect internet-facing logins and web applications (<code>ID.AM</code>, <code>PR.AA</code>, <code>PR.PS</code>):</strong> Confirm which portals are exposed, which accounts lack phishing-resistant multi-factor authentication (MFA), and which forgotten or legacy services remain reachable.</li>
+<li><strong>Compress containment decisions in the first 15 to 60 minutes (<code>RS.MA</code>, <code>RS.AN</code>, <code>RS.MI</code>):</strong> Use pre-authorized containment actions (account disablement, session revocation, blocking, temporary portal restrictions) without waiting for a full forensic picture.</li>
+<li><strong>Limit lateral movement and privileged access (<code>PR.AA</code>, <code>RS.MI</code>):</strong> Identify over-privileged accounts, service accounts, and flat network paths an automated agent could use to reach identity and administrative systems.</li>
+<li><strong>Coordinate external escalation and communications under time pressure (<code>RS.CO</code>, <code>RC.CO</code>):</strong> Engage hosted vendors, the cyber insurer, MS-ISAC, CISA, and law enforcement, and release accurate holding communications without speculating about attribution.</li>
+<li><strong>Feed detection and hardening gaps into improvement (<code>ID.IM</code>):</strong> Document logging, alerting, MFA, and attack-surface improvements as CoSN CCRE evidence.</li>
+</ol>
+<h2 id="participant-roster-by-role">Participant Roster by Role<a class="heading-anchor" href="#participant-roster-by-role" aria-label="Link to section: Participant Roster by Role">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Role</th>
+<th scope="col" style="text-align:left">Recommended Participation</th>
+<th scope="col" style="text-align:left">Focus During This Exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>CIO / IT Director</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Technical Incident Commander, pre-authorized containment and downtime authority, Cabinet notification, vendor and external coordination.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Cybersecurity Lead</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Alert triage, correlation across web, identity, and firewall logs, IOC analysis, evidence preservation, MS-ISAC/CISA reporting.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Identity / Systems / Network Administrators</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">MFA status, account lockouts and resets, session revocation, portal and firewall rules, internal lateral movement checks.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Help Desk Lead</strong></td>
+<td style="text-align:left">Recommended</td>
+<td style="text-align:left">Surge of password reset and lockout calls, verifying callers before resetting credentials.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Communications / PIO</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Staff and family updates if portals are restricted, holding statements during fast-moving facts.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Legal / Data Privacy Officer</strong></td>
+<td style="text-align:left">Required</td>
+<td style="text-align:left">Data exposure questions if student or staff records were accessed; insurer and counsel trigger.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Superintendent / Cabinet</strong></td>
+<td style="text-align:left">Recommended</td>
+<td style="text-align:left">Approving temporary restriction of family-facing or staff-facing portals during the school day.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>External Partners (Optional)</strong></td>
+<td style="text-align:left">Recommended for joint drills</td>
+<td style="text-align:left">Hosted vendor contacts, city/county IT, state CISO/IT agency, MS-ISAC, or FBI field office contacts.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="setup-and-materials">Setup and Materials<a class="heading-anchor" href="#setup-and-materials" aria-label="Link to section: Setup and Materials">#</a></h2>
+<ul>
+<li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> and <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a></li>
+<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a></li>
+<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
+<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
+<li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and <a href="../../templates/after-action-report.html">templates/after-action-report.md</a></li>
+<li>Optional: the AI-accelerated intrusions subsection of the <a href="../incident-response-playbook.html">Incident Response Playbook</a> and the ARTEX and AI-assisted intrusion references in <a href="../sources.html">Sources and Attribution</a></li>
+</ul>
+<hr>
+<h2 id="timed-injects">Timed Injects<a class="heading-anchor" href="#timed-injects" aria-label="Link to section: Timed Injects">#</a></h2>
+<h3 id="inject-1-t-0-noisy-automated-reconnaissance-hits-internet-facing-portals">Inject 1 (<code>T+0</code>): Noisy Automated Reconnaissance Hits Internet-Facing Portals<a class="heading-anchor" href="#inject-1-t-0-noisy-automated-reconnaissance-hits-internet-facing-portals" aria-label="Link to section: Inject 1 (T+0): Noisy Automated Reconnaissance Hits Internet-Facing Portals">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>It is Tuesday at 7:40 AM, before the first bell. Overnight monitoring flags an unusual burst of traffic against several <code>[District name]</code> internet-facing portals at once: the staff remote access portal, the family portal, a vendor-hosted online registration site, and an old summer program sign-up page that nobody remembers keeping online. The requests probe many different pages, parameters, and paths in quick succession, including odd variants and repeated retries, and error rates are well above normal. Source addresses rotate frequently. The overnight alert was logged but not escalated because each individual event looked like routine scanning.</p>
+<h4 id="role-specific-discussion-prompts">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Cybersecurity Lead:</strong> What pattern would tell you this is automated, agent-driven reconnaissance rather than routine internet background noise? Who reviews overnight alerts before staff arrive?</li>
+<li><strong>CIO / IT Director:</strong> Do you open an incident log now, and what initial severity (<code>SEV-1</code> to <code>SEV-4</code>) do you assign to noisy reconnaissance with no confirmed compromise yet?</li>
+<li><strong>Identity / Systems / Network Administrators:</strong> Can you list every internet-facing login and portal <code>[District name]</code> operates or hosts through vendors, including the forgotten summer program page?</li>
+<li><strong>Help Desk Lead:</strong> If automated login attempts start locking accounts, how will the Help Desk tell a real staff member from an attacker calling to reset a password?</li>
+</ul>
+<h4 id="expected-actions">Expected Actions<a class="heading-anchor" href="#expected-actions" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> and record the overnight alert time, the portals affected, and the observed pattern (bursts of varied requests, rapid retries, rotating sources).</li>
+<li>Assign at least <code>SEV-3</code> (Medium) while compromise is unconfirmed, and apply the severity escalation rule if evidence of successful access appears.</li>
+<li>Pull and preserve web, WAF, identity provider sign-in, and firewall logs for the overnight window before rotation.</li>
+<li>Start a rapid inventory of internet-facing portals and confirm which ones truly need to be public.</li>
+</ul>
+<h4 id="facilitator-notes">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Ask the team: <em>&quot;If this activity had started at 2:00 AM, who would have seen it, and how long would it take for someone with authority to act?&quot;</em> Remind participants that automated multi-agent activity often trades stealth for speed, so noisy traffic can be an early warning if logging and alerting are tuned to catch it.</p>
+<hr>
+<h3 id="inject-2-t-15-rapid-credential-and-web-application-exploitation">Inject 2 (<code>T+15</code>): Rapid Credential and Web Application Exploitation<a class="heading-anchor" href="#inject-2-t-15-rapid-credential-and-web-application-exploitation" aria-label="Link to section: Inject 2 (T+15): Rapid Credential and Web Application Exploitation">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>At 7:55 AM, the identity provider shows thousands of failed sign-in attempts against staff accounts across the remote access and family-facing portals, followed by a smaller number of <strong>successful</strong> sign-ins to accounts that do not have MFA enforced, including two shared department accounts. At the same time, the vendor-hosted registration site reports unusual automated requests against its login and account lookup functions. The Help Desk begins receiving calls from staff whose accounts are locked, and one caller asks for an urgent password reset and MFA removal, claiming to be a building administrator preparing for the school day.</p>
+<h4 id="role-specific-discussion-prompts-2">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-2" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Cybersecurity Lead:</strong> Which successful sign-ins do you investigate first, and how do you determine whether the caller requesting an MFA removal is legitimate?</li>
+<li><strong>CIO / IT Director:</strong> Do you escalate to <code>SEV-2</code> (High)? Which containment actions are pre-authorized so staff can act in minutes (disabling accounts, revoking sessions, forcing resets, temporarily restricting a portal)?</li>
+<li><strong>Identity Administrators:</strong> Which accounts still lack MFA, and can you enforce it or block legacy authentication quickly without disrupting the school day?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> If the registration site exposes student records through account lookup, what do you need to know from the vendor about what was accessed?</li>
+</ul>
+<h4 id="expected-actions-2">Expected Actions<a class="heading-anchor" href="#expected-actions-2" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Escalate to <code>SEV-2</code> (High) because successful sign-ins to accounts without MFA are confirmed.</li>
+<li>Disable or reset compromised and shared accounts, revoke active sessions and tokens, and require MFA re-registration through a verified out-of-band process.</li>
+<li>Direct the Help Desk to verify identity before any password reset or MFA change, and to flag unusual reset requests to the Cybersecurity Lead.</li>
+<li>Contact the registration vendor for logs, ask what records were accessed, and request rate limiting or temporary protective measures on login and lookup functions.</li>
+</ul>
+<h4 id="facilitator-notes-2">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-2" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Ask: <em>&quot;Which containment steps can our team take without waiting for leadership approval, and which require a decision from the CIO or Superintendent?&quot;</em> Capture any missing pre-authorization in the incident log.</p>
+<hr>
+<h3 id="inject-3-t-30-lateral-movement-and-privileged-access-attempt">Inject 3 (<code>T+30</code>): Lateral Movement and Privileged Access Attempt<a class="heading-anchor" href="#inject-3-t-30-lateral-movement-and-privileged-access-attempt" aria-label="Link to section: Inject 3 (T+30): Lateral Movement and Privileged Access Attempt">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>At 8:10 AM, one of the compromised staff accounts, a facilities coordinator, is used to sign in to an internal administrative console from an unfamiliar location. That account belongs to a group with broader permissions than the role requires. Directory and endpoint logs show rapid enumeration of groups, service accounts, and file shares, and an attempt to add a new credential to an application registration in the district&#39;s cloud tenant. The pace is far faster than a typical human intruder: several distinct actions occur within a few minutes.</p>
+<h4 id="role-specific-discussion-prompts-3">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-3" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Cybersecurity Lead:</strong> What evidence would confirm whether the attacker reached privileged access, and what logs must be preserved right now?</li>
+<li><strong>CIO / IT Director:</strong> Do you escalate to <code>SEV-1</code> (Critical)? Which systems would you isolate first, and how do you avoid tipping off the attacker before evidence is captured?</li>
+<li><strong>Identity / Systems Administrators:</strong> How quickly can you review recent privilege changes, new credentials, and application registrations, and remove anything unauthorized after evidence is preserved?</li>
+<li><strong>Superintendent / Cabinet:</strong> If containment requires taking internal systems or portals offline during the school day, who makes that call and how fast?</li>
+</ul>
+<h4 id="expected-actions-3">Expected Actions<a class="heading-anchor" href="#expected-actions-3" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Escalate to <code>SEV-1</code> (Critical) if privileged access or identity infrastructure compromise is suspected, following the playbook severity matrix.</li>
+<li>Disable the compromised facilities coordinator account, revoke its sessions, and review every action it took since the first successful sign-in.</li>
+<li>Preserve identity provider sign-in and audit logs, cloud audit records, and endpoint telemetry before making irreversible changes.</li>
+<li>Check for new credentials, privilege assignments, application registrations, and mailbox or forwarding changes, and hunt for lateral movement toward identity, backup, and administrative systems.</li>
+<li>Switch command coordination to <code>[Out-of-band bridge / phone line]</code> if email or collaboration tools may be exposed.</li>
+</ul>
+<h4 id="facilitator-notes-3">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-3" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Reinforce the core lesson: when an automated agent can move from reconnaissance to privileged access in minutes or a few hours, the district&#39;s advantage is preparation. Pre-agreed decision authority, least privilege, and tuned alerts buy back time.</p>
+<hr>
+<h3 id="inject-4-t-45-containment-vendor-and-law-enforcement-escalation-and-communications">Inject 4 (<code>T+45</code>): Containment, Vendor and Law Enforcement Escalation, and Communications<a class="heading-anchor" href="#inject-4-t-45-containment-vendor-and-law-enforcement-escalation-and-communications" aria-label="Link to section: Inject 4 (T+45): Containment, Vendor and Law Enforcement Escalation, and Communications">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>At 8:25 AM, containment is underway: the compromised accounts are disabled, suspicious sessions are revoked, and the forgotten summer program page has been taken offline. The registration vendor confirms that automated requests accessed a limited set of account records but cannot yet say how many. Staff report that the family portal is intermittently unavailable, and a local reporter emails asking whether <code>[District name]</code> has been &quot;hit by an AI hacking tool.&quot; The cyber insurer&#39;s hotline asks for a timeline and preserved logs.</p>
+<h4 id="role-specific-discussion-prompts-4">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-4" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>CIO / IT Director &amp; Cybersecurity Lead:</strong> Which external partners do you contact now (cyber insurer, panel IR firm, MS-ISAC, CISA, FBI or local law enforcement, hosted vendors), and what verified facts do you share?</li>
+<li><strong>Legal / Data Privacy Officer:</strong> What must be preserved and reviewed before any statement about student data exposure, and when does breach counsel get involved?</li>
+<li><strong>Communications / PIO:</strong> How do you respond to the reporter&#39;s question about an &quot;AI hacking tool&quot; without speculating about attribution or tools, and what do families need to know if portals are restricted?</li>
+<li><strong>Superintendent / Cabinet:</strong> How do you brief the Board quickly with verified facts while the scope is still being confirmed?</li>
+</ul>
+<h4 id="expected-actions-4">Expected Actions<a class="heading-anchor" href="#expected-actions-4" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Call <code>[Cyber insurer 24/7 hotline]</code> for SEV-1 incidents to preserve coverage and request breach counsel and a panel IR firm before signing outside vendor contracts.</li>
+<li>Report confirmed intrusion indicators to MS-ISAC and CISA (<a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and consult leadership and counsel regarding FBI or local law enforcement and FBI IC3 (<a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
+<li>Request logs and a written scope statement from the registration vendor, and preserve vendor correspondence.</li>
+<li>PIO drafts a brief, counsel-reviewed holding statement from <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> that explains verified service impacts, avoids attribution or tool claims, and never promises &quot;no data was taken&quot; before forensics finish.</li>
+</ul>
+<h4 id="facilitator-notes-4">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-4" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Point out that public reporting may describe attacker tooling, but district communications should stay focused on verified impacts and actions. Attribution is the job of investigators and law enforcement.</p>
+<hr>
+<h3 id="inject-5-t-60-recovery-hardening-and-lessons-for-machine-speed-attacks">Inject 5 (<code>T+60</code>): Recovery, Hardening, and Lessons for Machine-Speed Attacks<a class="heading-anchor" href="#inject-5-t-60-recovery-hardening-and-lessons-for-machine-speed-attacks" aria-label="Link to section: Inject 5 (T+60): Recovery, Hardening, and Lessons for Machine-Speed Attacks">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>Simulated Day 2: The IR firm confirms the compromised accounts and removes an unauthorized credential added to the cloud application registration. No evidence of ransomware deployment is found. The registration vendor provides a preliminary list of affected records, which Legal is reviewing. Leadership asks what will change so the next automated attack is detected and contained faster.</p>
+<h4 id="role-specific-discussion-prompts-5">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-5" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>CIO / IT Director &amp; Identity Administrators:</strong> How will <code>[District name]</code> enforce phishing-resistant MFA for all staff and administrative accounts, remove shared accounts, and apply least privilege?</li>
+<li><strong>Cybersecurity Lead:</strong> Which log sources and alert rules would have escalated the overnight reconnaissance, and how will alerts reach someone who can act after hours?</li>
+<li><strong>Systems / Network Administrators:</strong> Which internet-facing services can be retired, restricted to trusted networks, or placed behind authenticated access?</li>
+<li><strong>Communications / PIO &amp; Legal:</strong> What follow-up update closes the loop with staff and families, and what notification review remains for affected records?</li>
+</ul>
+<h4 id="expected-actions-5">Expected Actions<a class="heading-anchor" href="#expected-actions-5" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Enforce MFA for staff, remote access, and administrative accounts, and eliminate shared accounts where possible (<code>PR.AA</code>).</li>
+<li>Maintain an inventory of internet-facing portals, retire forgotten services, and restrict administrative interfaces (<code>ID.AM</code>, <code>PR.PS</code>).</li>
+<li>Tune logging and alerting for high-velocity automated patterns such as bursts of varied requests, rapid retries, and spikes in failed sign-ins, with after-hours escalation (<code>DE.CM</code>, <code>DE.AE</code>).</li>
+<li>Document pre-authorized containment actions and decision authority for the first 15 to 60 minutes (<code>RS.MA</code>).</li>
+<li>Publish the After-Action Report and Improvement Plan within 10 business days and file it as CoSN CCRE Cybersecurity Rubric evidence.</li>
+</ul>
+<hr>
+<h3 id="optional-inject-6-t-75-for-90-minute-sessions-a-neighboring-organization-reports-the-same-pattern">Optional Inject 6 (<code>T+75</code>, for 90-Minute Sessions): A Neighboring Organization Reports the Same Pattern<a class="heading-anchor" href="#optional-inject-6-t-75-for-90-minute-sessions-a-neighboring-organization-reports-the-same-pattern" aria-label="Link to section: Optional Inject 6 (T+75, for 90-Minute Sessions): A Neighboring Organization Reports the Same Pattern">#</a></h3>
+<p><strong>Scenario Update (Read Aloud):</strong><br>Three days later, a neighboring district and the city IT department report the same pattern of automated reconnaissance and login attempts against their portals. MS-ISAC shares indicators associated with agentic offensive framework activity.</p>
+<h4 id="role-specific-discussion-prompts-6">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-6" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>CIO &amp; Cybersecurity Lead:</strong> What sanitized indicators and lessons can <code>[District name]</code> share with neighboring districts, city/county IT, and MS-ISAC, and what should you ask them in return?</li>
+<li><strong>Communications / PIO:</strong> If regional news coverage links several local organizations to &quot;AI-driven attacks,&quot; how do you keep district messaging accurate and calm?</li>
+</ul>
+<h4 id="expected-actions-6">Expected Actions<a class="heading-anchor" href="#expected-actions-6" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Compare shared indicators against district logs, keep enhanced monitoring active, and share sanitized indicators through existing public-sector channels (see <a href="../multi-agency-coordination.html">Multi-Agency Coordination</a>).</li>
+<li>Offer to include regional partners in a future joint tabletop on AI-accelerated intrusions.</li>
+</ul>
+<hr>
+<h2 id="hotwash-debrief-questions">Hotwash Debrief Questions<a class="heading-anchor" href="#hotwash-debrief-questions" aria-label="Link to section: Hotwash Debrief Questions">#</a></h2>
+<p>Use the final 10 to 15 minutes to capture immediate observations for <a href="../../templates/after-action-report.html">templates/after-action-report.md</a>:</p>
+<ol>
+<li>How quickly would <code>[District name]</code> notice and escalate noisy automated reconnaissance against our internet-facing portals, including overnight or on weekends?</li>
+<li>Which staff, shared, or administrative accounts still lack MFA, and how fast could we enforce it?</li>
+<li>Which containment actions are pre-authorized so our team can act within the first 15 to 60 minutes of a machine-speed attack?</li>
+<li>Are any forgotten or legacy internet-facing services still reachable, and who owns them?</li>
+<li>How would the Help Desk verify a caller before resetting a password or removing MFA during an account lockout surge?</li>
+<li>Which three 30-day fixes from today will we track in our Improvement Plan and use as CoSN CCRE evidence?</li>
+</ol>
+<h2 id="linked-templates">Linked Templates<a class="heading-anchor" href="#linked-templates" aria-label="Link to section: Linked Templates">#</a></h2>
+<ul>
+<li><a href="../../templates/incident-log.csv">Incident Log CSV</a></li>
+<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></li>
+<li><a href="../../templates/after-action-report.html">After-Action Report and Improvement Plan</a></li>
+<li><a href="../../templates/comms-templates.html">Communications Templates</a></li>
+<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a></li>
+</ul>
+<h2 id="related-resources">Related Resources<a class="heading-anchor" href="#related-resources" aria-label="Link to section: Related Resources">#</a></h2>
+<ul>
+<li><a href="../../printables/facilitator-quick-reference.html">Facilitator Quick Reference One-Pager (Printable HTML)</a> | <a href="../../printables/facilitator-quick-reference.pdf">PDF</a></li>
+<li><a href="index.html">Tabletop Scenarios Hub</a></li>
+<li><a href="../incident-response-playbook.html">Incident Response Playbook</a></li>
+<li><a href="../multi-agency-coordination.html">Multi-Agency Coordination Guide</a></li>
+<li><a href="../sources.html">Sources and Attribution</a></li>
+<li><a href="../../templates/after-action-report.html">After-Action Report Template</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="04-public-server-zero-day.html"><span class="pager-dir">Previous</span><span class="pager-title">Scenario 04: Public server zero-day</span></a>
+<a class="pager-link pager-link--next" href="../../templates/after-action-report.html"><span class="pager-dir">Next</span><span class="pager-title">After-action report template</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../../LICENSE">Code License (MIT)</a>
+        <a href="../../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+  
+</body>
+</html>

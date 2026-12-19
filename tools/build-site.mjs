@@ -36,6 +36,7 @@ const JOURNEY_MAP = {
   "docs/scenarios/02-districtwide-ransomware.md": { steps: [4, 5, 6], pill: "Scenario 02: 60 to 90 min", tone: "alert" },
   "docs/scenarios/03-vendor-data-breach.md": { steps: [1, 4, 5], pill: "Scenario 03: 60 to 90 min", tone: "alert" },
   "docs/scenarios/04-public-server-zero-day.md": { steps: [2, 3, 4, 5], pill: "Scenario 04: 60 to 90 min", tone: "alert" },
+  "docs/scenarios/05-ai-accelerated-intrusion.md": { steps: [3, 4, 5], pill: "Scenario 05: 60 to 90 min", tone: "alert" },
   "templates/after-action-report.md": { steps: [2, 6], pill: "ID.IM Improvement", tone: "recovery" },
   "templates/comms-templates.md": { steps: [5, 6], pill: "RS.CO & RC.CO Comms", tone: "secondary" },
   "CUSTOMIZE.md": { steps: [1, 2, 3], pill: "Customize & Adopt", tone: "primary" }
@@ -629,7 +630,8 @@ function buildNavGroups() {
         { label: "01: Phishing & account takeover", href: "docs/scenarios/01-phishing-account-takeover.html" },
         { label: "02: Districtwide ransomware", href: "docs/scenarios/02-districtwide-ransomware.html" },
         { label: "03: Vendor data breach", href: "docs/scenarios/03-vendor-data-breach.html" },
-        { label: "04: Public server zero-day", href: "docs/scenarios/04-public-server-zero-day.html" }
+        { label: "04: Public server zero-day", href: "docs/scenarios/04-public-server-zero-day.html" },
+        { label: "05: AI-accelerated intrusion", href: "docs/scenarios/05-ai-accelerated-intrusion.html" }
       ]
     },
     {
@@ -667,6 +669,7 @@ function buildPagerOrder() {
     { href: "docs/scenarios/02-districtwide-ransomware.html", label: "Scenario 02: Districtwide ransomware" },
     { href: "docs/scenarios/03-vendor-data-breach.html", label: "Scenario 03: Vendor data breach" },
     { href: "docs/scenarios/04-public-server-zero-day.html", label: "Scenario 04: Public server zero-day" },
+    { href: "docs/scenarios/05-ai-accelerated-intrusion.html", label: "Scenario 05: AI-accelerated automated intrusion" },
     { href: "templates/after-action-report.html", label: "After-action report template" },
     { href: "templates/comms-templates.html", label: "Communications templates" },
     { href: "docs/using-with-ai-tools.html", label: "Use with AI assistants" },
