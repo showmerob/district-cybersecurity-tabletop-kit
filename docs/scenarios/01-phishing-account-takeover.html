@@ -56,6 +56,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="01-phishing-account-takeover.html" aria-current="page">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -111,6 +112,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="01-phishing-account-takeover.html" aria-current="page">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -254,7 +256,8 @@
 <h4 id="expected-actions">Expected Actions<a class="heading-anchor" href="#expected-actions" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Verify the phishing URL and sender headers across email gateway logs; count how many district users received or clicked the link.</li>
-<li>Immediately disable or reset the confirmed compromised teacher account, <strong>revoke all active SSO/OAuth sessions and refresh tokens</strong>, and audit registered MFA devices (checking whether the attacker registered a new MFA factor).</li>
+<li>Immediately disable or reset the confirmed compromised teacher account, <strong>revoke all active SSO/OAuth sessions and refresh tokens</strong> (per <a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" rel="noopener">NIST SP 800-63B-4<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> and <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">NIST SP 800-61 Rev. 3<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and audit registered MFA devices (checking whether the attacker registered a new MFA factor).</li>
+<li>Thank the reporting teachers promptly and avoid blame so staff continue reporting mistaken clicks within minutes instead of hiding them (<a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener">UK NCSC Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, <a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" rel="noopener">CISA Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
 <li>Block the lookalike domain and sender infrastructure at email and web/DNS filters.</li>
 <li>Open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> at <code>SEV-3</code> or <code>SEV-2</code> (pending scope check) and preserve a copy of the original phishing email with full headers.</li>
 </ul>
@@ -332,8 +335,8 @@
 <h4 id="expected-actions-5">Expected Actions<a class="heading-anchor" href="#expected-actions-5" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Complete an eradication verification sweep: verify zero remaining suspicious inbox forwarding/deletion rules, zero unauthorized OAuth grants, zero rogue MFA devices, and clean sign-in logs across all privileged accounts.</li>
-<li>Implement immediate protective tightening (for example, restrict user consent for third-party OAuth apps, require phishing-resistant MFA or number-matching MFA for admins and payroll staff, block external auto-forwarding by default).</li>
-<li>Send a calm all-staff update confirming systems are safe, reminding staff how to spot spoofed cloud-drive shares, and avoiding blame.</li>
+<li>Implement immediate protective tightening (for example, restrict user consent for third-party OAuth apps, require phishing-resistant MFA such as FIDO2/WebAuthn or number-matching MFA as an interim step for admins and payroll staff per <a href="https://www.cisa.gov/MFA" rel="noopener">CISA MFA Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> and <a href="https://www.k12six.org/essentials-series" rel="noopener">K12 SIX Essentials<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, and block external auto-forwarding by default).</li>
+<li>Send a calm all-staff update confirming systems are safe, reminding staff how to spot and report spoofed cloud-drive shares (<a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" rel="noopener">CISA Recognize and Report Phishing<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and explicitly avoiding blame so reporting speed improves (<a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener">UK NCSC Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
 <li>Report indicators and incident summary to MS-ISAC, CISA (<a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and FBI IC3 (<a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) as guided by counsel.</li>
 </ul>
 <hr>
@@ -346,7 +349,7 @@
 </ul>
 <h4 id="expected-actions-6">Expected Actions<a class="heading-anchor" href="#expected-actions-6" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
-<li>Confirm strict dual-control and known-number phone callback verification for all vendor ACH/wire changes and employee direct-deposit updates.</li>
+<li>Confirm strict dual-control and independently established, known-number phone callback verification for all vendor ACH/wire changes and employee direct-deposit updates, guarding against AI voice cloning and BEC reply-chain impersonation (<a href="https://www.ic3.gov/PSA/2024/PSA241203" rel="noopener">FBI IC3 PSA241203<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
 <li>Send a brief, counsel-approved advisory to key district vendors warning them to verify any banking or invoice changes by phone.</li>
 </ul>
 <hr>

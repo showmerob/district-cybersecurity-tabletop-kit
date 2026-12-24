@@ -56,6 +56,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -111,6 +112,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -249,7 +251,7 @@
 </ul>
 <h4 id="expected-actions">Expected Actions<a class="heading-anchor" href="#expected-actions" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
-<li>Authenticate the vendor notice via a known-good phone number or official vendor account contact before opening links.</li>
+<li>Authenticate the vendor notice via an independently established, known-good phone number or official vendor account contact before opening links, countering phishing or BEC impersonation (<a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" rel="noopener">CISA Recognize and Report Phishing<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, <a href="https://www.ic3.gov/PSA/2024/PSA241203" rel="noopener">FBI IC3 PSA241203<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
 <li>Declare <strong><code>SEV-2</code> (High)</strong> (monitoring for escalation to <strong><code>SEV-1</code></strong> once student PII scope is confirmed), open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a>, and brief Superintendent and Legal.</li>
 <li>Pull the executed contract, Data Privacy Agreement (DPA), and data-sharing inventory to check exactly what data fields are synced (for example, student IDs, names, dates of birth, grade levels, demographic/IEP flags, parent emails, or assessment scores).</li>
 <li>Confirm with Legal Counsel that a vendor&#39;s request for confidentiality cannot override statutory public-district duties or prevent <code>[District name]</code> from consulting counsel, cyber insurance, or law enforcement.</li>
@@ -287,7 +289,7 @@
 </ul>
 <h4 id="expected-actions-3">Expected Actions<a class="heading-anchor" href="#expected-actions-3" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
-<li>Issue a prompt, transparent, counsel-reviewed holding statement to families, staff, and the Board (adapted from <a href="../../templates/comms-templates.html">templates/comms-templates.md</a>) confirming that: (1) <code>[District name]</code> uses <code>[Vendor X]</code>, (2) the vendor notified the district of a security incident inside the vendor&#39;s environment, (3) <code>[District name]</code>&#39;s own internal network was <strong>not</strong> breached (if verified by IT), (4) the district has paused data syncing and is pressing the vendor for confirmed details, and (5) affected families will be notified directly as soon as verified facts are established.</li>
+<li>Issue a prompt, transparent, counsel-reviewed holding statement to families, staff, and the Board (adapted from <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and aligned to <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">NIST SP 800-61 Rev. 3<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> <code>RS.CO</code> and <a href="https://www.schoolsafety.gov/cybersecurity" rel="noopener">SchoolSafety.gov Cybersecurity<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) confirming that: (1) <code>[District name]</code> uses <code>[Vendor X]</code>, (2) the vendor notified the district of a security incident inside the vendor&#39;s environment, (3) <code>[District name]</code>&#39;s own internal network was <strong>not</strong> breached (if verified by IT), (4) the district has paused data syncing and is pressing the vendor for confirmed details, and (5) affected families will be notified directly as soon as verified facts are established.</li>
 <li>Escalate formally to <strong><code>SEV-1</code></strong> if confirmed student PII exfiltration is verified or high public disruption occurs.</li>
 <li>Provide front-office staff and Board members with unified talking points and a single district inquiry inbox/FAQ page.</li>
 </ul>
@@ -336,7 +338,7 @@
 </ul>
 <h4 id="expected-actions-6">Expected Actions<a class="heading-anchor" href="#expected-actions-6" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
-<li>Communicate approved interim instructional workflows clearly through Principals, reinforce software-approval rules without shaming teachers, and work with Privacy/IT to request deletion of student records from the unapproved app.</li>
+<li>Communicate approved interim instructional workflows clearly through Principals, reinforce software-approval rules without shaming teachers (applying <a href="https://www.ncsc.gov.uk/collection/10-steps" rel="noopener">UK NCSC 10 Steps to Cyber Security<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> guidance to fix workflow friction rather than blame staff), and work with Privacy/IT to request deletion of student records from the unapproved app.</li>
 </ul>
 <hr>
 <h2 id="hotwash-debrief-questions">Hotwash Debrief Questions<a class="heading-anchor" href="#hotwash-debrief-questions" aria-label="Link to section: Hotwash Debrief Questions">#</a></h2>

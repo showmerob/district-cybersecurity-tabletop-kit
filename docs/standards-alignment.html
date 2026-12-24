@@ -56,6 +56,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -111,6 +112,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -174,7 +176,7 @@
 </ul>
 <div class="callout callout-attribution">
 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><div class="callout-body">
-<p><strong>Attribution and accuracy note:</strong> All NIST CSF 2.0 Function and Category identifiers below are verified directly against <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" rel="noopener">NIST CSWP 29<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>. Because the CoSN Cybersecurity Rubric (CR) is aligned to the NIST Cybersecurity Framework, this crosswalk maps each kit component to the verified NIST CSF 2.0 Functions and Categories and to CoSN&#39;s three CCRE readiness roadmap stages rather than duplicating proprietary rubric item numbers.</p>
+<p><strong>Attribution and accuracy note:</strong> All NIST CSF 2.0 Function and Category identifiers below are verified directly against <a href="https://www.nist.gov/cyberframework" rel="noopener">NIST CSWP 29<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>. Because the CoSN Cybersecurity Rubric (CR) is aligned to the NIST Cybersecurity Framework, this crosswalk maps each kit component to the verified NIST CSF 2.0 Functions and Categories and to CoSN&#39;s three CCRE readiness roadmap stages rather than duplicating proprietary rubric item numbers.</p>
 </div>
 </div>
 <blockquote>
@@ -238,12 +240,12 @@
 <tr>
 <td style="text-align:left"><strong>Detection and Analysis</strong></td>
 <td style="text-align:left"><strong>Detect (<code>DE</code>)</strong>, <strong>Identify (<code>ID.IM</code> Improvement)</strong></td>
-<td style="text-align:left"><a href="incident-response-playbook.html">Incident Response Playbook</a>, <a href="../templates/incident-log.csv">Incident Log</a>, Scenarios 01 to 04</td>
+<td style="text-align:left"><a href="incident-response-playbook.html">Incident Response Playbook</a>, <a href="../templates/incident-log.csv">Incident Log</a>, Scenarios 01 to 05</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Containment, Eradication, and Recovery</strong></td>
 <td style="text-align:left"><strong>Respond (<code>RS</code>)</strong>, <strong>Recover (<code>RC</code>)</strong>, <strong>Identify (<code>ID.IM</code> Improvement)</strong></td>
-<td style="text-align:left"><a href="incident-response-playbook.html">Incident Response Playbook</a>, <a href="role-cards.html">Role Cards</a>, <a href="../templates/comms-templates.html">Communications Templates</a>, <a href="../printables/first-hour-incident-response.html">First-Hour One-Pager</a>, Scenarios 01 to 04</td>
+<td style="text-align:left"><a href="incident-response-playbook.html">Incident Response Playbook</a>, <a href="role-cards.html">Role Cards</a>, <a href="../templates/comms-templates.html">Communications Templates</a>, <a href="../printables/first-hour-incident-response.html">First-Hour One-Pager</a>, Scenarios 01 to 05</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Post-Incident Activity</strong></td>
@@ -335,7 +337,15 @@
 <td style="text-align:left">Operationalizes continuous improvement (<code>ID.IM</code>) and workforce readiness (<code>PR.AT</code>)</td>
 <td style="text-align:left">Full tabletop lifecycle: planning, design, development, conduct, hotwash, AAR/IP</td>
 <td style="text-align:left">Stage 2: Strengthen Your Team; Stage 3: Lead with Resilience</td>
-<td style="text-align:left">Aligns with CISA CTEP facilitation methodology (facilitator, note taker, evaluator, blameless hotwash)</td>
+<td style="text-align:left">Aligns with CISA CTEP facilitation methodology (facilitator, note taker, evaluator, blameless hotwash), NIST SP 800-50 Rev. 1 learning cadence, and UK NCSC blameless reporting culture</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><a href="scenarios/facilitator-console.html">60-Minute Tabletop Facilitator Console</a></strong></td>
+<td style="text-align:left"><code>PR.AT</code>, <code>RS.MA</code>, <code>ID.IM</code></td>
+<td style="text-align:left">Supports timed first-hour rehearsal and structured post-exercise observation capture</td>
+<td style="text-align:left">Interactive live timer, timed inject release, and instant AAR note export</td>
+<td style="text-align:left">Stage 2: Strengthen Your Team; Stage 3: Lead with Resilience</td>
+<td style="text-align:left">Operationalizes CISA CTEP timed conduct and NIST SP 800-84 hotwash documentation in a zero-dependency browser tool</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><a href="scenarios/01-phishing-account-takeover.html">Scenario 01: Phishing and Account Takeover</a></strong></td>
@@ -461,7 +471,7 @@
 </table>
 </div>
 <h2 id="verified-nist-csf-2-0-category-reference">Verified NIST CSF 2.0 Category Reference<a class="heading-anchor" href="#verified-nist-csf-2-0-category-reference" aria-label="Link to section: Verified NIST CSF 2.0 Category Reference">#</a></h2>
-<p>For quick reference during exercises and after-action reporting, these are the verified NIST CSF 2.0 Category identifiers from <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" rel="noopener">NIST CSWP 29<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> used across this kit:</p>
+<p>For quick reference during exercises and after-action reporting, these are the verified NIST CSF 2.0 Category identifiers from <a href="https://www.nist.gov/cyberframework" rel="noopener">NIST CSWP 29<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> used across this kit:</p>
 <ul>
 <li><strong>Govern (<code>GV</code>):</strong> <code>GV.OC</code> (Organizational Context), <code>GV.RM</code> (Risk Management Strategy), <code>GV.RR</code> (Roles, Responsibilities, and Authorities), <code>GV.PO</code> (Policy), <code>GV.OV</code> (Oversight), <code>GV.SC</code> (Cybersecurity Supply Chain Risk Management)</li>
 <li><strong>Identify (<code>ID</code>):</strong> <code>ID.AM</code> (Asset Management), <code>ID.RA</code> (Risk Assessment), <code>ID.IM</code> (Improvement)</li>

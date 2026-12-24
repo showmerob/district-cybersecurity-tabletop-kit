@@ -73,7 +73,7 @@ At 6:10 AM, IT confirms approximately 40% of on-premises servers and 120 adminis
 
 #### Expected Actions
 - Superintendent makes a clear go / delay / close decision grounded in physical student safety (confirmed 911 calling, door security, supervision, and transportation).
-- PIO issues a brief, Legal-reviewed holding message via pre-verified backup mass-notification channels (SMS, backup phone tree, external status page, local media alerts) describing a "network outage / technology disruption" without speculating on cause or data impact.
+- PIO issues a brief, Legal-reviewed holding message via pre-verified backup mass-notification channels (SMS, backup phone tree, external status page, local media alerts) describing a "network outage / technology disruption" without speculating on cause or data impact, aligned with [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (`RS.CO`), [CISA Protecting Our Future](https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/protecting-our-future-cybersecurity-k12), and [SchoolSafety.gov Cybersecurity](https://www.schoolsafety.gov/cybersecurity).
 - Legal and Finance call `[Cyber insurer 24/7 hotline]` immediately to open a claim and request panel breach counsel and a panel incident response firm; do not sign non-panel IR contracts without carrier approval.
 - Finance contacts the district's bank/payroll processor to activate emergency payroll continuity (such as prior-period repeat or manual batch procedures).
 - Cybersecurity Lead initiates notification to MS-ISAC and CISA ([cisa.gov/report](https://www.cisa.gov/report)) and prepares an FBI IC3 report ([ic3.gov](https://www.ic3.gov/)) with counsel.
@@ -95,7 +95,7 @@ At 8:00 AM (simulated progression), the forensic review of `READ_TO_RESTORE.txt`
 - **Building Principals:** Teachers are seeing rumors online and parents are calling front offices asking if their children's Social Security numbers or health records were stolen. What talking points do front-office staff need right now?
 
 #### Expected Actions
-- Follow **FBI and CISA guidance**, which strongly discourages paying ransom; never obey a threat actor's demand to avoid law enforcement. Confirm that **no individual** contacts the negotiation portal; any ransom-related decision rests strictly with district executive leadership, legal counsel, cyber insurer, and law enforcement (FBI / local police).
+- Follow **FBI and CISA guidance** ([CISA/MS-ISAC #StopRansomware Ransomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide)), which strongly discourages paying ransom; never obey a threat actor's demand to avoid law enforcement. Confirm that **no individual** contacts the negotiation portal; any ransom-related decision rests strictly with district executive leadership, legal counsel, cyber insurer, and law enforcement (FBI / local police).
 - Preserve the ransom note and begin forensic verification of actual data exfiltration (network egress logs, endpoint telemetry) with the panel IR firm; never take a threat actor's claim at face value, nor dismiss it prematurely.
 - PIO issues a short, accurate media and family update reviewed by Legal and CIO (using [templates/comms-templates.md](../../templates/comms-templates.md)) confirming a cybersecurity incident, noting law enforcement and external specialists are engaged, and committing to direct notification if investigation confirms personal information was affected.
 - Principals receive a one-paragraph front-office script so every building gives families the exact same verified answers and routes media calls to the PIO.
@@ -140,7 +140,7 @@ Simulated Day 4: Clean identity infrastructure, phones, payroll, and the SIS hav
 #### Expected Actions
 - Legal Counsel and breach counsel oversee formal document review, statutory notification timelines under applicable state laws and FERPA, and board executive-session briefings.
 - PIO prepares clear, plain-language family and employee notification letters, FAQ pages, and a dedicated call-center or support desk plan ready for counsel approval.
-- CIO schedules rotating IT shifts to prevent staff burnout, keeps heightened endpoint/network monitoring active for at least 30 to 90 days, and plans the formal post-incident hotwash and After-Action Report.
+- CIO schedules rotating IT shifts to prevent staff burnout, keeps heightened endpoint/network monitoring active for at least 30 to 90 days, and plans a blameless post-incident hotwash and After-Action Report ([NIST SP 800-84](https://csrc.nist.gov/pubs/sp/800/84/final)).
 
 ---
 

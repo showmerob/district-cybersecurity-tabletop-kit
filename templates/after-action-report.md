@@ -2,7 +2,7 @@
 
 Use this template after every tabletop exercise or real-world cybersecurity incident to document verified observations, strengths, gaps, and tracked corrective actions in alignment with **NIST SP 800-84**, **NIST SP 800-61 Rev. 3**, **NIST CSF 2.0 (`ID.IM` Improvement)**, and **CoSN CCRE Cybersecurity Rubric (CR)** evidence requirements.
 
-> **Blameless reporting rule:** Document system, process, playbook, tooling, and communication gaps, never personal blame. Keep real IP addresses, hostnames, credentials, and student or staff PII out of general-circulation copies.
+> **Blameless reporting rule:** Document system, process, playbook, tooling, and communication gaps, never personal blame, following [NIST SP 800-84](https://csrc.nist.gov/pubs/sp/800/84/final) and [UK NCSC Phishing Guidance](https://www.ncsc.gov.uk/guidance/phishing) on psychological safety and learning culture. Keep real IP addresses, hostnames, credentials, and student or staff PII out of general-circulation copies.
 
 ## 1. Exercise or Incident Overview
 

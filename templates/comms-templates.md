@@ -1,6 +1,6 @@
 # Incident Communications Templates
 
-Use these ready-to-adapt holding statements and follow-up updates during tabletop exercises and real-world incidents (`NIST CSF 2.0 RS.CO` and `RC.CO`). Replace every bracketed placeholder like `[District name]` before sending.
+Use these ready-to-adapt holding statements and follow-up updates during tabletop exercises and real-world incidents, grounded in **NIST CSF 2.0 (`RS.CO`, `RC.CO`)**, [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [CISA Protecting Our Future](https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/protecting-our-future-cybersecurity-k12), and [SchoolSafety.gov Cybersecurity](https://www.schoolsafety.gov/cybersecurity). Replace every bracketed placeholder like `[District name]` before sending.
 
 > **Important review rule:** Every external or all-staff communication during a `SEV-1` or `SEV-2` incident must be reviewed for technical accuracy by the **CIO / IT Director**, reviewed for statutory and privilege compliance by **Legal Counsel**, and approved by the **Superintendent** before release. Never speculate on root cause, never promise "no data was accessed" before forensics finish, and do not use the legal term "data breach" until Legal Counsel confirms it.
 

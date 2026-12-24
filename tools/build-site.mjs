@@ -140,8 +140,12 @@ const PRINTABLE_BASE_CSS = `
       .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(11, 31, 58, 0.16); border-radius: 6px; }
     }
     @media print {
-      body { background: #FFFFFF; }
-      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+      body { background: #FFFFFF; color: #0F172A; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; box-shadow: none; }
+      h1, h2, h3, .panel-head { break-after: avoid; page-break-after: avoid; }
+      .panel, .strip, .card-header, .card-footer { break-inside: avoid; page-break-inside: avoid; }
+      table.mini thead { display: table-header-group; }
+      table.mini tr, table.mini td, table.mini th { break-inside: avoid; page-break-inside: avoid; }
     }
     .card-header {
       background: var(--accent, #0B1F3A);
@@ -626,6 +630,7 @@ function buildNavGroups() {
       tone: "accent",
       items: [
         { label: "Scenarios hub", href: "docs/scenarios/index.html" },
+        { label: "Facilitator console (live timer)", href: "docs/scenarios/facilitator-console.html" },
         { label: "Facilitator guide", href: "docs/scenarios/facilitator-guide.html" },
         { label: "01: Phishing & account takeover", href: "docs/scenarios/01-phishing-account-takeover.html" },
         { label: "02: Districtwide ransomware", href: "docs/scenarios/02-districtwide-ransomware.html" },

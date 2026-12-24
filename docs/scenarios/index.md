@@ -4,9 +4,11 @@ This suite provides five ready-to-run **60 to 90 minute** K-12 cybersecurity tab
 
 Each scenario includes CSF 2.0 objectives, a participant roster by role, setup instructions, five core timed injects (`T+0`, `T+15`, `T+30`, `T+45`, `T+60`) plus an optional `T+75` inject for 90-minute sessions, role-specific discussion prompts, expected actions, facilitator notes, and hotwash debrief questions.
 
-## Start with the Facilitator Guide
+## Start with the Facilitator Guide and Interactive Console
 
-Before running your first exercise, read the **[Facilitator Guide](facilitator-guide.md)** and print the **[Facilitator Quick Reference One-Pager](../../printables/facilitator-quick-reference.pdf)**. They cover pre-exercise planning, facilitator/note taker/evaluator roles, no-fault ground rules, pacing, and turning hotwash notes into documented evidence for your **CoSN CCRE Cybersecurity Rubric (CR)** self-assessment.
+Before running your first exercise, read the **[Facilitator Guide](facilitator-guide.md)** and print the **[Facilitator Quick Reference One-Pager](../../printables/facilitator-quick-reference.pdf)**. During the session, launch the zero-dependency **[60-Minute Tabletop Facilitator Console](facilitator-console.html)** to run the live countdown timer, unlock timed injects for any of the five scenarios, and capture after-action notes locally with one-click Print/PDF and Markdown export.
+
+Together, these tools cover pre-exercise planning, facilitator/note taker/evaluator roles, no-fault ground rules, pacing, and turning hotwash notes into documented evidence for your **CoSN CCRE Cybersecurity Rubric (CR)** self-assessment.
 
 ## Scenario Selector
 
@@ -19,6 +21,8 @@ Before running your first exercise, read the **[Facilitator Guide](facilitator-g
 | **05** | **[AI-Accelerated Automated Intrusion (ARTEX-Style Attack)](05-ai-accelerated-intrusion.md)** | Noisy automated reconnaissance by an ARTEX-style agentic framework against internet-facing portals, rapid credential and web application exploitation, and lateral movement with a privileged access attempt within the same morning. | `ID` (`ID.AM`, `ID.IM`), `PR` (`PR.AA`, `PR.PS`), `DE` (`DE.CM`, `DE.AE`), `RS` (`RS.MA`, `RS.AN`, `RS.MI`, `RS.CO`), `RC` (`RC.CO`) | CIO, Cyber Lead, Identity/Systems/Network Admins, Help Desk, PIO, Legal, Superintendent, Hosted Vendors and External Partners |
 
 ## Recommended Annual Cadence (Kit Default, Set Locally)
+
+Research and federal training guidance emphasize that recurring, role-based practice builds durable procedural memory and keeps teams prepared across staff turnover, whereas one-off annual compliance briefings fade quickly ([NIST SP 800-50 Rev. 1](https://csrc.nist.gov/pubs/sp/800/50/r1/final), [NIST SP 800-84](https://csrc.nist.gov/pubs/sp/800/84/final), and [CISA Tabletop Exercise Packages](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages)). Running short, quarterly 60-minute tabletops distributes preparation across the school year without overwhelming leadership calendars.
 
 - **Quarter 1 (Fall, Back-to-School):** Run **Scenario 01 (Phishing and Account Takeover)** with IT, Security, Communications, and Finance to sharpen identity containment and staff alerting early in the school year.
 - **Quarter 2 (Winter, Cabinet Focus):** Run **Scenario 02 (Districtwide Ransomware)** with the Superintendent, Cabinet, Principals, Legal, and Finance to practice school-day continuity, offline operations, and cyber insurer engagement.

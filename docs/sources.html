@@ -56,6 +56,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -111,6 +112,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -163,7 +165,7 @@
   </ul>
 </nav>
         <div class="doc-content">
-<p>Every framework, publication, and public-sector cybersecurity resource cited in the <strong>Cybersecurity Tabletop and Incident Response Kit</strong> is listed below with its verified URL.</p>
+<p>This toolkit is a practical compilation of existing cybersecurity research, federal standards, and K-12 practitioner guidance, translated into repeatable school workflows. Every framework, publication, and public-sector cybersecurity resource cited in the <strong>Cybersecurity Tabletop and Incident Response Kit</strong> is listed below with its verified URL.</p>
 <p>Where this kit recommends a local operational setting not mandated by law or a standard (such as SEV-1 to SEV-4 escalation cadences or default briefing intervals), it is explicitly labeled <strong>Kit default (set locally)</strong>.</p>
 <div class="callout callout-attribution">
 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><div class="callout-body">
@@ -185,20 +187,32 @@
 <tr>
 <td style="text-align:left"><strong>NIST Cybersecurity Framework (CSF) 2.0</strong></td>
 <td style="text-align:left">NIST CSWP 29 (February 2024)</td>
-<td style="text-align:left"><a href="https://www.nist.gov/cyberframework" rel="noopener">NIST CSF Home<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left"><a href="https://www.nist.gov/cyberframework" rel="noopener">NIST CSF Home<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://www.nist.gov/cyberframework" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
 <td style="text-align:left">Six core Functions (<code>GV</code>, <code>ID</code>, <code>PR</code>, <code>DE</code>, <code>RS</code>, <code>RC</code>) and verified Category identifiers used across the standards crosswalk, scenario objectives, readiness checklist, and after-action report.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>NIST SP 800-61 Rev. 3</strong> (<em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile</em>)</td>
 <td style="text-align:left">Final (April 2025; supersedes Rev. 2)</td>
-<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">CSRC Publication Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">CSRC Publication Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
 <td style="text-align:left">Shift from the previous four-phase incident response life cycle to the CSF 2.0 Functions (Table 1), event vs. adverse event vs. incident framing, and cross-functional incident response roles (Section 2.2).</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>NIST SP 800-84</strong> (<em>Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities</em>)</td>
 <td style="text-align:left">Final (2006)</td>
-<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">CSRC Publication Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-84.pdf" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
-<td style="text-align:left">Tabletop exercise lifecycle (design, development, conduct, and evaluation), facilitator/note taker/evaluator roles, hotwash structure, and after-action report and improvement plan methodology.</td>
+<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">CSRC Publication Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> | <a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">Official PDF<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Tabletop exercise lifecycle (design, development, conduct, and evaluation), facilitator/note taker/evaluator roles, blameless hotwash structure, recurring exercise cadence, and after-action report and improvement plan methodology.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>NIST SP 800-63B-4</strong> (<em>Digital Identity Guidelines: Authentication and Authenticator Management</em>)</td>
+<td style="text-align:left">Final (2025)</td>
+<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" rel="noopener">CSRC Publication Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Phishing-resistant authentication, session revocation and reauthentication during credential containment, and strict identity verification before authenticator recovery or MFA resets.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>NIST SP 800-50 Rev. 1</strong> (<em>Building a Cybersecurity and Privacy Learning Program</em>)</td>
+<td style="text-align:left">Final (September 2024)</td>
+<td style="text-align:left"><a href="https://csrc.nist.gov/pubs/sp/800/50/r1/final" rel="noopener">CSRC Publication Page<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Role-based, ongoing security learning and recurring practice cycles that reinforce behavior change and skill retention far better than one-off annual compliance briefings.</td>
 </tr>
 </tbody>
 </table>
@@ -284,6 +298,24 @@
 <td style="text-align:left"><a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
 <td style="text-align:left">Official portal for reporting significant cyber incidents, ransomware, and actively exploited vulnerabilities to CISA.</td>
 </tr>
+<tr>
+<td style="text-align:left"><strong>CISA Multifactor Authentication (More than a Password)</strong></td>
+<td style="text-align:left">CISA</td>
+<td style="text-align:left"><a href="https://www.cisa.gov/MFA" rel="noopener">cisa.gov/MFA<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Guidance on adopting phishing-resistant MFA (FIDO2/WebAuthn) and number matching to defend staff and admin accounts against adversary-in-the-middle phishing and MFA push fatigue.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phishing Guidance: Stopping the Attack Cycle at Phase One</strong></td>
+<td style="text-align:left">CISA, NSA, FBI &amp; MS-ISAC</td>
+<td style="text-align:left"><a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" rel="noopener">CISA Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Joint guidance emphasizing layered technical defenses and rapid, frictionless reporting rather than relying solely on telling staff &quot;not to click.&quot;</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Recognize and Report Phishing</strong></td>
+<td style="text-align:left">CISA (Secure Our World)</td>
+<td style="text-align:left"><a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" rel="noopener">CISA Phishing Reporting Guide<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Practical staff-facing practices for spotting suspicious lures and reporting them rapidly through clear organizational channels.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -337,6 +369,30 @@
 <td style="text-align:left">Federal Bureau of Investigation (FBI)</td>
 <td style="text-align:left"><a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
 <td style="text-align:left">Federal cybercrime reporting portal for ransomware, extortion, business email compromise, account takeovers, and unauthorized network intrusions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud</strong> (PSA241203)</td>
+<td style="text-align:left">FBI IC3 (December 3, 2024)</td>
+<td style="text-align:left"><a href="https://www.ic3.gov/PSA/2024/PSA241203" rel="noopener">FBI IC3 PSA241203<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Warning on AI-generated voice cloning, deepfake audio/video, and business email compromise (BEC), backing mandatory out-of-band callback verification to independently established phone numbers and secondary verification controls before approving wire transfers, payroll changes, or MFA resets.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Phishing Attacks: Defending Your Organisation</strong></td>
+<td style="text-align:left">UK National Cyber Security Centre (NCSC)</td>
+<td style="text-align:left"><a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener">ncsc.gov.uk/guidance/phishing<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Evidence-based guidance on building a blameless reporting culture and psychological safety so staff report mistaken clicks within minutes instead of hiding errors out of fear of punishment.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>10 Steps to Cyber Security</strong></td>
+<td style="text-align:left">UK National Cyber Security Centre (NCSC)</td>
+<td style="text-align:left"><a href="https://www.ncsc.gov.uk/collection/10-steps" rel="noopener">ncsc.gov.uk/collection/10-steps<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Organizational security culture, user engagement, and systems-focused improvement over individual blame.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>SchoolSafety.gov Cybersecurity</strong></td>
+<td style="text-align:left">U.S. Departments of Homeland Security, Education, Justice &amp; Health and Human Services</td>
+<td style="text-align:left"><a href="https://www.schoolsafety.gov/cybersecurity" rel="noopener">schoolsafety.gov/cybersecurity<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></td>
+<td style="text-align:left">Federal K-12 school safety and cybersecurity hub supporting district incident planning, family/staff crisis communication readiness, and school continuity coordination.</td>
 </tr>
 </tbody>
 </table>

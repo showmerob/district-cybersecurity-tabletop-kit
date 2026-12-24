@@ -56,6 +56,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -111,6 +112,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -278,7 +280,7 @@
 <ul class="task-list">
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Verify the alert via a second independent log or console source and document initial indicators of compromise (IOCs).</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Quarantine affected endpoints or network segments (preferring network isolation over power-off to preserve RAM).</span></li>
-<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Disable compromised accounts, revoke all active SSO/OAuth refresh tokens, audit registered MFA devices, and check inbox forwarding/deletion rules.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Disable compromised accounts, revoke all active SSO/OAuth refresh tokens, audit registered MFA devices, and check inbox forwarding/deletion rules (following <a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" rel="noopener">NIST SP 800-63B-4<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> and <a href="https://www.cisa.gov/MFA" rel="noopener">CISA MFA Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Export and snapshot high-churn logs immediately (IdP sign-ins, cloud audit logs, email gateway, EDR, firewall/VPN, DNS) to read-only storage.</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Record every collected forensic artifact with timestamp, collector, hash (where available), and storage location for chain of custody.</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Verify offline, air-gapped, or immutable backups are disconnected from compromised admin accounts.</span></li>
@@ -315,7 +317,7 @@
 <li>Route every internal and external message through CIO (technical accuracy) and Legal Counsel (statutory and privilege review) before sending.</li>
 <li>Maintain pre-tested <strong>backup communication channels</strong> (SMS/text alert tool, external status page, backup phone tree, local news alert portals) that work even if the district website, SIS, or email is down.</li>
 <li>Monitor local social media and news inquiries to catch misinformation early without arguing online.</li>
-<li>Ensure family notifications are plain-language, accessible, and translated into primary district home languages.</li>
+<li>Ensure family notifications are plain-language, accessible, and translated into primary district home languages, aligned with <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">NIST SP 800-61 Rev. 3<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> (<code>RS.CO</code>, <code>RC.CO</code>), <a href="https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/protecting-our-future-cybersecurity-k12" rel="noopener">CISA Protecting Our Future<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, and <a href="https://www.schoolsafety.gov/cybersecurity" rel="noopener">SchoolSafety.gov Cybersecurity<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> guidance on clear school-community communication.</li>
 </ul>
 <h3 id="first-60-minute-checklist-4">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-4" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
 <ul class="task-list">
@@ -370,7 +372,7 @@
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Check campus life-safety essentials immediately: test an outside/911-capable phone line (or confirm cell backup), verify exterior door locks, bell/PA, and nurse/student emergency binders.</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Activate paper attendance, paper visitor sign-in, and offline classroom fallback plans if SIS, Wi-Fi, or instructional portals are unavailable.</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Brief front-office staff with the approved holding script from Communications / PIO and route any news media inquiries directly to PIO.</span></li>
-<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Collect suspicious screenshots or staff reports (for example, phishing messages or ransom screens) without forwarding active malicious links, and report them via <code>[IT help desk / reporting channel]</code>.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Collect suspicious screenshots or staff reports (for example, phishing messages or ransom screens) without forwarding active malicious links, and report them via <code>[IT help desk / reporting channel]</code>. Reinforce a blameless reporting culture so staff flag mistaken clicks immediately rather than hiding them (<a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener">UK NCSC Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" rel="noopener">CISA Recognize and Report Phishing<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Remind staff not to reboot locked/suspicious computers until IT instructs them, and not to share incident details on personal social media.</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Report any campus-specific safety, transportation, or special-education service gaps back to Superintendent / Cabinet.</span></li>
 </ul>
@@ -383,7 +385,7 @@
 <li>Maintain offline access to cyber insurance policy numbers, deductible terms, broker contacts, and carrier 24/7 hotlines.</li>
 <li>Coordinate emergency continuity for transportation routing, student nutrition point-of-sale, HVAC/building automation, and physical facilities.</li>
 <li>Track all incident-related expenses (IR firm, overtime, replacement hardware, notification mailings, credit monitoring) using a dedicated cost code for cyber insurance reimbursement.</li>
-<li>Enforce dual-control and known-number phone verification before approving any payroll direct-deposit or vendor banking change.</li>
+<li>Enforce dual-control approval and mandatory out-of-band phone callback verification to an independently established, pre-verified phone number before approving any payroll direct-deposit, wire, or vendor banking change. Because criminals now combine business email compromise with AI-generated voice cloning (<a href="https://www.ic3.gov/PSA/2024/PSA241203" rel="noopener">FBI IC3 PSA241203<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), never rely solely on caller ID, voice familiarity, or contact numbers embedded in an email request.</li>
 </ul>
 <h3 id="first-60-minute-checklist-7">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-7" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
 <ul class="task-list">

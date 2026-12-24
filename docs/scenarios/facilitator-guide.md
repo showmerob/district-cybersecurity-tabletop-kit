@@ -2,7 +2,9 @@
 
 This guide helps any K-12 technology leader, cybersecurity coordinator, or partner facilitator plan, run, and evaluate a **60 to 90 minute** discussion-based tabletop exercise aligned to **NIST SP 800-84** (*Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities*) and **CISA Tabletop Exercise Packages (CTEP)** practices.
 
-> **Facilitator principle:** A tabletop exercise tests the district's plans, checklists, and handoffs, never the personal competence of the people in the room. Finding a gap in a conference room is a success because you can fix it before a real adversary exploits it.
+> **Facilitator principle:** A tabletop exercise tests the district's plans, checklists, and handoffs, never the personal competence of the people in the room. Finding a gap in a conference room is a success because you can fix it before a real adversary exploits it. Research and public-sector guidance confirm that psychological safety and a blameless reporting culture accelerate incident reporting and candid gap discovery, while punitive approaches push mistakes underground ([UK NCSC Phishing Attacks: Defending Your Organisation](https://www.ncsc.gov.uk/guidance/phishing), [NIST SP 800-84](https://csrc.nist.gov/pubs/sp/800/84/final), and [CISA CTEP](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages)).
+
+> **Interactive Facilitation Tool:** Run any of the five scenarios live using the browser-based **[60-Minute Tabletop Facilitator Console](facilitator-console.html)**, featuring a live countdown timer, automatic and manual inject unlocks, optional milestone chime, and local After-Action Notes with Print/PDF and Markdown export.
 
 ## NIST SP 800-84 Tabletop Lifecycle
 
@@ -57,7 +59,7 @@ Every tabletop runs noticeably smoother when three control roles are clearly sep
 
 Read these six ground rules aloud at the start of every session so participants relax and engage candidly:
 
-1. **No-fault, blameless environment:** We are stress-testing our plans, checklists, and assumptions, not evaluating individual job performance. Honest admission of *"I do not know who has that password"* is far more valuable than guessing.
+1. **No-fault, blameless environment:** We are stress-testing our plans, checklists, and assumptions, not evaluating individual job performance. Honest admission of *"I do not know who has that password"* is far more valuable than guessing. Blameless exercises and debriefs align with [NIST SP 800-84](https://csrc.nist.gov/pubs/sp/800/84/final), [CISA CTEP](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages), and [UK NCSC 10 Steps to Cyber Security](https://www.ncsc.gov.uk/collection/10-steps) guidance on building organizational security culture.
 2. **Play the district we have today:** Base every answer on the people, tools, contracts, and printed rosters `[District name]` actually possesses right now, not tools budgeted for next year.
 3. **Accept the scenario injects as given:** Do not spend time arguing that an email filter or firewall would have blocked the attack. Note the existing control as a strength, accept the inject as the starting premise, and practice what happens when a control fails.
 4. **Stay in your lane and speak up across lanes:** Respond from your real role, and explicitly name what information or approval you need from another role.
@@ -99,12 +101,13 @@ Close by thanking participants for candid engagement and announcing the target d
 Following NIST SP 800-84, a tabletop only creates lasting resilience when findings are documented and tracked to closure:
 
 1. **Draft the AAR within 10 business days** using [templates/after-action-report.md](../../templates/after-action-report.md). Combine the Scribe's [templates/incident-log.csv](../../templates/incident-log.csv), the Evaluator's [templates/tabletop-readiness-checklist.csv](../../templates/tabletop-readiness-checklist.csv), and the hotwash whiteboard.
-2. **Keep the AAR blameless and action-oriented:** Frame gaps around plans, processes, training, and tooling, never around individuals. Every corrective action must name a **CSF 2.0 Category**, an **owner role**, a **priority**, and a **target date**.
-3. **Track closure at 30, 60, and 90 days:** Review open improvement plan items during monthly technology or cabinet meetings until verified complete.
+2. **Keep the AAR blameless and action-oriented:** Frame gaps around plans, processes, training, and tooling, never around individuals ([NIST SP 800-84](https://csrc.nist.gov/pubs/sp/800/84/final), [UK NCSC Phishing Guidance](https://www.ncsc.gov.uk/guidance/phishing)). Every corrective action must name a **CSF 2.0 Category**, an **owner role**, a **priority**, and a **target date**.
+3. **Track closure at 30, 60, and 90 days and sustain a recurring drill cadence:** Review open improvement plan items during monthly technology or cabinet meetings until verified complete, and schedule recurring role-based drills across the school year to sustain skill retention ([NIST SP 800-50 Rev. 1](https://csrc.nist.gov/pubs/sp/800/50/r1/final)).
 4. **File as evidence for CoSN CCRE:** Store the dated sign-in sheet, completed AAR/IP, and updated playbook or contact roster in your district readiness folder so your team has verifiable evidence when updating ratings in the **CoSN Cybersecurity Rubric (CR) for Education** (see [Standards Alignment](../standards-alignment.md)).
 
 ## Related Resources
 
+- [60-Minute Tabletop Facilitator Console (Interactive Web Tool)](facilitator-console.html)
 - [Facilitator Quick Reference One-Pager (Printable HTML)](../../printables/facilitator-quick-reference.html) | [PDF](../../printables/facilitator-quick-reference.pdf)
 - [Tabletop Scenarios Hub](index.md)
 - [Incident Response Playbook](../incident-response-playbook.md)

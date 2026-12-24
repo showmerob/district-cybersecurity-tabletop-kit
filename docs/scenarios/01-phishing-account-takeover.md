@@ -51,7 +51,8 @@ It is Tuesday at 8:15 AM during a regular school day. Three teachers at `[High S
 
 #### Expected Actions
 - Verify the phishing URL and sender headers across email gateway logs; count how many district users received or clicked the link.
-- Immediately disable or reset the confirmed compromised teacher account, **revoke all active SSO/OAuth sessions and refresh tokens**, and audit registered MFA devices (checking whether the attacker registered a new MFA factor).
+- Immediately disable or reset the confirmed compromised teacher account, **revoke all active SSO/OAuth sessions and refresh tokens** (per [NIST SP 800-63B-4](https://csrc.nist.gov/pubs/sp/800/63/b/4/final) and [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final)), and audit registered MFA devices (checking whether the attacker registered a new MFA factor).
+- Thank the reporting teachers promptly and avoid blame so staff continue reporting mistaken clicks within minutes instead of hiding them ([UK NCSC Phishing Guidance](https://www.ncsc.gov.uk/guidance/phishing), [CISA Phishing Guidance](https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one)).
 - Block the lookalike domain and sender infrastructure at email and web/DNS filters.
 - Open [templates/incident-log.csv](../../templates/incident-log.csv) at `SEV-3` or `SEV-2` (pending scope check) and preserve a copy of the original phishing email with full headers.
 
@@ -141,8 +142,8 @@ It is now 9:15 AM (simulated afternoon progression: 4 hours later). All confirme
 
 #### Expected Actions
 - Complete an eradication verification sweep: verify zero remaining suspicious inbox forwarding/deletion rules, zero unauthorized OAuth grants, zero rogue MFA devices, and clean sign-in logs across all privileged accounts.
-- Implement immediate protective tightening (for example, restrict user consent for third-party OAuth apps, require phishing-resistant MFA or number-matching MFA for admins and payroll staff, block external auto-forwarding by default).
-- Send a calm all-staff update confirming systems are safe, reminding staff how to spot spoofed cloud-drive shares, and avoiding blame.
+- Implement immediate protective tightening (for example, restrict user consent for third-party OAuth apps, require phishing-resistant MFA such as FIDO2/WebAuthn or number-matching MFA as an interim step for admins and payroll staff per [CISA MFA Guidance](https://www.cisa.gov/MFA) and [K12 SIX Essentials](https://www.k12six.org/essentials-series), and block external auto-forwarding by default).
+- Send a calm all-staff update confirming systems are safe, reminding staff how to spot and report spoofed cloud-drive shares ([CISA Recognize and Report Phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing)), and explicitly avoiding blame so reporting speed improves ([UK NCSC Phishing Guidance](https://www.ncsc.gov.uk/guidance/phishing)).
 - Report indicators and incident summary to MS-ISAC, CISA ([cisa.gov/report](https://www.cisa.gov/report)), and FBI IC3 ([ic3.gov](https://www.ic3.gov/)) as guided by counsel.
 
 ---
@@ -157,7 +158,7 @@ Two days later, an attacker using reply-chain context harvested from one of the 
 - **Cybersecurity Lead & Legal:** How do you alert key district vendors that prior email threads may be abused for business email compromise (BEC)?
 
 #### Expected Actions
-- Confirm strict dual-control and known-number phone callback verification for all vendor ACH/wire changes and employee direct-deposit updates.
+- Confirm strict dual-control and independently established, known-number phone callback verification for all vendor ACH/wire changes and employee direct-deposit updates, guarding against AI voice cloning and BEC reply-chain impersonation ([FBI IC3 PSA241203](https://www.ic3.gov/PSA/2024/PSA241203)).
 - Send a brief, counsel-approved advisory to key district vendors warning them to verify any banking or invoice changes by phone.
 
 ---

@@ -75,8 +75,8 @@ At 7:55 AM, the identity provider shows thousands of failed sign-in attempts aga
 
 #### Expected Actions
 - Escalate to `SEV-2` (High) because successful sign-ins to accounts without MFA are confirmed.
-- Disable or reset compromised and shared accounts, revoke active sessions and tokens, and require MFA re-registration through a verified out-of-band process.
-- Direct the Help Desk to verify identity before any password reset or MFA change, and to flag unusual reset requests to the Cybersecurity Lead.
+- Disable or reset compromised and shared accounts, revoke active sessions and tokens (per [NIST SP 800-63B-4](https://csrc.nist.gov/pubs/sp/800/63/b/4/final)), and require MFA re-registration through a verified out-of-band process.
+- Direct the Help Desk to verify caller identity out of band using a pre-established directory number or secondary verification check before any password reset or MFA change, guarding against AI voice cloning and urgent impersonation calls ([FBI IC3 PSA241203](https://www.ic3.gov/PSA/2024/PSA241203), [NIST SP 800-63B-4](https://csrc.nist.gov/pubs/sp/800/63/b/4/final)), and to flag unusual reset requests to the Cybersecurity Lead.
 - Contact the registration vendor for logs, ask what records were accessed, and request rate limiting or temporary protective measures on login and lookup functions.
 
 #### Facilitator Notes
@@ -141,11 +141,11 @@ Simulated Day 2: The IR firm confirms the compromised accounts and removes an un
 - **Communications / PIO & Legal:** What follow-up update closes the loop with staff and families, and what notification review remains for affected records?
 
 #### Expected Actions
-- Enforce MFA for staff, remote access, and administrative accounts, and eliminate shared accounts where possible (`PR.AA`).
+- Enforce phishing-resistant MFA (such as FIDO2/WebAuthn, or number matching as an interim step, per [CISA MFA Guidance](https://www.cisa.gov/MFA) and [K12 SIX Essentials](https://www.k12six.org/essentials-series)) for staff, remote access, and administrative accounts, and eliminate shared accounts where possible (`PR.AA`).
 - Maintain an inventory of internet-facing portals, retire forgotten services, and restrict administrative interfaces (`ID.AM`, `PR.PS`).
 - Tune logging and alerting for high-velocity automated patterns such as bursts of varied requests, rapid retries, and spikes in failed sign-ins, with after-hours escalation (`DE.CM`, `DE.AE`).
 - Document pre-authorized containment actions and decision authority for the first 15 to 60 minutes (`RS.MA`).
-- Publish the After-Action Report and Improvement Plan within 10 business days and file it as CoSN CCRE Cybersecurity Rubric evidence.
+- Publish the After-Action Report and Improvement Plan within 10 business days, file it as CoSN CCRE Cybersecurity Rubric evidence, and schedule recurring timed refresher drills to sustain first-hour response speed ([NIST SP 800-84](https://csrc.nist.gov/pubs/sp/800/84/final), [NIST SP 800-50 Rev. 1](https://csrc.nist.gov/pubs/sp/800/50/r1/final)).
 
 ---
 

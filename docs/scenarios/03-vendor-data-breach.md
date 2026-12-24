@@ -50,7 +50,7 @@ It is Thursday at 10:00 AM. The CIO / IT Director and Data Privacy Officer recei
 - **Finance / Operations (Procurement):** Do you know whether any individual schools or teachers also purchased separate add-ons or uploaded data to `[Vendor X]` outside central IT?
 
 #### Expected Actions
-- Authenticate the vendor notice via a known-good phone number or official vendor account contact before opening links.
+- Authenticate the vendor notice via an independently established, known-good phone number or official vendor account contact before opening links, countering phishing or BEC impersonation ([CISA Recognize and Report Phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing), [FBI IC3 PSA241203](https://www.ic3.gov/PSA/2024/PSA241203)).
 - Declare **`SEV-2` (High)** (monitoring for escalation to **`SEV-1`** once student PII scope is confirmed), open [templates/incident-log.csv](../../templates/incident-log.csv), and brief Superintendent and Legal.
 - Pull the executed contract, Data Privacy Agreement (DPA), and data-sharing inventory to check exactly what data fields are synced (for example, student IDs, names, dates of birth, grade levels, demographic/IEP flags, parent emails, or assessment scores).
 - Confirm with Legal Counsel that a vendor's request for confidentiality cannot override statutory public-district duties or prevent `[District name]` from consulting counsel, cyber insurance, or law enforcement.
@@ -94,7 +94,7 @@ At 1:00 PM (simulated progression), a national technology news outlet publishes 
 - **Building Principals:** What short script do school secretaries and teachers need so they respond consistently without guessing?
 
 #### Expected Actions
-- Issue a prompt, transparent, counsel-reviewed holding statement to families, staff, and the Board (adapted from [templates/comms-templates.md](../../templates/comms-templates.md)) confirming that: (1) `[District name]` uses `[Vendor X]`, (2) the vendor notified the district of a security incident inside the vendor's environment, (3) `[District name]`'s own internal network was **not** breached (if verified by IT), (4) the district has paused data syncing and is pressing the vendor for confirmed details, and (5) affected families will be notified directly as soon as verified facts are established.
+- Issue a prompt, transparent, counsel-reviewed holding statement to families, staff, and the Board (adapted from [templates/comms-templates.md](../../templates/comms-templates.md) and aligned to [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) `RS.CO` and [SchoolSafety.gov Cybersecurity](https://www.schoolsafety.gov/cybersecurity)) confirming that: (1) `[District name]` uses `[Vendor X]`, (2) the vendor notified the district of a security incident inside the vendor's environment, (3) `[District name]`'s own internal network was **not** breached (if verified by IT), (4) the district has paused data syncing and is pressing the vendor for confirmed details, and (5) affected families will be notified directly as soon as verified facts are established.
 - Escalate formally to **`SEV-1`** if confirmed student PII exfiltration is verified or high public disruption occurs.
 - Provide front-office staff and Board members with unified talking points and a single district inquiry inbox/FAQ page.
 
@@ -151,7 +151,7 @@ While `[Vendor X]` is paused, IT discovers that a group of teachers uploaded cla
 - **Legal / Data Privacy Officer:** What steps are required to remove student records from an unapproved free service?
 
 #### Expected Actions
-- Communicate approved interim instructional workflows clearly through Principals, reinforce software-approval rules without shaming teachers, and work with Privacy/IT to request deletion of student records from the unapproved app.
+- Communicate approved interim instructional workflows clearly through Principals, reinforce software-approval rules without shaming teachers (applying [UK NCSC 10 Steps to Cyber Security](https://www.ncsc.gov.uk/collection/10-steps) guidance to fix workflow friction rather than blame staff), and work with Privacy/IT to request deletion of student records from the unapproved app.
 
 ---
 

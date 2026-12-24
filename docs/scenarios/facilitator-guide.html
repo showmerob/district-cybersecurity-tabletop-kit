@@ -56,6 +56,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="facilitator-guide.html" aria-current="page">Facilitator guide</a></li>
 <li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -111,6 +112,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="facilitator-guide.html" aria-current="page">Facilitator guide</a></li>
 <li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
@@ -179,9 +181,12 @@
 <p>This guide helps any K-12 technology leader, cybersecurity coordinator, or partner facilitator plan, run, and evaluate a <strong>60 to 90 minute</strong> discussion-based tabletop exercise aligned to <strong>NIST SP 800-84</strong> (<em>Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities</em>) and <strong>CISA Tabletop Exercise Packages (CTEP)</strong> practices.</p>
 <div class="callout callout-note">
 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
-<p><strong>Facilitator principle:</strong> A tabletop exercise tests the district&#39;s plans, checklists, and handoffs, never the personal competence of the people in the room. Finding a gap in a conference room is a success because you can fix it before a real adversary exploits it.</p>
+<p><strong>Facilitator principle:</strong> A tabletop exercise tests the district&#39;s plans, checklists, and handoffs, never the personal competence of the people in the room. Finding a gap in a conference room is a success because you can fix it before a real adversary exploits it. Research and public-sector guidance confirm that psychological safety and a blameless reporting culture accelerate incident reporting and candid gap discovery, while punitive approaches push mistakes underground (<a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener">UK NCSC Phishing Attacks: Defending Your Organisation<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, <a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">NIST SP 800-84<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, and <a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages" rel="noopener">CISA CTEP<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</p>
 </div>
 </div>
+<blockquote>
+<p><strong>Interactive Facilitation Tool:</strong> Run any of the five scenarios live using the browser-based <strong><a href="facilitator-console.html">60-Minute Tabletop Facilitator Console</a></strong>, featuring a live countdown timer, automatic and manual inject unlocks, optional milestone chime, and local After-Action Notes with Print/PDF and Markdown export.</p>
+</blockquote>
 <h2 id="nist-sp-800-84-tabletop-lifecycle">NIST SP 800-84 Tabletop Lifecycle<a class="heading-anchor" href="#nist-sp-800-84-tabletop-lifecycle" aria-label="Link to section: NIST SP 800-84 Tabletop Lifecycle">#</a></h2>
 <p>NIST SP 800-84 organizes exercises into four connected phases: <strong>Design</strong>, <strong>Development</strong>, <strong>Conduct</strong>, and <strong>Evaluation</strong>. This kit supplies the core scenarios and templates so a district can move from planning to a documented improvement plan in three to four weeks.</p>
 <figure class="diagram">
@@ -255,7 +260,7 @@
 <h2 id="ground-rules-and-no-fault-environment">Ground Rules and No-Fault Environment<a class="heading-anchor" href="#ground-rules-and-no-fault-environment" aria-label="Link to section: Ground Rules and No-Fault Environment">#</a></h2>
 <p>Read these six ground rules aloud at the start of every session so participants relax and engage candidly:</p>
 <ol>
-<li><strong>No-fault, blameless environment:</strong> We are stress-testing our plans, checklists, and assumptions, not evaluating individual job performance. Honest admission of <em>&quot;I do not know who has that password&quot;</em> is far more valuable than guessing.</li>
+<li><strong>No-fault, blameless environment:</strong> We are stress-testing our plans, checklists, and assumptions, not evaluating individual job performance. Honest admission of <em>&quot;I do not know who has that password&quot;</em> is far more valuable than guessing. Blameless exercises and debriefs align with <a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">NIST SP 800-84<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, <a href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages" rel="noopener">CISA CTEP<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, and <a href="https://www.ncsc.gov.uk/collection/10-steps" rel="noopener">UK NCSC 10 Steps to Cyber Security<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> guidance on building organizational security culture.</li>
 <li><strong>Play the district we have today:</strong> Base every answer on the people, tools, contracts, and printed rosters <code>[District name]</code> actually possesses right now, not tools budgeted for next year.</li>
 <li><strong>Accept the scenario injects as given:</strong> Do not spend time arguing that an email filter or firewall would have blocked the attack. Note the existing control as a strength, accept the inject as the starting premise, and practice what happens when a control fails.</li>
 <li><strong>Stay in your lane and speak up across lanes:</strong> Respond from your real role, and explicitly name what information or approval you need from another role.</li>
@@ -344,12 +349,13 @@
 <p>Following NIST SP 800-84, a tabletop only creates lasting resilience when findings are documented and tracked to closure:</p>
 <ol>
 <li><strong>Draft the AAR within 10 business days</strong> using <a href="../../templates/after-action-report.html">templates/after-action-report.md</a>. Combine the Scribe&#39;s <a href="../../templates/incident-log.csv">templates/incident-log.csv</a>, the Evaluator&#39;s <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a>, and the hotwash whiteboard.</li>
-<li><strong>Keep the AAR blameless and action-oriented:</strong> Frame gaps around plans, processes, training, and tooling, never around individuals. Every corrective action must name a <strong>CSF 2.0 Category</strong>, an <strong>owner role</strong>, a <strong>priority</strong>, and a <strong>target date</strong>.</li>
-<li><strong>Track closure at 30, 60, and 90 days:</strong> Review open improvement plan items during monthly technology or cabinet meetings until verified complete.</li>
+<li><strong>Keep the AAR blameless and action-oriented:</strong> Frame gaps around plans, processes, training, and tooling, never around individuals (<a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">NIST SP 800-84<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, <a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener">UK NCSC Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>). Every corrective action must name a <strong>CSF 2.0 Category</strong>, an <strong>owner role</strong>, a <strong>priority</strong>, and a <strong>target date</strong>.</li>
+<li><strong>Track closure at 30, 60, and 90 days and sustain a recurring drill cadence:</strong> Review open improvement plan items during monthly technology or cabinet meetings until verified complete, and schedule recurring role-based drills across the school year to sustain skill retention (<a href="https://csrc.nist.gov/pubs/sp/800/50/r1/final" rel="noopener">NIST SP 800-50 Rev. 1<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
 <li><strong>File as evidence for CoSN CCRE:</strong> Store the dated sign-in sheet, completed AAR/IP, and updated playbook or contact roster in your district readiness folder so your team has verifiable evidence when updating ratings in the <strong>CoSN Cybersecurity Rubric (CR) for Education</strong> (see <a href="../standards-alignment.html">Standards Alignment</a>).</li>
 </ol>
 <h2 id="related-resources">Related Resources<a class="heading-anchor" href="#related-resources" aria-label="Link to section: Related Resources">#</a></h2>
 <ul>
+<li><a href="facilitator-console.html">60-Minute Tabletop Facilitator Console (Interactive Web Tool)</a></li>
 <li><a href="../../printables/facilitator-quick-reference.html">Facilitator Quick Reference One-Pager (Printable HTML)</a> | <a href="../../printables/facilitator-quick-reference.pdf">PDF</a></li>
 <li><a href="index.html">Tabletop Scenarios Hub</a></li>
 <li><a href="../incident-response-playbook.html">Incident Response Playbook</a></li>

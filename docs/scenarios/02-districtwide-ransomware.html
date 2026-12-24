@@ -56,6 +56,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="02-districtwide-ransomware.html" aria-current="page">02: Districtwide ransomware</a></li>
@@ -111,6 +112,7 @@
 <h2 class="nav-group-title">Tabletop exercises</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="facilitator-console.html">Facilitator console (live timer)</a></li>
 <li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
 <li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
 <li><a class="nav-link" href="02-districtwide-ransomware.html" aria-current="page">02: Districtwide ransomware</a></li>
@@ -273,7 +275,7 @@
 <h4 id="expected-actions-2">Expected Actions<a class="heading-anchor" href="#expected-actions-2" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Superintendent makes a clear go / delay / close decision grounded in physical student safety (confirmed 911 calling, door security, supervision, and transportation).</li>
-<li>PIO issues a brief, Legal-reviewed holding message via pre-verified backup mass-notification channels (SMS, backup phone tree, external status page, local media alerts) describing a &quot;network outage / technology disruption&quot; without speculating on cause or data impact.</li>
+<li>PIO issues a brief, Legal-reviewed holding message via pre-verified backup mass-notification channels (SMS, backup phone tree, external status page, local media alerts) describing a &quot;network outage / technology disruption&quot; without speculating on cause or data impact, aligned with <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">NIST SP 800-61 Rev. 3<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> (<code>RS.CO</code>), <a href="https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/protecting-our-future-cybersecurity-k12" rel="noopener">CISA Protecting Our Future<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, and <a href="https://www.schoolsafety.gov/cybersecurity" rel="noopener">SchoolSafety.gov Cybersecurity<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>.</li>
 <li>Legal and Finance call <code>[Cyber insurer 24/7 hotline]</code> immediately to open a claim and request panel breach counsel and a panel incident response firm; do not sign non-panel IR contracts without carrier approval.</li>
 <li>Finance contacts the district&#39;s bank/payroll processor to activate emergency payroll continuity (such as prior-period repeat or manual batch procedures).</li>
 <li>Cybersecurity Lead initiates notification to MS-ISAC and CISA (<a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) and prepares an FBI IC3 report (<a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) with counsel.</li>
@@ -292,7 +294,7 @@
 </ul>
 <h4 id="expected-actions-3">Expected Actions<a class="heading-anchor" href="#expected-actions-3" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
-<li>Follow <strong>FBI and CISA guidance</strong>, which strongly discourages paying ransom; never obey a threat actor&#39;s demand to avoid law enforcement. Confirm that <strong>no individual</strong> contacts the negotiation portal; any ransom-related decision rests strictly with district executive leadership, legal counsel, cyber insurer, and law enforcement (FBI / local police).</li>
+<li>Follow <strong>FBI and CISA guidance</strong> (<a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener">CISA/MS-ISAC #StopRansomware Ransomware Guide<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), which strongly discourages paying ransom; never obey a threat actor&#39;s demand to avoid law enforcement. Confirm that <strong>no individual</strong> contacts the negotiation portal; any ransom-related decision rests strictly with district executive leadership, legal counsel, cyber insurer, and law enforcement (FBI / local police).</li>
 <li>Preserve the ransom note and begin forensic verification of actual data exfiltration (network egress logs, endpoint telemetry) with the panel IR firm; never take a threat actor&#39;s claim at face value, nor dismiss it prematurely.</li>
 <li>PIO issues a short, accurate media and family update reviewed by Legal and CIO (using <a href="../../templates/comms-templates.html">templates/comms-templates.md</a>) confirming a cybersecurity incident, noting law enforcement and external specialists are engaged, and committing to direct notification if investigation confirms personal information was affected.</li>
 <li>Principals receive a one-paragraph front-office script so every building gives families the exact same verified answers and routes media calls to the PIO.</li>
@@ -331,7 +333,7 @@
 <ul>
 <li>Legal Counsel and breach counsel oversee formal document review, statutory notification timelines under applicable state laws and FERPA, and board executive-session briefings.</li>
 <li>PIO prepares clear, plain-language family and employee notification letters, FAQ pages, and a dedicated call-center or support desk plan ready for counsel approval.</li>
-<li>CIO schedules rotating IT shifts to prevent staff burnout, keeps heightened endpoint/network monitoring active for at least 30 to 90 days, and plans the formal post-incident hotwash and After-Action Report.</li>
+<li>CIO schedules rotating IT shifts to prevent staff burnout, keeps heightened endpoint/network monitoring active for at least 30 to 90 days, and plans a blameless post-incident hotwash and After-Action Report (<a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">NIST SP 800-84<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
 </ul>
 <hr>
 <h3 id="optional-inject-6-t-75-for-90-minute-sessions-public-board-meeting-and-funding-ask">Optional Inject 6 (<code>T+75</code>, for 90-Minute Sessions): Public Board Meeting and Funding Ask<a class="heading-anchor" href="#optional-inject-6-t-75-for-90-minute-sessions-public-board-meeting-and-funding-ask" aria-label="Link to section: Optional Inject 6 (T+75, for 90-Minute Sessions): Public Board Meeting and Funding Ask">#</a></h3>

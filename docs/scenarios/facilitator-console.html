@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>60-Minute Tabletop Facilitator Console | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Interactive, zero-dependency 60-Minute Tabletop Facilitator Console for all five K-12 cybersecurity tabletop scenarios with live timer, timed inject unlocks, milestone chime, and local after-action notes with Print/PDF and Markdown export.">
+  <link rel="icon" href="../../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/facilitator-console.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../../index.html">
+        <img class="site-brand-icon" src="../../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="index.html">Scenarios</a>
+        <a class="header-link" href="../role-cards.html">Role Cards</a>
+        <a class="header-link" href="../standards-alignment.html">Standards</a>
+        <a class="header-link" href="../using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+          <div class="nav-group nav-group--primary">
+            <h2 class="nav-group-title">Start here</h2>
+            <ul class="nav-list">
+              <li><a class="nav-link" href="../../index.html">Home</a></li>
+              <li><a class="nav-link" href="../../README.html">About this kit</a></li>
+              <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+              <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+              <li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+              <li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+            </ul>
+          </div>
+          <div class="nav-group nav-group--alert">
+            <h2 class="nav-group-title">Incident response</h2>
+            <ul class="nav-list">
+              <li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+              <li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+              <li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+            </ul>
+          </div>
+          <div class="nav-group nav-group--accent">
+            <h2 class="nav-group-title">Tabletop exercises</h2>
+            <ul class="nav-list">
+              <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+              <li><a class="nav-link" href="facilitator-console.html" aria-current="page">Facilitator console (live timer)</a></li>
+              <li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
+              <li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+              <li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+              <li><a class="nav-link" href="03-vendor-data-breach.html">03: Vendor data breach</a></li>
+              <li><a class="nav-link" href="04-public-server-zero-day.html">04: Public server zero-day</a></li>
+              <li><a class="nav-link" href="05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
+            </ul>
+          </div>
+          <div class="nav-group nav-group--secondary">
+            <h2 class="nav-group-title">Templates &amp; sources</h2>
+            <ul class="nav-list">
+              <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+              <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+              <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+            </ul>
+          </div>
+          <div class="nav-group nav-group--neutral">
+            <h2 class="nav-group-title">Project</h2>
+            <ul class="nav-list">
+              <li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+              <li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+              <li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+        <div class="nav-group nav-group--primary">
+          <h2 class="nav-group-title">Start here</h2>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../../index.html">Home</a></li>
+            <li><a class="nav-link" href="../../README.html">About this kit</a></li>
+            <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
+            <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
+            <li><a class="nav-link" href="../../CUSTOMIZE.html">Customize this kit</a></li>
+            <li><a class="nav-link" href="../using-with-ai-tools.html">Use with AI assistants</a></li>
+          </ul>
+        </div>
+        <div class="nav-group nav-group--alert">
+          <h2 class="nav-group-title">Incident response</h2>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../incident-response-playbook.html">Incident response playbook</a></li>
+            <li><a class="nav-link" href="../role-cards.html">Role cards</a></li>
+            <li><a class="nav-link" href="../multi-agency-coordination.html">Multi-agency coordination</a></li>
+          </ul>
+        </div>
+        <div class="nav-group nav-group--accent">
+          <h2 class="nav-group-title">Tabletop exercises</h2>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Scenarios hub</a></li>
+            <li><a class="nav-link" href="facilitator-console.html" aria-current="page">Facilitator console (live timer)</a></li>
+            <li><a class="nav-link" href="facilitator-guide.html">Facilitator guide</a></li>
+            <li><a class="nav-link" href="01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+            <li><a class="nav-link" href="02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+            <li><a class="nav-link" href="03-vendor-data-breach.html">03: Vendor data breach</a></li>
+            <li><a class="nav-link" href="04-public-server-zero-day.html">04: Public server zero-day</a></li>
+            <li><a class="nav-link" href="05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
+          </ul>
+        </div>
+        <div class="nav-group nav-group--secondary">
+          <h2 class="nav-group-title">Templates &amp; sources</h2>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+            <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+            <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
+          </ul>
+        </div>
+        <div class="nav-group nav-group--neutral">
+          <h2 class="nav-group-title">Project</h2>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="../../CONTRIBUTING.html">Contributing</a></li>
+            <li><a class="nav-link" href="../../CHANGELOG.html">Changelog</a></li>
+            <li><a class="nav-link" href="../../LICENSE-CONTENT.html">Content license</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="index.html">Tabletop exercises</a></li>
+            <li aria-current="page"><span>60-Minute Tabletop Facilitator Console</span></li>
+          </ol>
+        </nav>
+
+        <div class="page-header no-print">
+          <div class="journey-header">
+            <div class="journey-meta">
+              <span class="step-pill step-pill--accent">Interactive SP 800-84 Exercise Console</span>
+              <span class="journey-step-label">CSF 2.0: PR.AT, RS.MA, ID.IM</span>
+            </div>
+            <div class="journey-bar journey-bar--accent" role="img" aria-label="Interactive Tabletop Facilitator Console covering Protect, Detect, Respond, Recover, and Identify Improvement">
+              <span class="journey-seg" title="Govern (GV)"></span>
+              <span class="journey-seg is-current" title="Identify (ID)"></span>
+              <span class="journey-seg is-current" title="Protect (PR)"></span>
+              <span class="journey-seg is-current" title="Detect (DE)"></span>
+              <span class="journey-seg is-current" title="Respond (RS)"></span>
+              <span class="journey-seg is-current" title="Recover (RC)"></span>
+            </div>
+          </div>
+          <h1 class="page-title">60-Minute Tabletop Facilitator Console</h1>
+        </div>
+
+        <!-- ARIA Live Regions for Milestone & Unlock Announcements -->
+        <div id="console-live-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        <div id="console-live-assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+        <!-- Print-Only Structured After-Action Report Header -->
+        <section id="print-aar-header" class="print-only-aar" aria-label="After-Action Report Header"></section>
+
+        <p class="console-intro">
+          Run any of the kit's five K-12 tabletop scenarios with a live 60-minute countdown clock, timed inject unlocks, role prompts, and browser-saved After-Action Notes. Everything runs locally in your browser with zero external requests or dependencies.
+        </p>
+
+        <!-- Scenario Selector & Metadata -->
+        <section class="console-toolbar" aria-label="Scenario selection">
+          <div class="console-selector-group">
+            <label class="console-label" for="scenario-select">Select Tabletop Scenario</label>
+            <select id="scenario-select" class="console-select">
+              <option value="01">Scenario 01: Phishing and Account Takeover</option>
+              <option value="02">Scenario 02: Districtwide Ransomware</option>
+              <option value="03">Scenario 03: Vendor Data Breach</option>
+              <option value="04">Scenario 04: Public Server Zero-Day</option>
+              <option value="05">Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style)</option>
+            </select>
+          </div>
+          <div>
+            <p id="scenario-summary" class="scenario-summary-text"></p>
+          </div>
+          <div class="scenario-meta-strip">
+            <span><strong>Key Roles:</strong> <span id="scenario-audience"></span></span>
+          </div>
+          <div class="scenario-meta-strip">
+            <span><strong>NIST CSF 2.0:</strong></span>
+            <ul id="scenario-csf-list" class="csf-badge-list" aria-label="NIST CSF 2.0 Categories"></ul>
+            <a id="scenario-doc-link" class="chip-link" href="01-phishing-account-takeover.html">Open full Scenario 01 guide</a>
+            <a class="chip-link" href="facilitator-guide.html">Facilitator Guide</a>
+          </div>
+        </section>
+
+        <!-- Live 60-Minute Countdown Timer Deck -->
+        <section class="timer-deck" aria-label="60-minute exercise timer controls">
+          <div class="timer-top-row">
+            <div class="timer-readout-group">
+              <div>
+                <span class="sr-only">Time remaining</span>
+                <div id="timer-remaining" class="timer-clock" aria-label="Time remaining">60:00</div>
+              </div>
+              <div class="timer-submetrics">
+                <span>Elapsed: <strong id="timer-elapsed">00:00</strong></span>
+                <span>Next milestone: <strong id="next-milestone-text">Inject 1 (T+0) in 07:00</strong></span>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" id="timer-start-pause" class="console-btn console-btn--start" aria-pressed="false">Start Timer</button>
+              <button type="button" id="timer-minus-1" class="console-btn console-btn--dark" aria-label="Subtract 1 minute from remaining time">-1 min</button>
+              <button type="button" id="timer-plus-1" class="console-btn console-btn--dark" aria-label="Add 1 minute to remaining time">+1 min</button>
+              <button type="button" id="timer-next-inject" class="console-btn console-btn--next">Next Inject</button>
+              <button type="button" id="timer-chime-toggle" class="console-btn console-btn--dark" aria-pressed="false">Chime: Muted</button>
+              <button type="button" id="timer-reset" class="console-btn console-btn--dark">Reset</button>
+            </div>
+          </div>
+
+          <div class="timer-progress-wrap">
+            <div id="timer-progress-bar" class="timer-progress-track" role="progressbar" aria-label="Exercise elapsed progress in minutes" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
+              <div id="timer-progress-fill" class="timer-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="timer-shortcuts-bar">
+            <span>Shortcuts (outside text fields): <kbd>Space</kbd> Start/Pause | <kbd>N</kbd> Jump to Next Inject</span>
+            <span id="inject-counter">0 / 8 complete</span>
+          </div>
+        </section>
+
+        <noscript>
+          <div class="callout callout-warning">
+            <div class="callout-body">
+              <p><strong>JavaScript required for live timer:</strong> Enable JavaScript to run the interactive 60-minute timer and local after-action notes, or use the full printable <a href="index.html">Tabletop Scenario Guides</a> and <a href="../../printables/facilitator-quick-reference.pdf">Facilitator Quick Reference PDF</a>.</p>
+            </div>
+          </div>
+        </noscript>
+
+        <!-- Two-Column Workspace: Timed Injects + After-Action Notes -->
+        <div class="console-grid">
+          <section class="console-injects-col" aria-labelledby="injects-heading">
+            <h2 id="injects-heading" class="console-section-title">
+              <span>Timed Inject Timeline</span>
+            </h2>
+            <div id="inject-list" class="inject-list"></div>
+          </section>
+
+          <section class="notes-panel" aria-labelledby="notes-heading">
+            <div class="notes-header-row">
+              <h2 id="notes-heading" class="console-section-title" style="margin:0;border:0;padding:0">After-Action Notes</h2>
+              <span id="notes-save-indicator" class="save-indicator">Auto-saved locally</span>
+            </div>
+
+            <div class="notes-export-bar">
+              <button type="button" id="print-aar-btn" class="console-btn console-btn--light-accent">Print / Save PDF</button>
+              <button type="button" id="export-md-btn" class="console-btn console-btn--light">Export Markdown (.md)</button>
+              <button type="button" id="clear-notes-btn" class="console-btn console-btn--danger">Clear Notes</button>
+            </div>
+
+            <div class="notes-meta-grid">
+              <div class="field-group">
+                <label class="field-label" for="aar-district">District Name</label>
+                <input id="aar-district" class="field-input" type="text" placeholder="e.g., Oak Ridge Public Schools">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="aar-date">Exercise Date</label>
+                <input id="aar-date" class="field-input" type="date">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="aar-facilitator">Facilitator</label>
+                <input id="aar-facilitator" class="field-input" type="text" placeholder="Role or name">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="aar-scribe">Note Taker (Scribe)</label>
+                <input id="aar-scribe" class="field-input" type="text" placeholder="Role or name">
+              </div>
+            </div>
+
+            <div class="field-group no-print">
+              <label class="field-label" for="aar-participants">Participating Roles</label>
+              <input id="aar-participants" class="field-input" type="text" placeholder="e.g., CIO, Cyber Lead, Superintendent, Legal, PIO, Principals, Finance">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label no-print" for="aar-strengths">Strengths (What Worked Well)</label>
+              <span class="field-hint">Policies, backups, relationships, or instincts to sustain.</span>
+              <textarea id="aar-strengths" class="field-textarea" placeholder="- Fast out-of-band bridge activation&#10;- Clear executive decision lane"></textarea>
+              <div class="print-only-aar print-notes-block">
+                <h3>Strengths (What Worked Well)</h3>
+                <div id="print-notes-strengths" class="print-notes-content"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label no-print" for="aar-gaps">Gaps and Friction Points</label>
+              <span class="field-hint">Blameless focus: missing numbers, unclear authority, or untested backups.</span>
+              <textarea id="aar-gaps" class="field-textarea" placeholder="- Cyber insurer 24/7 hotline was only stored in email&#10;- Unclear who approves daytime portal shutdown"></textarea>
+              <div class="print-only-aar print-notes-block">
+                <h3>Gaps and Friction Points</h3>
+                <div id="print-notes-gaps" class="print-notes-content"></div>
+              </div>
+            </div>
+
+            <div class="action-items-wrap">
+              <div class="action-items-header no-print">
+                <span class="field-label">Priority Action Items (Owner &amp; Target Date)</span>
+                <button type="button" id="add-action-item-btn" class="console-btn console-btn--light" style="min-height:36px;padding:0.25rem 0.65rem;font-size:0.84rem">+ Add Action</button>
+              </div>
+              <div id="action-item-list" class="action-item-list"></div>
+
+              <div class="print-only-aar print-notes-block">
+                <h3>Priority Action Items</h3>
+                <table class="print-actions-table">
+                  <thead>
+                    <tr>
+                      <th style="width:12%">ID</th>
+                      <th style="width:48%">Corrective Action</th>
+                      <th style="width:22%">Owner Role</th>
+                      <th style="width:18%">Target Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="print-actions-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label no-print" for="aar-observations">Facilitator Observations &amp; Parking Lot</label>
+              <span class="field-hint">Side questions, policy items for legal review, or CoSN CCRE evidence reminders.</span>
+              <textarea id="aar-observations" class="field-textarea" placeholder="- Confirm state breach notice timeline with Legal Counsel&#10;- Schedule full SIS backup restore test"></textarea>
+              <div class="print-only-aar print-notes-block">
+                <h3>Facilitator Observations &amp; Parking Lot</h3>
+                <div id="print-notes-observations" class="print-notes-content"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../../LICENSE">Code License (MIT)</a>
+        <a href="../../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/facilitator-console.js" defer></script>
+</body>
+</html>

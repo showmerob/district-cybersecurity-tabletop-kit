@@ -56,7 +56,7 @@ During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, spe
 ### First-60-Minute Checklist
 - [ ] Verify the alert via a second independent log or console source and document initial indicators of compromise (IOCs).
 - [ ] Quarantine affected endpoints or network segments (preferring network isolation over power-off to preserve RAM).
-- [ ] Disable compromised accounts, revoke all active SSO/OAuth refresh tokens, audit registered MFA devices, and check inbox forwarding/deletion rules.
+- [ ] Disable compromised accounts, revoke all active SSO/OAuth refresh tokens, audit registered MFA devices, and check inbox forwarding/deletion rules (following [NIST SP 800-63B-4](https://csrc.nist.gov/pubs/sp/800/63/b/4/final) and [CISA MFA Guidance](https://www.cisa.gov/MFA)).
 - [ ] Export and snapshot high-churn logs immediately (IdP sign-ins, cloud audit logs, email gateway, EDR, firewall/VPN, DNS) to read-only storage.
 - [ ] Record every collected forensic artifact with timestamp, collector, hash (where available), and storage location for chain of custody.
 - [ ] Verify offline, air-gapped, or immutable backups are disconnected from compromised admin accounts.
@@ -96,7 +96,7 @@ During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, spe
 - Route every internal and external message through CIO (technical accuracy) and Legal Counsel (statutory and privilege review) before sending.
 - Maintain pre-tested **backup communication channels** (SMS/text alert tool, external status page, backup phone tree, local news alert portals) that work even if the district website, SIS, or email is down.
 - Monitor local social media and news inquiries to catch misinformation early without arguing online.
-- Ensure family notifications are plain-language, accessible, and translated into primary district home languages.
+- Ensure family notifications are plain-language, accessible, and translated into primary district home languages, aligned with [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) (`RS.CO`, `RC.CO`), [CISA Protecting Our Future](https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/protecting-our-future-cybersecurity-k12), and [SchoolSafety.gov Cybersecurity](https://www.schoolsafety.gov/cybersecurity) guidance on clear school-community communication.
 
 ### First-60-Minute Checklist
 - [ ] Join `[Out-of-band bridge / phone line]` and confirm which communication tools are still working and trusted (never assume district email or SIS messaging is intact).
@@ -149,7 +149,7 @@ During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, spe
 - [ ] Check campus life-safety essentials immediately: test an outside/911-capable phone line (or confirm cell backup), verify exterior door locks, bell/PA, and nurse/student emergency binders.
 - [ ] Activate paper attendance, paper visitor sign-in, and offline classroom fallback plans if SIS, Wi-Fi, or instructional portals are unavailable.
 - [ ] Brief front-office staff with the approved holding script from Communications / PIO and route any news media inquiries directly to PIO.
-- [ ] Collect suspicious screenshots or staff reports (for example, phishing messages or ransom screens) without forwarding active malicious links, and report them via `[IT help desk / reporting channel]`.
+- [ ] Collect suspicious screenshots or staff reports (for example, phishing messages or ransom screens) without forwarding active malicious links, and report them via `[IT help desk / reporting channel]`. Reinforce a blameless reporting culture so staff flag mistaken clicks immediately rather than hiding them ([UK NCSC Phishing Guidance](https://www.ncsc.gov.uk/guidance/phishing), [CISA Recognize and Report Phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing)).
 - [ ] Remind staff not to reboot locked/suspicious computers until IT instructs them, and not to share incident details on personal social media.
 - [ ] Report any campus-specific safety, transportation, or special-education service gaps back to Superintendent / Cabinet.
 
@@ -164,7 +164,7 @@ During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, spe
 - Maintain offline access to cyber insurance policy numbers, deductible terms, broker contacts, and carrier 24/7 hotlines.
 - Coordinate emergency continuity for transportation routing, student nutrition point-of-sale, HVAC/building automation, and physical facilities.
 - Track all incident-related expenses (IR firm, overtime, replacement hardware, notification mailings, credit monitoring) using a dedicated cost code for cyber insurance reimbursement.
-- Enforce dual-control and known-number phone verification before approving any payroll direct-deposit or vendor banking change.
+- Enforce dual-control approval and mandatory out-of-band phone callback verification to an independently established, pre-verified phone number before approving any payroll direct-deposit, wire, or vendor banking change. Because criminals now combine business email compromise with AI-generated voice cloning ([FBI IC3 PSA241203](https://www.ic3.gov/PSA/2024/PSA241203)), never rely solely on caller ID, voice familiarity, or contact numbers embedded in an email request.
 
 ### First-60-Minute Checklist
 - [ ] Pull the offline copy of `[District name]`'s cyber insurance policy, policy number, deductible, and 24/7 breach hotline; support Legal and CIO on the initial claim call.

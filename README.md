@@ -1,6 +1,8 @@
 # Cybersecurity Tabletop and Incident Response Kit
 
-An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **five ready-to-run 60 to 90 minute tabletop exercise scenarios**, **seven district role cards**, a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **fill-in templates and printables**.
+An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **five ready-to-run 60 to 90 minute tabletop exercise scenarios**, an interactive **60-Minute Tabletop Facilitator Console**, **seven district role cards**, a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **fill-in templates and printables**.
+
+This toolkit is a practical compilation of existing cybersecurity research, federal standards, and K-12 practitioner guidance, translated into repeatable school workflows. Every staff- and student-facing routine (including blameless phishing reporting, out-of-band callback verification, rapid credential containment, family crisis communication, and recurring tabletop drills) is grounded in verified public-sector guidance listed in [Sources and Attribution](docs/sources.md).
 
 This kit sits alongside three sibling open-source kits for K-12 districts: the **District AI Guidelines Kit**, the **District Technology Guidelines Kit**, and the **Edtech Vendor Evaluation Kit**. For a companion view of state K-12 cybersecurity policy, see the [50-state K-12 research dashboard](https://showmerob.com/research/) (K-12 Cybersecurity Floor topic).
 
@@ -44,6 +46,7 @@ That compressed timeline is why practicing the first 15 to 60 minutes matters. D
 | Scenario or Guide | Focus and Timing |
 | :--- | :--- |
 | [docs/scenarios/index.md](docs/scenarios/index.md) | Scenario selector, annual drill cadence, and how to pair scenarios with the CCRE readiness cycle. |
+| [docs/scenarios/facilitator-console.html](docs/scenarios/facilitator-console.html) | **Interactive 60-Minute Tabletop Facilitator Console:** Zero-dependency browser console with all five scenarios, live countdown timer, timed inject unlocks, milestone chime toggle, and local after-action notes with Print/PDF and Markdown export. |
 | [docs/scenarios/facilitator-guide.md](docs/scenarios/facilitator-guide.md) | NIST SP 800-84 exercise planning, design, facilitator/note taker/evaluator roles, no-fault ground rules, timing, hotwash debrief, and after-action reporting. |
 | [docs/scenarios/01-phishing-account-takeover.md](docs/scenarios/01-phishing-account-takeover.md) | **60 to 90 minutes:** Spoofed cloud-drive share invitation and lookalike domain lead to compromised staff and administrator accounts, malicious mailbox rules, and internal phishing. |
 | [docs/scenarios/02-districtwide-ransomware.md](docs/scenarios/02-districtwide-ransomware.md) | **60 to 90 minutes:** Encryption discovered before school opens, payroll and student information system (SIS) impact, ransom demand, and data leak threat. |

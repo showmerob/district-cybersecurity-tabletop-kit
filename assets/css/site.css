@@ -1583,15 +1583,22 @@ figure.diagram {
     margin: 0.6in;
   }
 
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
   body {
     background: #FFFFFF !important;
     color: #000000 !important;
-    font-size: 11pt;
-    line-height: 1.45;
+    font-size: 10.5pt;
+    line-height: 1.42;
   }
 
   .skip-link,
   .site-header,
+  .header-nav,
   .mobile-nav-wrap,
   .sidebar-desktop,
   .breadcrumbs,
@@ -1600,24 +1607,45 @@ figure.diagram {
   .printable-card-panel,
   .pager,
   .site-footer,
-  .heading-anchor {
+  .heading-anchor,
+  .hero-actions,
+  .featured-actions,
+  .copy-btn,
+  button,
+  .btn,
+  input[type="search"],
+  [role="search"],
+  .no-print {
     display: none !important;
   }
 
-  .site-shell {
+  .site-shell,
+  .home-main {
     display: block !important;
     padding: 0 !important;
+    margin: 0 !important;
     max-width: none !important;
   }
 
-  .doc-card {
+  .doc-card,
+  .hero,
+  .credits-card,
+  .featured-banner,
+  .track-card,
+  .printable-item,
+  .visual-card {
     border: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;
     background: #FFFFFF !important;
   }
 
-  .doc-content {
+  .doc-content,
+  body.wide-page .doc-content,
+  body.wide-page .doc-content > p,
+  body.wide-page .doc-content > ul,
+  body.wide-page .doc-content > ol,
+  body.wide-page .doc-content > .callout {
     max-width: none !important;
   }
 
@@ -1631,7 +1659,12 @@ figure.diagram {
   }
 
   p,
-  li,
+  li {
+    color: #000000 !important;
+    orphans: 3;
+    widows: 3;
+  }
+
   td,
   th {
     color: #000000 !important;
@@ -1646,7 +1679,10 @@ figure.diagram {
     display: none !important;
   }
 
-  .step-pill {
+  .step-pill,
+  .track-badge,
+  .hero-eyebrow,
+  .featured-banner-eyebrow {
     background: #FFFFFF !important;
     color: #000000 !important;
     border: 1px solid #000000 !important;
@@ -1658,39 +1694,84 @@ figure.diagram {
     border: 1px dashed #333333 !important;
   }
 
+  .card,
   .callout,
-  .doc-content blockquote {
+  .note,
+  .role-card,
+  .checklist,
+  .track-card,
+  .printable-item,
+  .featured-banner,
+  .credits-card,
+  .visual-card,
+  .independence-note,
+  ul.task-list,
+  blockquote,
+  pre,
+  figure,
+  .mermaid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .callout,
+  .doc-content blockquote,
+  .independence-note {
     background: #FFFFFF !important;
     border: 1px solid #333333 !important;
     border-left: 4px solid #000000 !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+  }
+
+  pre {
+    background: #FFFFFF !important;
+    border: 1px solid #333333 !important;
+    white-space: pre-wrap !important;
+    overflow: visible !important;
   }
 
   .table-wrap {
     overflow: visible !important;
     border: 0 !important;
     box-shadow: none !important;
+    margin: 0.9rem 0 !important;
   }
 
+  table,
   .table-wrap table {
     min-width: 0 !important;
     width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9.5pt !important;
     border: 1px solid #000000 !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  td,
+  th {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .table-wrap thead th,
   .table-wrap tbody td,
-  .table-wrap tbody th {
+  .table-wrap tbody th,
+  table th,
+  table td {
     background: #FFFFFF !important;
     border: 1px solid #333333 !important;
-    padding: 0.4rem 0.5rem !important;
+    padding: 0.35rem 0.45rem !important;
   }
 
   figure.diagram {
     border: 1px solid #333333 !important;
     box-shadow: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
+  }
+
+  .diagram-canvas {
+    overflow: visible !important;
   }
 }
