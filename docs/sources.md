@@ -47,6 +47,12 @@ Where this kit recommends a local operational setting not mandated by law or a s
 | **Multi-State Information Sharing and Analysis Center (MS-ISAC)** | Center for Internet Security (CIS) | [cisecurity.org/ms-isac](https://www.cisecurity.org/ms-isac) | Threat intelligence sharing, 24/7 security operations support, and incident reporting pathway for U.S. state, local, tribal, and territorial (SLTT) organizations including public K-12 school districts. |
 | **FBI Internet Crime Complaint Center (IC3)** | Federal Bureau of Investigation (FBI) | [ic3.gov](https://www.ic3.gov/) | Federal cybercrime reporting portal for ransomware, extortion, business email compromise, account takeovers, and unauthorized network intrusions. |
 
+## Companion Reference: 50-State K-12 Research Dashboard
+
+| Source | Publisher / Context | URL | What We Used |
+| :--- | :--- | :--- | :--- |
+| **50-State K-12 Research Dashboard** | showmerob.com, latest archive December 2026 | [showmerob.com/research](https://showmerob.com/research/) | Companion reference for state K-12 cybersecurity policy, using the K-12 Cybersecurity Floor topic, one of nine tracked K-12 policy topics across the 50 states, with Washington, D.C. listed separately. The December 2026 archive records 5 states under the K-12 Cybersecurity Floor topic. Each snapshot shows what the research recorded at the time, so verify current rules against the linked original sources. |
+
 ## ARTEX and AI-Assisted Intrusions
 
 | Source | Publisher / Date | URL | What We Used |

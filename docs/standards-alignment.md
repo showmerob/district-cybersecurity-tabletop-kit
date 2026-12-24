@@ -13,6 +13,8 @@ Every kit document, tabletop scenario, role card, template, and printable is map
 
 > **Attribution and accuracy note:** All NIST CSF 2.0 Function and Category identifiers below are verified directly against [NIST CSWP 29](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf). Because the CoSN Cybersecurity Rubric (CR) is aligned to the NIST Cybersecurity Framework, this crosswalk maps each kit component to the verified NIST CSF 2.0 Functions and Categories and to CoSN's three CCRE readiness roadmap stages rather than duplicating proprietary rubric item numbers.
 
+> **State policy context:** For a companion view of how states approach K-12 cybersecurity policy, see the [50-state K-12 research dashboard](https://showmerob.com/research/) (K-12 Cybersecurity Floor topic), which offers monthly archive snapshots, side-by-side state comparisons, and links to primary state sources. The December 2026 archive records 5 states under the K-12 Cybersecurity Floor topic.
+
 ## How NIST SP 800-61 Rev. 3 Shifts Incident Response to CSF 2.0 Functions
 
 In April 2025, NIST finalized **SP 800-61 Rev. 3**, superseding Rev. 2. Rather than treating incident response as a standalone four-phase loop separated from daily security operations, SP 800-61 Rev. 3 organizes incident response recommendations directly as a **CSF 2.0 Community Profile** across all six CSF 2.0 Functions:

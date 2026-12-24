@@ -2,7 +2,7 @@
 
 An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **five ready-to-run 60 to 90 minute tabletop exercise scenarios**, **seven district role cards**, a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **fill-in templates and printables**.
 
-This kit sits alongside three sibling open-source kits for K-12 districts: the **District AI Guidelines Kit**, the **District Technology Guidelines Kit**, and the **Edtech Vendor Evaluation Kit**.
+This kit sits alongside three sibling open-source kits for K-12 districts: the **District AI Guidelines Kit**, the **District Technology Guidelines Kit**, and the **Edtech Vendor Evaluation Kit**. For a companion view of state K-12 cybersecurity policy, see the [50-state K-12 research dashboard](https://showmerob.com/research/) (K-12 Cybersecurity Floor topic).
 
 > **Not legal advice:** Legal, privacy, breach notification, and law enforcement sections in this kit are provided for district planning and tabletop training. Always confirm statutory reporting timelines, cyber insurance terms, student privacy obligations, and incident disclosures with your district's legal counsel.
 
@@ -37,7 +37,7 @@ That compressed timeline is why practicing the first 15 to 60 minutes matters. D
 | [docs/role-cards.md](docs/role-cards.md) | Responsibilities, decision lanes, and first-60-minute checklists for CIO / IT Director, Cybersecurity Lead, Superintendent / Cabinet, Communications / PIO, Legal / Data Privacy Officer, Building Principals, and Finance / Operations. |
 | [docs/multi-agency-coordination.md](docs/multi-agency-coordination.md) | District-neutral guide to building standing pre-incident relationships and running joint tabletops with city and county IT, state CISO or state IT agencies, National Guard cyber units, MS-ISAC, CISA regional staff, FBI field offices and local law enforcement, and cyber insurance carriers. |
 | [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) | Practical guide for using this kit with district-approved AI assistants, featuring strict security guardrails (never upload real incident logs, IPs, hostnames, network diagrams, credentials, or PII), setup steps, and seven ready-to-paste starter prompts. |
-| [docs/sources.md](docs/sources.md) | Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit, plus FBI, Microsoft, CrowdStrike, Palo Alto Networks Unit 42, and UK NCSC reporting on ARTEX and AI-assisted intrusions. |
+| [docs/sources.md](docs/sources.md) | Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit, plus FBI, Microsoft, CrowdStrike, Palo Alto Networks Unit 42, and UK NCSC reporting on ARTEX and AI-assisted intrusions. Also links the [50-state K-12 research dashboard](https://showmerob.com/research/) as a companion reference for state K-12 cybersecurity policy (K-12 Cybersecurity Floor topic). |
 
 ### Tabletop Exercise Suite (`docs/scenarios/`)
 
