@@ -40,10 +40,21 @@ flowchart LR
 3. **Select the right room roster:** Invite decision-makers and backups, not just IT. Most K-12 incident bottlenecks happen at handoffs between IT, the Superintendent, Legal, Communications, Principals, and Finance.
 4. **Tailor without over-complicating:** Swap bracketed `[District name]` placeholders, confirm your current out-of-band communication method, and adjust timing references (such as grading periods, payroll cycles, or school start times) to feel realistic for `[District name]`.
 5. **Prepare printed packets:** Print one copy per participant of:
+   - The [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit](../../printables/pre-tabletop-contact-audit.pdf) (for the Facilitator and leadership leads to complete before the clock starts)
    - The [First-Hour Incident Response One-Pager](../../printables/first-hour-incident-response.pdf)
    - Their section of [Role Cards](../role-cards.md) or the [Role Cards Quick Sheet](../../printables/role-cards-quick-sheet.pdf)
    - `[District name]`'s local [Contact Roster](../../templates/contact-roster.csv) (sanitized if external guests are present)
    - Blank notepad or copies of [templates/incident-log.csv](../../templates/incident-log.csv) for the Scribe
+
+### 10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit
+
+Tabletop exercises consistently expose two preventable bottlenecks: stale emergency contact lists and unclear first-hour family-communication ownership. Running a focused 10-minute pre-tabletop audit surfaces those gaps before the exercise starts so participants can focus on scenario decisions rather than hunting for phone numbers or debating who sends the first holding statement.
+
+- **When to run it:** Run the audit during **Week -1 prep** so stale contact details or missing backups can be corrected ahead of time, then run a quick confirmation pass again in the **10 minutes before the exercise starts, before the clock starts**.
+- **Part 1 - Out-of-Band Contact List Freshness Check (~4 minutes):** Verify working cell numbers, personal/backup emails, and the after-hours escalation order for the Superintendent, CIO/IT Lead, Communications Director, Legal/Board Liaison, Facilities/Safety, Cyber Insurance carrier (24/7 breach hotline and policy reference), State/Regional CISA, MS-ISAC, and K12 SIX contacts, and local law enforcement. Confirm a current printed or offline copy of [templates/contact-roster.csv](../../templates/contact-roster.csv) is stored somewhere reachable if email, the directory, or the network is down.
+- **Part 2 - First-Hour Decision & Family-Communication Ownership Check (~4 minutes):** Explicitly assign primary owners and named backups before the clock starts for authorizing network isolation, approving the first holding statement to families and staff within 60 minutes, operating the backup family-notification channel if the primary SIS/messaging system is unavailable, owning media updates, and owning board updates.
+- **Part 3 - Post-Audit Gap Log (~2 minutes):** Record every stale number, unassigned role, or missing offline copy on the audit card or in [templates/pre-tabletop-gap-log.csv](../../templates/pre-tabletop-gap-log.csv). Assign every gap a named fix owner and a due date no later than 7 days out.
+- **Printable audit card:** [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit (Printable HTML)](../../printables/pre-tabletop-contact-audit.html) | [PDF](../../printables/pre-tabletop-contact-audit.pdf)
 
 ## Exercise Control Roles
 
@@ -109,6 +120,7 @@ Following NIST SP 800-84, a tabletop only creates lasting resilience when findin
 
 - [60-Minute Tabletop Facilitator Console (Interactive Web Tool)](facilitator-console.html)
 - [Facilitator Quick Reference One-Pager (Printable HTML)](../../printables/facilitator-quick-reference.html) | [PDF](../../printables/facilitator-quick-reference.pdf)
+- [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit (Printable HTML)](../../printables/pre-tabletop-contact-audit.html) | [PDF](../../printables/pre-tabletop-contact-audit.pdf) | [Gap Log CSV](../../templates/pre-tabletop-gap-log.csv)
 - [Tabletop Scenarios Hub](index.md)
 - [Incident Response Playbook](../incident-response-playbook.md)
 - [Multi-Agency Coordination Guide](../multi-agency-coordination.md)

@@ -1,0 +1,4 @@
+Gap_ID,Audit_Date,District_Name,Gap_Found,Gap_Type,Affected_Role_or_Channel,Fix_Owner,Due_Date_Within_7_Days,Status,Verification_Notes
+GAP-001,[YYYY-MM-DD],[District name],[Example: Cyber insurer 24/7 breach hotline only stored in district email],Missing offline copy,Cyber Insurance Carrier,[CIO / IT Lead],[YYYY-MM-DD],Open,[Print updated roster and store in offline binder]
+GAP-002,[YYYY-MM-DD],[District name],[Example: Backup approver for first 60-minute family holding statement not named],Unassigned role,Communications Director,[Superintendent],[YYYY-MM-DD],Open,[Confirm backup designee and update contact-roster.csv]
+GAP-003,[YYYY-MM-DD],[District name],[Example: Facilities/Safety after-hours cell number out of date],Stale contact,Facilities / Safety,[Facilities / Safety Lead],[YYYY-MM-DD],Open,[Verify working cell and personal backup email]

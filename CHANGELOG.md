@@ -4,6 +4,17 @@ All notable changes to the Cybersecurity Tabletop and Incident Response Kit are 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] - 2026-12-25
+
+### Added
+- **10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit (`printables/pre-tabletop-contact-audit.html`, `.pdf`, `.png`):** New single-page US Letter fill-in printable covering an Out-of-Band Contact List Freshness Check (cell numbers, backup emails, escalation order, and offline/printed copy check across leadership, facilities/safety, cyber insurance, CISA, MS-ISAC, K12 SIX, and local law enforcement), a First-Hour Decision & Family-Communication Ownership Check (network isolation, 60-minute holding statement approval, backup family-notification channel, media updates, and board updates with named backups), and a Post-Audit Gap Log requiring a fix owner and 7-day due date for every gap.
+- **Facilitator prep subsection (`docs/scenarios/facilitator-guide.md`):** Added `10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit` under Phase 1 explaining why stale contacts and unclear family-communication ownership stall exercises, when to run the audit (Week -1 prep and the 10 minutes before the exercise clock starts), and adding the audit card to the printed packets checklist.
+- **Pre-Tabletop Gap Log template (`templates/pre-tabletop-gap-log.csv`):** Optional spreadsheet companion for tracking pre-tabletop contact, role, and offline-copy gaps with 7-day fix owners.
+
+### Changed
+- Registered `pre-tabletop-contact-audit` in `tools/build-site.mjs` (`generatePrintables()` and `PRINTABLE_MAP` array support) so `docs/scenarios/facilitator-guide.html` renders both facilitator printable callouts.
+- Linked the new pre-tabletop audit card and gap log across `README.md`, `index.html`, `docs/index.md`, `docs/scenarios/index.md`, `docs/scenarios/facilitator-console.html`, `docs/standards-alignment.md`, `printables/facilitator-quick-reference.html`, and `tools/README.md`.
+
 ## [0.2.0] - 2026-12-19
 
 ### Added

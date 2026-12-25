@@ -6,7 +6,7 @@ Each scenario includes CSF 2.0 objectives, a participant roster by role, setup i
 
 ## Start with the Facilitator Guide and Interactive Console
 
-Before running your first exercise, read the **[Facilitator Guide](facilitator-guide.md)** and print the **[Facilitator Quick Reference One-Pager](../../printables/facilitator-quick-reference.pdf)**. During the session, launch the zero-dependency **[60-Minute Tabletop Facilitator Console](facilitator-console.html)** to run the live countdown timer, unlock timed injects for any of the five scenarios, and capture after-action notes locally with one-click Print/PDF and Markdown export.
+Before running your first exercise, read the **[Facilitator Guide](facilitator-guide.md)**, run the **[10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit](../../printables/pre-tabletop-contact-audit.pdf)** to confirm out-of-band contacts and first-hour ownership before starting the clock, and print the **[Facilitator Quick Reference One-Pager](../../printables/facilitator-quick-reference.pdf)**. During the session, launch the zero-dependency **[60-Minute Tabletop Facilitator Console](facilitator-console.html)** to run the live countdown timer, unlock timed injects for any of the five scenarios, and capture after-action notes locally with one-click Print/PDF and Markdown export.
 
 Together, these tools cover pre-exercise planning, facilitator/note taker/evaluator roles, no-fault ground rules, pacing, and turning hotwash notes into documented evidence for your **CoSN CCRE Cybersecurity Rubric (CR)** self-assessment.
 
@@ -37,3 +37,4 @@ Research and federal training guidance emphasize that recurring, role-based prac
 - [After-Action Report and Improvement Plan](../../templates/after-action-report.md)
 - [Communications Templates](../../templates/comms-templates.md)
 - [Contact Roster CSV](../../templates/contact-roster.csv)
+- [Pre-Tabletop Gap Log CSV](../../templates/pre-tabletop-gap-log.csv)

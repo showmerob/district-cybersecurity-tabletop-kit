@@ -60,8 +60,10 @@ That compressed timeline is why practicing the first 15 to 60 minutes matters. D
 | :--- | :--- |
 | First-Hour Incident Response One-Pager | [Printable HTML](printables/first-hour-incident-response.html) \| [PDF](printables/first-hour-incident-response.pdf) |
 | Facilitator Quick Reference One-Pager | [Printable HTML](printables/facilitator-quick-reference.html) \| [PDF](printables/facilitator-quick-reference.pdf) |
+| 10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit | [Printable HTML](printables/pre-tabletop-contact-audit.html) \| [PDF](printables/pre-tabletop-contact-audit.pdf) |
 | Role Cards Quick Sheet One-Pager | [Printable HTML](printables/role-cards-quick-sheet.html) \| [PDF](printables/role-cards-quick-sheet.pdf) |
 | Incident Log | [CSV](templates/incident-log.csv) |
+| Pre-Tabletop Gap Log | [CSV](templates/pre-tabletop-gap-log.csv) |
 | After-Action Report and Improvement Plan | [Markdown / Web](templates/after-action-report.md) |
 | Tabletop Readiness Checklist (CSF 2.0 mapped) | [CSV](templates/tabletop-readiness-checklist.csv) |
 | Communications Templates (Staff, Families, Board, Media) | [Markdown / Web](templates/comms-templates.md) |

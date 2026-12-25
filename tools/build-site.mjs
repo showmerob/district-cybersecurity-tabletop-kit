@@ -57,11 +57,18 @@ const PRINTABLE_MAP = {
     label: "First-Hour Incident Response One-Pager",
     summary: "Print or download a one-page desk reference with the SEV-1 to SEV-4 matrix, minutes 0 to 60 checklist, isolation and evidence rules, external escalation contacts, and ransom demand guidance."
   },
-  "docs/scenarios/facilitator-guide.md": {
-    base: "facilitator-quick-reference",
-    label: "Facilitator Quick Reference One-Pager",
-    summary: "Print or download a one-page facilitator guide covering the 60 to 90 minute agenda, facilitator/note taker/evaluator roles, no-fault ground rules, stall recovery prompts, and hotwash debrief questions."
-  },
+  "docs/scenarios/facilitator-guide.md": [
+    {
+      base: "facilitator-quick-reference",
+      label: "Facilitator Quick Reference One-Pager",
+      summary: "Print or download a one-page facilitator guide covering the 60 to 90 minute agenda, facilitator/note taker/evaluator roles, no-fault ground rules, stall recovery prompts, and hotwash debrief questions."
+    },
+    {
+      base: "pre-tabletop-contact-audit",
+      label: "10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit",
+      summary: "Print or download a one-page fill-in audit card to verify out-of-band emergency contacts, assign first-hour network isolation and family-communication ownership, and log gaps with 7-day fix owners before the exercise clock starts."
+    }
+  ],
   "docs/role-cards.md": {
     base: "role-cards-quick-sheet",
     label: "Role Cards Quick Sheet One-Pager",
@@ -386,7 +393,7 @@ ${PRINTABLE_BASE_CSS}
             <tr><th style="width:15%">Clock</th><th style="width:22%">Segment</th><th style="width:63%">Facilitator Actions &amp; Pacing Notes</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>-10 to 0 min</strong></td><td>Room &amp; Packet Setup</td><td>Distribute printed role cards, incident log, and contact roster. Verify timer, whiteboard, and note taker readiness. Confirm real-world "no-duff" stop phrase.</td></tr>
+            <tr><td><strong>-10 to 0 min</strong></td><td>Room, Packet &amp; Audit</td><td>Run the 10-Minute Pre-Tabletop Contact &amp; Ownership Audit (<code>pre-tabletop-contact-audit.pdf</code>). Distribute role cards, incident log, and contact roster. Verify timer, note taker, and stop phrase.</td></tr>
             <tr><td><strong>0 to 10 min</strong></td><td>Welcome &amp; Ground Rules</td><td>State exercise objectives and CSF 2.0 focus. Read no-fault rules aloud. Confirm participants speak for their role using today's real policies, not ideal future tools.</td></tr>
             <tr><td><strong>T+0 (10 min)</strong></td><td>Inject 1: Initial Signal</td><td>Read Inject 1 verbatim. Ask IT/Cyber to triage severity and name Incident Commander. Keep room from jumping ahead to recovery.</td></tr>
             <tr><td><strong>T+15 (12 min)</strong></td><td>Inject 2: Escalation</td><td>Introduce scope expansion. Pull in Superintendent, Legal, and Ops/Principals. Test out-of-band comms and containment tradeoffs.</td></tr>
@@ -562,6 +569,301 @@ ${PRINTABLE_BASE_CSS}
 `;
   fs.writeFileSync(path.join(dir, "role-cards-quick-sheet.html"), roleCardsHtml, "utf8");
   generated.push("printables/role-cards-quick-sheet.html");
+
+  // 4. 10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit
+  const preTabletopAuditHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #0B1F3A; --stripe: #0E7490; }
+${PRINTABLE_BASE_CSS}
+    .card-header { padding: 9px 13px; }
+    h1 { font-size: 14pt; line-height: 1.15; }
+    .tagline-box { width: 2.45in; padding: 6px 9px; font-size: 8pt; line-height: 1.24; }
+    .stripe { margin-bottom: 6px; }
+    main { gap: 6px; }
+    .audit-meta-strip {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr 1fr 1.25fr;
+      gap: 6px;
+      border: 1.3px solid #B8CBE0;
+      background: #EDF2F8;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 7.9pt;
+      color: #0F172A;
+    }
+    .audit-meta-field { display: flex; flex-direction: column; gap: 2px; }
+    .audit-meta-label { font-size: 7pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #0B1F3A; }
+    .audit-meta-line { border-bottom: 1px solid #64748B; min-height: 12px; font-size: 7.8pt; color: #475569; }
+    .panel { padding: 6px 8.5px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 8.5pt; margin-bottom: 4px; }
+    .panel-time { font-size: 7.4pt; font-weight: 700; text-transform: none; letter-spacing: 0; color: #475569; }
+    .panel-note { font-size: 7.7pt; color: #334155; margin-bottom: 4px; line-height: 1.25; }
+    table.mini { font-size: 7.7pt; }
+    table.mini th, table.mini td { padding: 2.8px 4.5px; line-height: 1.2; }
+    .chk {
+      display: inline-block;
+      width: 8.5px;
+      height: 8.5px;
+      border: 1.2px solid #0B1F3A;
+      border-radius: 1.5px;
+      background: #FFFFFF;
+      vertical-align: -1px;
+      margin-right: 3px;
+    }
+    .chk-group { white-space: nowrap; margin-right: 6px; display: inline-block; }
+    .offline-check {
+      margin-top: 4.5px;
+      padding: 4.5px 7px;
+      border: 1px dashed #0E7490;
+      border-radius: 5px;
+      background: #F8FAFC;
+      font-size: 7.7pt;
+      line-height: 1.28;
+    }
+    .write-line {
+      display: inline-block;
+      border-bottom: 1px solid #64748B;
+      min-width: 72px;
+      height: 10px;
+      vertical-align: baseline;
+    }
+    .write-line--wide { min-width: 155px; }
+    .gap-row td { height: 19px; vertical-align: middle; }
+    .gap-types { font-size: 7.1pt; color: #334155; white-space: nowrap; }
+    .gap-types .chk { width: 7.5px; height: 7.5px; margin-right: 2px; }
+    .gap-types span { margin-right: 4px; }
+    .card-footer { padding-top: 5px; font-size: 7.4pt; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Pre-Exercise Readiness Check | 10-Minute Audit</span>
+        <h1>10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit</h1>
+        <div class="meta">Run during Week -1 prep and again in the 10 minutes before the exercise clock starts. Fix stale contacts and unassigned roles early.</div>
+      </div>
+      <div class="tagline-box"><strong>10-Minute Timer Guide:</strong><br>~4 min Out-of-Band Contacts<br>~4 min First-Hour Ownership<br>~2 min Post-Audit Gap Log</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="audit-meta-strip" aria-label="Audit header details">
+        <div class="audit-meta-field">
+          <span class="audit-meta-label">District Name</span>
+          <span class="audit-meta-line">[District name]</span>
+        </div>
+        <div class="audit-meta-field">
+          <span class="audit-meta-label">Audit Date</span>
+          <span class="audit-meta-line"></span>
+        </div>
+        <div class="audit-meta-field">
+          <span class="audit-meta-label">Auditor (Name / Role)</span>
+          <span class="audit-meta-line"></span>
+        </div>
+        <div class="audit-meta-field">
+          <span class="audit-meta-label">Exercise Date &amp; Scenario</span>
+          <span class="audit-meta-line"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-head">
+          <span>1. Out-of-Band Contact List Freshness Check</span>
+          <span class="panel-time">Target: ~4 minutes</span>
+        </h2>
+        <p class="panel-note">Confirm working cell numbers, personal/backup emails, policy/portal references, and after-hours escalation order before relying on the roster.</p>
+        <table class="mini">
+          <thead>
+            <tr>
+              <th style="width:27%">Role or External Agency</th>
+              <th style="width:30%">Out-of-Band Details Verified</th>
+              <th style="width:9%">Esc. Order #</th>
+              <th style="width:16%">Last Verified Date</th>
+              <th style="width:18%">Verified By</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Superintendent</strong></td>
+              <td><span class="chk-group"><span class="chk"></span>Cell #</span><span class="chk-group"><span class="chk"></span>Backup email</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>CIO / IT Lead</strong></td>
+              <td><span class="chk-group"><span class="chk"></span>Cell #</span><span class="chk-group"><span class="chk"></span>Backup email</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Communications Director</strong></td>
+              <td><span class="chk-group"><span class="chk"></span>Cell #</span><span class="chk-group"><span class="chk"></span>Backup email</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Legal / Board Liaison</strong></td>
+              <td><span class="chk-group"><span class="chk"></span>Cell #</span><span class="chk-group"><span class="chk"></span>Backup email</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Facilities / Safety</strong></td>
+              <td><span class="chk-group"><span class="chk"></span>Cell #</span><span class="chk-group"><span class="chk"></span>Backup email</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Cyber Insurance Carrier</strong></td>
+              <td><span class="chk-group"><span class="chk"></span>24/7 hotline</span><span class="chk-group"><span class="chk"></span>Policy ref #</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>State/Regional CISA, MS-ISAC &amp; K12 SIX</strong></td>
+              <td><span class="chk-group"><span class="chk"></span>Hotline/portal</span><span class="chk-group"><span class="chk"></span>Member/rep</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Local Law Enforcement</strong></td>
+              <td><span class="chk-group"><span class="chk"></span>24/7 / cyber desk</span><span class="chk-group"><span class="chk"></span>Liaison</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="offline-check">
+          <strong>Offline / Printed Copy Check:</strong> Is a current printed or offline copy stored somewhere reachable if email, the directory, or the network is down?
+          <span class="chk-group" style="margin-left:5px"><span class="chk"></span>Yes</span><span class="chk-group"><span class="chk"></span>No (log gap below)</span><br>
+          Offline binder / storage location: <span class="write-line write-line--wide"></span> &nbsp;|&nbsp; Printed copy date: <span class="write-line"></span> &nbsp;|&nbsp; Checked by: <span class="write-line"></span>
+        </div>
+      </section>
+
+      <section class="panel panel--teal">
+        <h2 class="panel-head">
+          <span>2. First-Hour Decision &amp; Family-Communication Ownership Check</span>
+          <span class="panel-time">Target: ~4 minutes</span>
+        </h2>
+        <p class="panel-note">Explicitly name both the primary owner and backup BEFORE the exercise clock starts so first-hour decisions do not stall.</p>
+        <table class="mini">
+          <thead>
+            <tr>
+              <th style="width:37%">First-Hour Decision Authority or Backup Channel</th>
+              <th style="width:9%">Assigned</th>
+              <th style="width:27%">Primary Owner / Channel</th>
+              <th style="width:27%">Named Backup / Fallback</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Authorize network isolation</strong> (segment or disconnect systems during active spread)</td>
+              <td style="text-align:center"><span class="chk"></span></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Approve first holding statement</strong> to families &amp; staff within 60 minutes</td>
+              <td style="text-align:center"><span class="chk"></span></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Backup family-notification channel</strong> if primary SIS / messaging is unavailable</td>
+              <td style="text-align:center"><span class="chk"></span></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Own media updates</strong> (press inquiries, public status updates, rumor control)</td>
+              <td style="text-align:center"><span class="chk"></span></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Own board updates</strong> (Board President alert and executive briefings)</td>
+              <td style="text-align:center"><span class="chk"></span></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--alert">
+        <h2 class="panel-head">
+          <span>3. Post-Audit Gap Log</span>
+          <span class="panel-time">Target: ~2 minutes</span>
+        </h2>
+        <p class="panel-note">Capture stale numbers, unassigned roles, or missing offline copies before the tabletop begins. <strong>Rule:</strong> Every gap gets a named fix owner and a due date no later than 7 days out.</p>
+        <table class="mini">
+          <thead>
+            <tr>
+              <th style="width:30%">Gap Found</th>
+              <th style="width:30%">Type (Check One)</th>
+              <th style="width:17%">Fix Owner</th>
+              <th style="width:13%">Due Date (within 7d)</th>
+              <th style="width:10%">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="gap-row">
+              <td></td>
+              <td class="gap-types"><span><span class="chk"></span>Stale contact</span><span><span class="chk"></span>Unassigned role</span><br><span><span class="chk"></span>Missing offline copy</span><span><span class="chk"></span>Other</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr class="gap-row">
+              <td></td>
+              <td class="gap-types"><span><span class="chk"></span>Stale contact</span><span><span class="chk"></span>Unassigned role</span><br><span><span class="chk"></span>Missing offline copy</span><span><span class="chk"></span>Other</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr class="gap-row">
+              <td></td>
+              <td class="gap-types"><span><span class="chk"></span>Stale contact</span><span><span class="chk"></span>Unassigned role</span><br><span><span class="chk"></span>Missing offline copy</span><span><span class="chk"></span>Other</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr class="gap-row">
+              <td></td>
+              <td class="gap-types"><span><span class="chk"></span>Stale contact</span><span><span class="chk"></span>Unassigned role</span><br><span><span class="chk"></span>Missing offline copy</span><span><span class="chk"></span>Other</span></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Cybersecurity Tabletop and Incident Response Kit | Master roster: templates/contact-roster.csv | Gap log CSV: templates/pre-tabletop-gap-log.csv</span>
+      <span>Guide: docs/scenarios/facilitator-guide.html | Content: CC BY 4.0</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "pre-tabletop-contact-audit.html"), preTabletopAuditHtml, "utf8");
+  generated.push("printables/pre-tabletop-contact-audit.html");
 
   return generated;
 }
@@ -796,29 +1098,33 @@ function renderPager(currentHtmlPath, pagerOrder) {
 }
 
 function renderPrintablePanel(mdRelPath, currentHtmlPath) {
-  const info = PRINTABLE_MAP[mdRelPath];
-  if (!info) return "";
-  const pngRel = `printables/${info.base}.png`;
-  const pdfRel = `printables/${info.base}.pdf`;
-  const htmlRel = `printables/${info.base}.html`;
-  const hasPng = fileExists(pngRel);
-  const hasPdf = fileExists(pdfRel);
-  const hasHtml = fileExists(htmlRel);
-  if (!hasPng && !hasPdf && !hasHtml) return "";
+  const entry = PRINTABLE_MAP[mdRelPath];
+  if (!entry) return "";
+  const items = Array.isArray(entry) ? entry : [entry];
+  const panels = [];
 
-  const thumb = hasPng
-    ? `<a class="printable-card-thumb" href="${escapeAttr(relHref(currentHtmlPath, hasPdf ? pdfRel : htmlRel))}"><img src="${escapeAttr(relHref(currentHtmlPath, pngRel))}" alt="Preview of the print-ready ${escapeAttr(info.label)}" loading="lazy"></a>`
-    : "";
+  for (const info of items) {
+    const pngRel = `printables/${info.base}.png`;
+    const pdfRel = `printables/${info.base}.pdf`;
+    const htmlRel = `printables/${info.base}.html`;
+    const hasPng = fileExists(pngRel);
+    const hasPdf = fileExists(pdfRel);
+    const hasHtml = fileExists(htmlRel);
+    if (!hasPng && !hasPdf && !hasHtml) continue;
 
-  const actions = [];
-  if (hasPdf) {
-    actions.push(`<a class="btn btn-primary" href="${escapeAttr(relHref(currentHtmlPath, pdfRel))}">Download print-ready PDF</a>`);
-  }
-  if (hasHtml) {
-    actions.push(`<a class="btn btn-secondary" href="${escapeAttr(relHref(currentHtmlPath, htmlRel))}">Open printable layout (HTML)</a>`);
-  }
+    const thumb = hasPng
+      ? `<a class="printable-card-thumb" href="${escapeAttr(relHref(currentHtmlPath, hasPdf ? pdfRel : htmlRel))}"><img src="${escapeAttr(relHref(currentHtmlPath, pngRel))}" alt="Preview of the print-ready ${escapeAttr(info.label)}" loading="lazy"></a>`
+      : "";
 
-  return `<section class="printable-card-panel" aria-label="Print-ready ${escapeAttr(info.label)}">
+    const actions = [];
+    if (hasPdf) {
+      actions.push(`<a class="btn btn-primary" href="${escapeAttr(relHref(currentHtmlPath, pdfRel))}">Download print-ready PDF</a>`);
+    }
+    if (hasHtml) {
+      actions.push(`<a class="btn btn-secondary" href="${escapeAttr(relHref(currentHtmlPath, htmlRel))}">Open printable layout (HTML)</a>`);
+    }
+
+    panels.push(`<section class="printable-card-panel" aria-label="Print-ready ${escapeAttr(info.label)}">
   ${thumb}
   <div class="printable-card-info">
     <h2>Print-ready ${escapeHtml(info.label)}</h2>
@@ -827,7 +1133,10 @@ function renderPrintablePanel(mdRelPath, currentHtmlPath) {
       ${actions.join("\n      ")}
     </div>
   </div>
-</section>`;
+</section>`);
+  }
+
+  return panels.join("\n");
 }
 
 function renderPageToc(tocItems) {
