@@ -70,6 +70,7 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
 <li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
 </ul>
 </div>
@@ -126,6 +127,7 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
 <li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
 </ul>
 </div>
@@ -157,7 +159,7 @@
   <a class="printable-card-thumb" href="../printables/role-cards-quick-sheet.pdf"><img src="../printables/role-cards-quick-sheet.png" alt="Preview of the print-ready Role Cards Quick Sheet One-Pager" loading="lazy"></a>
   <div class="printable-card-info">
     <h2>Print-ready Role Cards Quick Sheet One-Pager</h2>
-    <p>Print or download a one-page summary of first-60-minute duties for all seven district incident roles plus an out-of-band bridge fill-in strip.</p>
+    <p>Print or download a one-page summary of first-60-minute duties for all eight district incident role cards (including Pre-Named Isolation Authority) plus an out-of-band bridge and delegation fill-in strip.</p>
     <div class="printable-card-actions">
       <a class="btn btn-primary" href="../printables/role-cards-quick-sheet.pdf">Download print-ready PDF</a>
       <a class="btn btn-secondary" href="../printables/role-cards-quick-sheet.html">Open printable layout (HTML)</a>
@@ -175,14 +177,15 @@
 <li><a class="page-toc-link" href="#5-legal-data-privacy-officer">5. Legal / Data Privacy Officer</a></li>
 <li><a class="page-toc-link" href="#6-building-principals">6. Building Principals</a></li>
 <li><a class="page-toc-link" href="#7-finance-operations">7. Finance / Operations</a></li>
+<li><a class="page-toc-link" href="#8-pre-named-isolation-authority-designated-backup">8. Pre-Named Isolation Authority (Designated Backup)</a></li>
 <li><a class="page-toc-link" href="#related-resources">Related Resources</a></li>
   </ul>
 </nav>
         <div class="doc-content">
-<p>During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, speed and calm come from knowing exactly which decisions belong to your lane and which questions belong to another leader. This page defines core responsibilities, decision authority, and <strong>first-60-minute checklists</strong> for seven K-12 district roles, aligned to <strong>NIST CSF 2.0 (<code>GV.RR</code>, <code>RS.MA</code>, <code>RS.CO</code>, <code>RC.CO</code>)</strong> and <strong>NIST SP 800-61 Rev. 3 (Section 2.2)</strong>.</p>
+<p>During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, speed and calm come from knowing exactly which decisions belong to your lane and which questions belong to another leader. This page defines core responsibilities, decision authority, and <strong>first-60-minute checklists</strong> for eight K-12 district role cards (seven core leadership and operational roles plus a pre-named isolation authority backup), aligned to <strong>NIST CSF 2.0 (<code>GV.RR</code>, <code>RS.MA</code>, <code>RS.CO</code>, <code>RS.MI</code>, <code>RC.CO</code>)</strong>, <strong>NIST SP 800-61 Rev. 3 (Section 2.2)</strong>, and <strong>CoSN</strong> emergency authority guidance.</p>
 <div class="callout callout-note">
 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
-<p><strong>Note for smaller districts:</strong> Many K-12 districts do not have seven separate full-time administrators for these functions. One leader (for example, the Technology Director) may hold both the CIO / IT Director and Cybersecurity Lead cards, or the Superintendent may also serve as Communications / PIO. Combine cards deliberately in <a href="../templates/contact-roster.csv">templates/contact-roster.csv</a> and always name a <strong>backup designee</strong> for every card so no single vacancy stalls a first-hour response.</p>
+<p><strong>Note for smaller districts:</strong> Many K-12 districts do not have separate full-time administrators for every function below. One leader (for example, the Technology Director) may hold both the CIO / IT Director and Cybersecurity Lead cards, or the Superintendent may also serve as Communications / PIO. Combine cards deliberately in <a href="../templates/contact-roster.csv">templates/contact-roster.csv</a> and always name a <strong>backup designee</strong> for every card - especially a <strong>Pre-Named Isolation Authority</strong> (Card 8) - so no single vacancy or unreachable leader stalls a first-hour response.</p>
 </div>
 </div>
 <h2 id="role-overview-matrix">Role Overview Matrix<a class="heading-anchor" href="#role-overview-matrix" aria-label="Link to section: Role Overview Matrix">#</a></h2>
@@ -238,6 +241,12 @@
 <td style="text-align:left">Payroll, Banking, Facilities &amp; Emergency Spend</td>
 <td style="text-align:left">Payroll fallback, bank fraud alerts, emergency procurement, transport/nutrition ops</td>
 <td style="text-align:left">Superintendent, CIO, Legal, Cyber Insurer</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>8. Pre-Named Isolation Authority (Designated Backup)</strong></td>
+<td style="text-align:left">Delegated First-Hour Containment (&quot;Pull the Plug&quot;)</td>
+<td style="text-align:left">Pre-approved network or system isolation when Superintendent or CIO / IT Director is unreachable (after life-safety check)</td>
+<td style="text-align:left">Cybersecurity Lead, Facilities / Safety, CIO / IT Director, Superintendent</td>
 </tr>
 </tbody>
 </table>
@@ -396,9 +405,69 @@
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Open a dedicated incident cost code to track emergency procurement, staff overtime, and vendor invoices for insurance and board reporting.</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm emergency spending authority with the Superintendent for rapid replacement hardware, hotspots, or backup equipment if needed.</span></li>
 </ul>
+<hr>
+<h2 id="8-pre-named-isolation-authority-designated-backup">8. Pre-Named Isolation Authority (Designated Backup)<a class="heading-anchor" href="#8-pre-named-isolation-authority-designated-backup" aria-label="Link to section: 8. Pre-Named Isolation Authority (Designated Backup)">#</a></h2>
+<p><strong>Role Summary:</strong> Holds <strong>written, pre-approved authority</strong> to isolate affected systems, network segments, or internet connections (&quot;pull the plug&quot;) during an active cybersecurity incident when the Superintendent or primary IT leader (CIO / IT Director) cannot be reached. Aligned to <strong>NIST CSF 2.0 (<code>GV.RR</code>, <code>RS.MA</code>, <code>RS.MI</code>)</strong>, <strong>NIST SP 800-61 Rev. 3 (Section 2.2)</strong>, and <strong>CoSN</strong> December 2026 emergency maintenance guidance, which recommends that IT leadership or a designated backup hold pre-approved authority to act and authorize necessary service interruptions without waiting for additional approval when immediate action is required.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Delegation Field</th>
+<th scope="col" style="text-align:left">Local Assignment (Complete Ahead of Time &amp; Keep Offline)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>District</strong></td>
+<td style="text-align:left"><code>[District name]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pre-Named Primary Designee</strong></td>
+<td style="text-align:left"><code>[Name, Title, Out-of-Band Cell / Backup Contact]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pre-Named Secondary Backup</strong></td>
+<td style="text-align:left"><code>[Name, Title, Out-of-Band Cell / Backup Contact]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Unreachable Trigger Window (Kit default, set locally)</strong></td>
+<td style="text-align:left"><code>[e.g., 10 to 15 minutes after attempting all primary and backup out-of-band contacts for CIO / IT Director and Superintendent]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Written Authorization &amp; Review Date</strong></td>
+<td style="text-align:left">`[Signed / Approved Date]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Pre-tabletop verification:</strong> Confirm the named primary and backup for network isolation ahead of every exercise on the <a href="../printables/pre-tabletop-contact-audit.html">10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit</a> (<a href="../printables/pre-tabletop-contact-audit.pdf">PDF</a>) and record their out-of-band contacts in <a href="../templates/contact-roster.csv">templates/contact-roster.csv</a>. Pair this delegation with a signed <a href="../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> (<a href="../printables/emergency-patch-preauthorization.pdf">PDF</a>) so emergency security updates do not stall either.</p>
+</blockquote>
+<h3 id="core-responsibilities-8">Core Responsibilities<a class="heading-anchor" href="#core-responsibilities-8" aria-label="Link to section: Core Responsibilities">#</a></h3>
+<ul>
+<li><strong>Verify the unreachable trigger:</strong> Activate delegated isolation authority only after attempting to reach the CIO / IT Director and Superintendent through every primary and backup channel on the offline out-of-band contact list within <code>[District name]</code>&#39;s defined attempt window (Kit default, set locally: 10 to 15 minutes during active ransomware encryption, lateral spread, or ongoing data exfiltration).</li>
+<li><strong>Apply scoped containment authority (surgical first, broad when required):</strong> Exercise pre-approved authority to quarantine specific endpoints, disable compromised accounts, isolate affected VLANs or public portals (surgical isolation), or disconnect core network segments / internet uplinks (broad isolation) when spread cannot be contained surgically.</li>
+<li><strong>Check life-safety dependencies first:</strong> Follow <strong>Decision Tree 2 (Do We Take Systems Offline?)</strong> in the <a href="incident-response-playbook.html">Incident Response Playbook</a> before cutting shared networks. Confirm analog or cellular 911 phone access, exterior door locks, bell/PA, intercoms, fire/security monitoring, and active state-testing impacts with Facilities / Safety and available building leaders before broad disconnection.</li>
+<li><strong>Preserve forensic evidence while isolating:</strong> Prefer network isolation (EDR containment, switch-port disable, VLAN/firewall block) over powering off live servers unless active encryption makes immediate halt unavoidable, and confirm offline or immutable backups remain protected.</li>
+<li><strong>Maintain full documentation:</strong> Record the exact timestamps of contact attempts, trigger decision, reason for isolation, specific systems or segments isolated, life-safety checks performed, and actions taken in <a href="../templates/incident-log.csv">templates/incident-log.csv</a>.</li>
+<li><strong>Notify leadership as soon as reachable:</strong> Continue out-of-band outreach and deliver a concise, verified-facts brief to the Superintendent and CIO / IT Director the moment either leader comes online, transferring Technical Incident Command cleanly upon handoff.</li>
+</ul>
+<h3 id="first-60-minute-checklist-8">First-60-Minute Checklist<a class="heading-anchor" href="#first-60-minute-checklist-8" aria-label="Link to section: First-60-Minute Checklist">#</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Confirm active spread, encryption, or ongoing exfiltration via a second technical source with the Cybersecurity Lead or on-call engineer.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Attempt to reach the CIO / IT Director and Superintendent via every listed out-of-band channel (cell call, SMS, backup email, backup executive designee) and log attempt timestamps in <a href="../templates/incident-log.csv">templates/incident-log.csv</a>.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Once the defined attempt window expires without contact (or immediately if pre-authorized for confirmed active encryption), announce activation of <strong>Pre-Named Isolation Authority</strong> to the response bridge and Scribe.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Run <strong>Decision Tree 2 (Do We Take Systems Offline?)</strong> in the <a href="incident-response-playbook.html">Incident Response Playbook</a>: prefer surgical isolation of affected hosts, VLANs, accounts, or portals; if broad network/internet isolation is required, verify 911 phones, doors, PA/intercoms, and emergency communications with Facilities / Safety first.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Direct IT staff to isolate networks without wiping logs or rebooting affected hosts unless required to halt active encryption, and verify offline/immutable backups remain disconnected from compromised credentials.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Log exact isolation time, justification, systems/segments taken offline, life-safety status, and any known school-day impacts in <a href="../templates/incident-log.csv">templates/incident-log.csv</a>.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Alert Legal / Data Privacy Officer, Communications / PIO, and available Cabinet leadership so holding communications, school operations, and <code>[Cyber insurer 24/7 hotline]</code> escalation continue without delay.</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Notify the Superintendent and CIO / IT Director immediately as soon as reachable, review all actions taken, and transition command cleanly.</span></li>
+</ul>
 <h2 id="related-resources">Related Resources<a class="heading-anchor" href="#related-resources" aria-label="Link to section: Related Resources">#</a></h2>
 <ul>
 <li><a href="../printables/role-cards-quick-sheet.html">Role Cards Quick Sheet One-Pager (Printable HTML)</a> | <a href="../printables/role-cards-quick-sheet.pdf">PDF</a></li>
+<li><a href="../printables/pre-tabletop-contact-audit.html">10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit (Printable HTML)</a> | <a href="../printables/pre-tabletop-contact-audit.pdf">PDF</a></li>
+<li><a href="../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> | <a href="../printables/emergency-patch-preauthorization.pdf">Printable PDF</a></li>
 <li><a href="incident-response-playbook.html">Incident Response Playbook</a></li>
 <li><a href="../templates/contact-roster.csv">Contact Roster CSV</a></li>
 <li><a href="scenarios/index.html">Tabletop Scenarios Hub</a></li>

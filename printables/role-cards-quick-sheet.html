@@ -115,13 +115,22 @@
       color: #475569;
     }
 
+    .card-header { padding: 9.5px 14px; }
+    h1 { font-size: 15pt; }
+    .stripe { margin-bottom: 7px; }
+    main { gap: 6.5px; }
+    .panel { padding: 6.5px 8.5px; }
+    table.mini { font-size: 7.9pt; }
+    table.mini th, table.mini td { padding: 2.8px 4.8px; line-height: 1.22; }
+    ul.list { font-size: 8.2pt; gap: 2.5px; }
+    .strip { padding: 5.5px 8.5px; font-size: 8pt; line-height: 1.35; }
   </style>
 </head>
 <body>
   <div class="page">
     <header class="card-header">
       <div>
-        <span class="badge">Quick Sheet | 7 District Roles</span>
+        <span class="badge">Quick Sheet | 8 District Roles</span>
         <h1>Incident Response Role Cards Summary</h1>
         <div class="meta">[District name] | Use during tabletops and real SEV-1 / SEV-2 activations | Full checklists: docs/role-cards.html</div>
       </div>
@@ -131,10 +140,10 @@
 
     <main>
       <section class="panel">
-        <h2 class="panel-head">First-60-Minute Responsibilities Across All Seven District Roles</h2>
+        <h2 class="panel-head">First-60-Minute Responsibilities Across All Eight District Role Cards</h2>
         <table class="mini">
           <thead>
-            <tr><th style="width:20%">District Role</th><th style="width:24%">Core Authority &amp; Lane</th><th style="width:56%">First-60-Minute Priority Actions</th></tr>
+            <tr><th style="width:21%">District Role</th><th style="width:24%">Core Authority &amp; Lane</th><th style="width:55%">First-60-Minute Priority Actions</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -172,6 +181,11 @@
               <td>Protects payroll, banking, procurement, transportation, nutrition, and facilities continuity.</td>
               <td>Verify payroll/AP/wire-transfer controls and bank fraud alerts; confirm cyber insurance policy number &amp; deductible; authorize emergency IR/hardware spend; coordinate bus routing, nutrition, and building systems.</td>
             </tr>
+            <tr>
+              <td><strong>8. Pre-Named Isolation Authority</strong><br><span style="color:#475569">Designated Backup</span></td>
+              <td>Written pre-approved authority to isolate systems ("pull the plug") when CIO or Superintendent is unreachable.</td>
+              <td>Log out-of-band outreach attempts until trigger window expires; check life-safety (911 phones, doors, PA) per Decision Tree 2; execute surgical or broad isolation while preserving volatile state; log time, reason &amp; systems in <code>incident-log.csv</code>; notify leaders once reachable.</td>
+            </tr>
           </tbody>
         </table>
       </section>
@@ -182,7 +196,7 @@
           <ul class="list">
             <li><strong>One verified source of truth:</strong> All roles work from the same timestamped status log maintained by the Scribe.</li>
             <li><strong>Separate facts from hypotheses:</strong> Label unconfirmed details clearly as "unverified" in every Cabinet and PIO update.</li>
-            <li><strong>Name a deputy for every role:</strong> Record a primary and backup designee on <code>templates/contact-roster.csv</code> before exercise day.</li>
+            <li><strong>Name a deputy for every role:</strong> Record a primary and backup designee on <code>templates/contact-roster.csv</code> and verify isolation authority on <code>pre-tabletop-contact-audit.pdf</code>.</li>
           </ul>
         </section>
 
@@ -197,14 +211,15 @@
       </div>
 
       <section class="strip">
-        <strong>Local Command &amp; Out-of-Band Bridge Assignment (Fill In Before Storing Offline):</strong><br>
-        Out-of-Band Voice / SMS Channel: _____________________________________ | Physical Command Room: _________________________<br>
-        Primary / Backup Scribe: _____________________________________________ | Last Roster Verification Date: ____________________
+        <strong>Local Command, Bridge &amp; Isolation Authority Assignment (Fill In Before Storing Offline):</strong><br>
+        Out-of-Band Voice / SMS Channel: ____________________________________ | Physical Command Room: _________________________<br>
+        Primary / Backup Scribe: ____________________________________________ | Last Roster Verification Date: ___________________<br>
+        Pre-Named Isolation Primary / Backup: ________________________________ | Attempt Window: ______ min | Pre-Auth Date: ________
       </section>
     </main>
 
     <footer class="card-footer">
-      <span>Cybersecurity Tabletop and Incident Response Kit | Full role cards: docs/role-cards.html</span>
+      <span>Cybersecurity Tabletop and Incident Response Kit | Full role cards: docs/role-cards.html | Audit: printables/pre-tabletop-contact-audit.html</span>
       <span>Content: CC BY 4.0 | Print and keep offline</span>
     </footer>
   </div>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency Security Patching Pre-Authorization Template | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Emergency Security Patching Pre-Authorization Template - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="../docs/incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="../docs/scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="../docs/role-cards.html">Role Cards</a>
+        <a class="header-link" href="../docs/standards-alignment.html">Standards</a>
+        <a class="header-link" href="../docs/using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../docs/index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../docs/standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../docs/using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../docs/incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../docs/role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../docs/multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../docs/scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="../docs/scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
+<li><a class="nav-link" href="../docs/scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="../docs/scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="../docs/scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="../docs/scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="../docs/scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="../docs/scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="emergency-patch-preauthorization.html" aria-current="page">Emergency patch pre-authorization</a></li>
+<li><a class="nav-link" href="../docs/sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="../docs/index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../docs/standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="../docs/using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../docs/incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="../docs/role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="../docs/multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../docs/scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="../docs/scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
+<li><a class="nav-link" href="../docs/scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="../docs/scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="../docs/scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="../docs/scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="../docs/scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="../docs/scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; sources</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="emergency-patch-preauthorization.html" aria-current="page">Emergency patch pre-authorization</a></li>
+<li><a class="nav-link" href="../docs/sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Templates &amp; sources</span></li><li aria-current="page"><span>Emergency patch pre-authorization</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--secondary">GV.RR &amp; PR.PS Pre-Auth</span>
+    <span class="journey-step-label">CSF 2.0: Govern (GV), Protect (PR), Respond (RS)</span>
+  </div>
+  <div class="journey-bar" role="img" aria-label="GV.RR &amp; PR.PS Pre-Auth: NIST CSF 2.0 functions Govern (GV), Protect (PR), Respond (RS)"><span class="journey-seg is-current" title="Govern (GV)"></span><span class="journey-seg" title="Identify (ID)"></span><span class="journey-seg is-current" title="Protect (PR)"></span><span class="journey-seg" title="Detect (DE)"></span><span class="journey-seg is-current" title="Respond (RS)"></span><span class="journey-seg" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Emergency Security Patching Pre-Authorization Template</h1>
+        </div>
+        <section class="printable-card-panel" aria-label="Print-ready Emergency Patch Pre-Authorization One-Pager">
+  <a class="printable-card-thumb" href="../printables/emergency-patch-preauthorization.pdf"><img src="../printables/emergency-patch-preauthorization.png" alt="Preview of the print-ready Emergency Patch Pre-Authorization One-Pager" loading="lazy"></a>
+  <div class="printable-card-info">
+    <h2>Print-ready Emergency Patch Pre-Authorization One-Pager</h2>
+    <p>Print or download a single-page US Letter pre-authorization form signed in advance by the Superintendent, IT leadership, and designated backup for emergency security patching outside normal maintenance windows.</p>
+    <div class="printable-card-actions">
+      <a class="btn btn-primary" href="../printables/emergency-patch-preauthorization.pdf">Download print-ready PDF</a>
+      <a class="btn btn-secondary" href="../printables/emergency-patch-preauthorization.html">Open printable layout (HTML)</a>
+    </div>
+  </div>
+</section>
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#1-document-control">1. Document Control</a></li>
+<li><a class="page-toc-link" href="#2-purpose">2. Purpose</a></li>
+<li><a class="page-toc-link" href="#3-scope-of-qualifying-emergency-updates">3. Scope of Qualifying Emergency Updates</a></li>
+<li><a class="page-toc-link" href="#4-authorized-personnel-primary-and-designated-backup">4. Authorized Personnel (Primary and Designated Backup)</a></li>
+<li><a class="page-toc-link" href="#5-pre-authorized-actions">5. Pre-Authorized Actions</a></li>
+<li><a class="page-toc-link" href="#6-life-safety-essential-services-coordination-and-communication-expectations">6. Life-Safety, Essential Services Coordination, and Communication Expectations</a></li>
+<li><a class="page-toc-link" href="#7-documentation-and-emergency-patch-log">7. Documentation and Emergency Patch Log</a></li>
+<li><a class="page-toc-link" href="#8-review-cadence">8. Review Cadence</a></li>
+<li><a class="page-toc-link" href="#9-advance-signatures">9. Advance Signatures</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>This one-page pre-authorization template is designed to be reviewed and <strong>signed ahead of time by the Superintendent</strong> so <code>[District name]</code> IT leadership - or a named designated backup - can install urgent security updates and authorize brief service interruptions outside normal maintenance windows without waiting for additional executive approval.</p>
+<p>It is grounded in <strong>NIST CSF 2.0 (<code>GV.PO</code>, <code>GV.RR</code>, <code>PR.PS</code>, <code>RS.MA</code>, <code>RS.MI</code>)</strong>, <strong>NIST SP 800-61 Rev. 3</strong>, and CoSN&#39;s December 2026 brief, <em><a href="https://www.cosn.org/wp-content/uploads/2026/12/When-Cybersecurity-Maintenance-Takes-Priority-Over-Scheduled-Maintenance.pdf" rel="noopener">When Cybersecurity Maintenance Takes Priority Over Scheduled Maintenance: What District Leaders Need to Know<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a></em>.</p>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Why advance authorization matters:</strong> According to CVE data cited in CoSN&#39;s December 2026 brief, 48,150 vulnerabilities were publicly disclosed in 2025, compared with more than 119,000 through December 16, 2026, and attackers now exploit newly disclosed flaws within minutes to hours. Waiting for a scheduled maintenance window or multi-step approval chain leaves district systems exposed during the narrow window when emergency patching can prevent an intrusion.</p>
+</div>
+</div>
+<blockquote>
+<p><strong>Print and sign offline:</strong> Use the companion <a href="../printables/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization One-Pager (Printable HTML)</a> | <a href="../printables/emergency-patch-preauthorization.pdf">PDF</a> to capture advance signatures and keep a signed copy in <code>[District name]</code>&#39;s offline incident response binder alongside <a href="contact-roster.csv">templates/contact-roster.csv</a>.</p>
+</blockquote>
+<hr>
+<h2 id="1-document-control">1. Document Control<a class="heading-anchor" href="#1-document-control" aria-label="Link to section: 1. Document Control">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Field</th>
+<th scope="col" style="text-align:left">Local Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>District</strong></td>
+<td style="text-align:left"><code>[District name]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Effective Date</strong></td>
+<td style="text-align:left"><code>[YYYY-MM-DD]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Review / Expiration Date (Kit default: annual)</strong></td>
+<td style="text-align:left"><code>[YYYY-MM-DD]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Related Policy / Playbook Reference</strong></td>
+<td style="text-align:left"><code>[District IT Security / Change Management Policy &amp; Incident Response Playbook]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="2-purpose">2. Purpose<a class="heading-anchor" href="#2-purpose" aria-label="Link to section: 2. Purpose">#</a></h2>
+<p>This standing pre-authorization grants <code>[District name]</code> IT leadership and a named designated backup advance authority to deploy emergency security patches, apply vendor-recommended mitigations, and authorize necessary short service interruptions outside scheduled maintenance windows when immediate action is required to protect district networks, campuses, and student or staff data.</p>
+<h2 id="3-scope-of-qualifying-emergency-updates">3. Scope of Qualifying Emergency Updates<a class="heading-anchor" href="#3-scope-of-qualifying-emergency-updates" aria-label="Link to section: 3. Scope of Qualifying Emergency Updates">#</a></h2>
+<p>This pre-authorization applies to urgent security remediation across district-managed systems (including internet-facing portals and web servers, identity providers and single sign-on, VPN and remote access gateways, firewalls and network edge appliances, domain controllers, student information and ERP/payroll servers, backup systems, and critical endpoints) when one or more of the following conditions exist:</p>
+<ul>
+<li><strong>Active exploitation:</strong> A vulnerability is confirmed or credibly reported as actively exploited in the wild (for example, listed in a CISA, MS-ISAC, or vendor urgent security advisory).</li>
+<li><strong>Critical exposure with rapid exploit window:</strong> A critical or high-severity vulnerability affects an internet-facing or core identity/infrastructure service where public exploit code is available or automated scanning is underway.</li>
+<li><strong>Vendor emergency release:</strong> A vendor issues an out-of-band or emergency security patch, configuration workaround, or temporary service-restriction guidance that cannot safely wait for the next regular maintenance window.</li>
+</ul>
+<h2 id="4-authorized-personnel-primary-and-designated-backup">4. Authorized Personnel (Primary and Designated Backup)<a class="heading-anchor" href="#4-authorized-personnel-primary-and-designated-backup" aria-label="Link to section: 4. Authorized Personnel (Primary and Designated Backup)">#</a></h2>
+<p>Consistent with CoSN guidance that IT leadership or a designated backup should hold pre-approved authority to act when immediate action is needed, <code>[District name]</code> assigns the following named designees:</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Role</th>
+<th scope="col" style="text-align:left">Name &amp; Title</th>
+<th scope="col" style="text-align:left">Out-of-Band Cell / Backup Contact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Primary Authority (IT Leadership / CIO / IT Director)</strong></td>
+<td style="text-align:left"><code>[Name, Title]</code></td>
+<td style="text-align:left"><code>[Cell # / Backup Email]</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Designated Backup (Authorized When Primary Is Unreachable or Unavailable)</strong></td>
+<td style="text-align:left"><code>[Name, Title]</code></td>
+<td style="text-align:left"><code>[Cell # / Backup Email]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Pair with isolation authority:</strong> Confirm that the designated backup above aligns with <a href="../docs/role-cards.html">Role Card 8: Pre-Named Isolation Authority (Designated Backup)</a> and the <a href="../printables/pre-tabletop-contact-audit.html">10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit</a> so emergency patching and emergency network isolation have clear, written owners.</p>
+</blockquote>
+<h2 id="5-pre-authorized-actions">5. Pre-Authorized Actions<a class="heading-anchor" href="#5-pre-authorized-actions" aria-label="Link to section: 5. Pre-Authorized Actions">#</a></h2>
+<p>When qualifying conditions in Section 3 are met, the Primary Authority - or the Designated Backup if the Primary Authority is unreachable or unavailable - is pre-authorized to act <strong>without waiting for additional executive approval</strong> to:</p>
+<ol>
+<li>Deploy emergency vendor security patches, firmware updates, or urgent mitigating controls (such as firewall, WAF, or access-restriction rules) outside normal maintenance windows.</li>
+<li>Authorize necessary short service interruptions, controlled restarts, or temporary suspension of exposed portals to close the vulnerability safely.</li>
+<li>Capture forensic logs, configuration snapshots, or system backups before patching whenever prior exploitation is suspected, and initiate threat hunting (remembering that patching closes the flaw but does not evict an intruder already inside).</li>
+</ol>
+<h2 id="6-life-safety-essential-services-coordination-and-communication-expectations">6. Life-Safety, Essential Services Coordination, and Communication Expectations<a class="heading-anchor" href="#6-life-safety-essential-services-coordination-and-communication-expectations" aria-label="Link to section: 6. Life-Safety, Essential Services Coordination, and Communication Expectations">#</a></h2>
+<p>Even during urgent security maintenance, student and staff safety come first:</p>
+<ul>
+<li><strong>Life-safety and essential services check first:</strong> Before authorizing any restart or service interruption that could affect campus connectivity, coordinate with Facilities / Safety and affected building leaders to verify continuity or fallback for <strong>phones and 911 calling, intercoms and bell/PA systems, exterior door access and security controls, emergency communications, and active state testing windows</strong>.</li>
+<li><strong>Prompt stakeholder notification:</strong> Notify the <strong>Superintendent, Building Principals (for campus-facing impacts), and Communications / PIO</strong> as soon as practicable - and ahead of any user-facing outage whenever timing allows - summarizing which systems are affected, expected interruption duration, fallback options, and confirmation once services return to normal.</li>
+</ul>
+<h2 id="7-documentation-and-emergency-patch-log">7. Documentation and Emergency Patch Log<a class="heading-anchor" href="#7-documentation-and-emergency-patch-log" aria-label="Link to section: 7. Documentation and Emergency Patch Log">#</a></h2>
+<p>Every emergency patch or unscheduled security interruption executed under this pre-authorization must be logged within 24 hours (in the table below, <a href="incident-log.csv">templates/incident-log.csv</a> if tied to an active incident, or <code>[District name]</code>&#39;s change management log):</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Date / Time</th>
+<th scope="col" style="text-align:left">Affected System(s)</th>
+<th scope="col" style="text-align:left">CVE or Advisory ID</th>
+<th scope="col" style="text-align:left">Reason / Urgency</th>
+<th scope="col" style="text-align:left">Interruption (Duration &amp; Impact)</th>
+<th scope="col" style="text-align:left">Notified Parties</th>
+<th scope="col" style="text-align:left">Logged / Verified By</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>[YYYY-MM-DD HH:MM]</code></td>
+<td style="text-align:left"><code>[System / service]</code></td>
+<td style="text-align:left"><code>[CVE / CISA / Vendor ID]</code></td>
+<td style="text-align:left"><code>[Active exploit / critical flaw]</code></td>
+<td style="text-align:left"><code>[e.g., 15 min portal restart]</code></td>
+<td style="text-align:left"><code>[Supt, Principals, PIO]</code></td>
+<td style="text-align:left"><code>[Name / Role]</code></td>
+</tr>
+<tr>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+<tr>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+<td class="fill-cell" style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="8-review-cadence">8. Review Cadence<a class="heading-anchor" href="#8-review-cadence" aria-label="Link to section: 8. Review Cadence">#</a></h2>
+<p>This pre-authorization shall be reviewed and re-signed <strong>annually</strong> (Kit default, set locally), and updated promptly whenever there is a change in the Superintendent, CIO / IT Director, or Designated Backup, or following any emergency patching event or tabletop after-action review.</p>
+<h2 id="9-advance-signatures">9. Advance Signatures<a class="heading-anchor" href="#9-advance-signatures" aria-label="Link to section: 9. Advance Signatures">#</a></h2>
+<p>By signing below ahead of an emergency, <code>[District name]</code> leadership authorizes the scope, safeguards, and communication duties documented in this template.</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Role</th>
+<th scope="col" style="text-align:left">Printed Name &amp; Title</th>
+<th scope="col" style="text-align:left">Signature</th>
+<th scope="col" style="text-align:left">Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Superintendent (Signed in Advance)</strong></td>
+<td style="text-align:left"><code>[Superintendent name]</code></td>
+<td style="text-align:left">_____________________________</td>
+<td style="text-align:left"><code>____ / ____ / ______</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>IT Leadership (CIO / IT Director)</strong></td>
+<td style="text-align:left"><code>[CIO / IT Director name]</code></td>
+<td style="text-align:left">_____________________________</td>
+<td style="text-align:left"><code>____ / ____ / ______</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Designated Backup</strong></td>
+<td style="text-align:left"><code>[Designated backup name]</code></td>
+<td style="text-align:left">_____________________________</td>
+<td style="text-align:left"><code>____ / ____ / ______</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<p><em>Attribution: Grounded in CoSN&#39;s December 2026 brief, <a href="https://www.cosn.org/wp-content/uploads/2026/12/When-Cybersecurity-Maintenance-Takes-Priority-Over-Scheduled-Maintenance.pdf" rel="noopener">When Cybersecurity Maintenance Takes Priority Over Scheduled Maintenance: What District Leaders Need to Know<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, NIST CSF 2.0, and NIST SP 800-61 Rev. 3. Not legal advice; adapt to <code>[District name]</code> board policy and change-management procedures.</em></p>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="comms-templates.html"><span class="pager-dir">Previous</span><span class="pager-title">Communications templates</span></a>
+<a class="pager-link pager-link--next" href="../docs/using-with-ai-tools.html"><span class="pager-dir">Next</span><span class="pager-title">Use with AI assistants</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  
+</body>
+</html>

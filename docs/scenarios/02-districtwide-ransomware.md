@@ -1,6 +1,6 @@
 # Scenario 02: Districtwide Ransomware
 
-**Duration:** 60 to 90 minutes (5 core injects plus optional `T+75` inject)  
+**Duration:** 60 to 90 minutes (5 core injects, optional first-hour "Leader Is Unreachable" inject, plus optional `T+75` inject)  
 **Scenario Summary:** At 5:45 AM on a school morning, IT discovers active ransomware encryption across core district servers, knocking out the student information system (SIS), payroll processing, and district file shares. A ransom note threatens to publish stolen student and employee records unless `[District name]` pays within 72 hours.
 
 > **Facilitator note:** This is the highest-value executive tabletop in the kit. Include the Superintendent, Cabinet, Principals, Legal, Communications, and Finance alongside IT so leadership practices school-day continuity and external escalation before an emergency hits.
@@ -24,11 +24,12 @@
 | **Legal / Data Privacy Officer** | Required | Cyber insurer/breach counsel engagement, privilege, extortion/law enforcement coordination, statutory review. |
 | **Building Principals** | Required | Life-safety verification (911 phones, doors, PA/bells), paper attendance, offline instruction, campus calm. |
 | **Finance / Operations** | Required | Payroll continuity, bus routing/nutrition fallback, insurance policy details, emergency procurement. |
+| **Pre-Named Isolation Authority (Designated Backup)** | Recommended | Tests written delegated containment authority if the Superintendent or CIO / IT Director is unreachable during the first hour. |
 | **External Partners (Optional)** | Recommended for joint drills | City/county IT, state CISO/IT agency, CISA regional staff, or local law enforcement observer. |
 
 ## Setup and Materials
 
-- Printed copies of the [First-Hour Incident Response One-Pager](../../printables/first-hour-incident-response.pdf) and [Role Cards Quick Sheet](../../printables/role-cards-quick-sheet.pdf)
+- Printed copies of the [First-Hour Incident Response One-Pager](../../printables/first-hour-incident-response.pdf), [Role Cards Quick Sheet](../../printables/role-cards-quick-sheet.pdf), and [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit](../../printables/pre-tabletop-contact-audit.pdf)
 - Printed offline copy of `[District name]`'s [Contact Roster](../../templates/contact-roster.csv) (including cyber insurance policy number and 24/7 hotline)
 - Scribe copy of [templates/incident-log.csv](../../templates/incident-log.csv)
 - Evaluator copy of [templates/tabletop-readiness-checklist.csv](../../templates/tabletop-readiness-checklist.csv)
@@ -57,6 +58,30 @@ It is Wednesday at 5:45 AM; buses roll at 6:30 AM and first bells ring at 7:45 A
 
 #### Facilitator Notes
 This inject tests pre-dawn readiness. Ask: *"Where are the cell numbers for the Superintendent, Legal Counsel, Principals, and Cyber Insurer stored right now? If your network is down at 5:45 AM, can you reach them in 5 minutes?"*
+
+---
+
+### Optional First-Hour Inject (`T+15` Variant): Leader Is Unreachable
+
+> **Facilitator option:** Drop this inject into the first hour (right after Inject 1 or folded into Inject 2) whenever you want to stress-test delegated containment authority. Choose whichever primary leader makes the exercise most realistic for `[District name]` - either the **Superintendent** or the **CIO / IT Director** (or both for the first 20 minutes). Facilitators can also reuse this inject in any other scenario in this kit (see the [Facilitator Guide](facilitator-guide.md)).
+
+**Scenario Update (Read Aloud):**  
+It is now 5:58 AM - 13 minutes after the first ransomware alert, and 32 minutes before buses roll. Encryption is visibly spreading across additional virtual servers and shared drives every few minutes. Your team has tried the primary and backup cell numbers on the out-of-band contact list three times, but `[the CIO / IT Director is on an overnight flight with no connectivity / the Superintendent is out of cell range at a conference and cannot be reached]`. An engineer asks on the bridge: *"Should we wait until we reach `[the CIO / Superintendent]` before cutting core network segments, or does someone on this call have written authority to isolate systems right now?"*
+
+#### Role-Specific Discussion Prompts
+- **Pre-Named Isolation Authority (Designated Backup) & Cybersecurity Lead:** Does `[District name]` have a pre-named person with **written authority** to isolate core network segments or disconnect internet uplinks without waiting for executive sign-off? If yes, who is named, what is the trigger window before acting, and how do you execute Decision Tree 2 (taking systems offline) while checking life-safety dependencies first?
+- **Remaining Leadership (Cabinet / Legal / Finance / Principals):** If nobody in the room is sure who can "pull the plug," what happens to the clock over the next 15 to 20 minutes while people wait, debate, or keep calling voicemail? Who makes the interim school-operations call if the Superintendent is still unreachable at 6:20 AM?
+- **Scribe & Incident Command:** What exact timestamps, unsuccessful outreach attempts, isolation rationale, and affected systems must be recorded in [templates/incident-log.csv](../../templates/incident-log.csv) so the unreachable leader gets a clean briefing the moment they come online?
+
+#### Expected Actions
+- Confirm whether a named backup holds pre-approved written authority under **Role Card 8: Pre-Named Isolation Authority (Designated Backup)** ([Role Cards](../role-cards.md)) and matches the owner recorded on the [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit](../../printables/pre-tabletop-contact-audit.pdf), aligned with **NIST CSF 2.0 (`GV.RR`, `RS.MA`, `RS.MI`)**, **NIST SP 800-61 Rev. 3**, and **CoSN** emergency authority guidance.
+- Enforce a clear, pre-agreed attempt window (Kit default, set locally: 10 to 15 minutes across out-of-band contacts) rather than letting active ransomware encrypt more servers and backups while waiting indefinitely for an unreachable executive.
+- Follow **Decision Tree 2 (Do We Take Systems Offline?)** in the [Incident Response Playbook](../incident-response-playbook.md): isolate affected hosts and VLANs surgically where possible, and verify analog/cellular 911 phones, exterior doors, and bell/PA dependencies with Facilities / Safety before any broad network cut.
+- Document contact-attempt times, trigger decision, justification, systems isolated, and evidence preserved in [templates/incident-log.csv](../../templates/incident-log.csv), and keep attempting out-of-band outreach so the Superintendent and CIO / IT Director are briefed immediately when reachable.
+- If no written delegation exists today, log that gap explicitly as a high-priority 30-day corrective action for the After-Action Report.
+
+#### Facilitator Notes
+Watch the clock during this inject. Every minute participants spend hesitating, debating whether someone "might get in trouble," or trying a fourth phone number represents more servers encrypted and less time before the 6:30 AM bus rollout. If the room discovers that authority is informal or undocumented, highlight it as a high-value tabletop win and point directly to Role Card 8 ([docs/role-cards.md](../role-cards.md)) and the [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit](../../printables/pre-tabletop-contact-audit.pdf).
 
 ---
 
@@ -162,7 +187,7 @@ Two weeks after recovery, the School Board holds a regular public meeting. Commu
 
 Use the final 10 to 15 minutes to capture immediate observations for [templates/after-action-report.md](../../templates/after-action-report.md):
 
-1. Could `[District name]` reach all seven leadership roles and its cyber insurer before 6:00 AM if district email and phones were down?
+1. Could `[District name]` reach all leadership roles and its cyber insurer before 6:00 AM if district email and phones were down - and if the Superintendent or CIO / IT Director were unreachable, did a pre-named backup have written authority to isolate systems without losing critical minutes?
 2. Did we know which life-safety and building systems (911 phones, doors, bells, HVAC, bus routing) depend on the central data center?
 3. Are our backups genuinely immutable and protected by separate credentials, and when was the last verified full restore test?
 4. Do we have a tested offline backup plan for payroll and school-day attendance?

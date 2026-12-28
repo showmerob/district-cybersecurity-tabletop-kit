@@ -31,7 +31,7 @@
 - `[District name]` local [Contact Roster](../../templates/contact-roster.csv)
 - Scribe copy of [templates/incident-log.csv](../../templates/incident-log.csv)
 - Evaluator copy of [templates/tabletop-readiness-checklist.csv](../../templates/tabletop-readiness-checklist.csv)
-- Reference copies of [templates/comms-templates.md](../../templates/comms-templates.md) and [templates/after-action-report.md](../../templates/after-action-report.md)
+- Reference copies of [templates/comms-templates.md](../../templates/comms-templates.md), [templates/after-action-report.md](../../templates/after-action-report.md), and `[District name]`'s signed [Emergency Patch Pre-Authorization Template](../../templates/emergency-patch-preauthorization.md) ([PDF](../../printables/emergency-patch-preauthorization.pdf))
 
 ---
 
@@ -51,11 +51,11 @@ It is Monday at 1:15 PM during the school day. `[District name]`'s Cybersecurity
 #### Expected Actions
 - Open [templates/incident-log.csv](../../templates/incident-log.csv) at **`SEV-2` (High)** due to active internet-wide exploitation of a critical vulnerability.
 - Immediately audit all external IPs, reverse proxies, DMZ servers, and department-run web apps to compile a complete list of instances running `[Web Server Software Y]`.
-- Authorize emergency change procedures: snapshot/back up current server state and logs **before** patching, apply vendor-recommended WAF/firewall mitigations or temporarily block untrusted internet access where patching cannot happen within the hour.
+- Authorize emergency change procedures using `[District name]`'s pre-approved [Emergency Patch Pre-Authorization Template](../../templates/emergency-patch-preauthorization.md) (or designated backup authority if the CIO is unreachable): snapshot/back up current server state and logs **before** patching, apply vendor-recommended WAF/firewall mitigations or temporarily block untrusted internet access where patching cannot happen within the hour.
 - Alert PIO and Superintendent on potential brief downtime for public web services.
 
 #### Facilitator Notes
-Ask IT candidly: *"How confident are we that no school, athletics site, or facilities contractor spun up a separate public-facing web server that is not on our central inventory?"*
+Ask IT candidly: *"How confident are we that no school, athletics site, or facilities contractor spun up a separate public-facing web server that is not on our central inventory?"* If you want to test delegated authority under pressure, you can also drop the optional "Leader Is Unreachable" twist from [Scenario 02](02-districtwide-ransomware.md#optional-first-hour-inject-t-15-variant-leader-is-unreachable) here to confirm whether a designated backup is pre-authorized to patch or isolate public servers.
 
 ---
 
@@ -177,3 +177,4 @@ Use the final 10 to 15 minutes to capture immediate observations for [templates/
 - [After-Action Report and Improvement Plan](../../templates/after-action-report.md)
 - [Communications Templates](../../templates/comms-templates.md)
 - [Contact Roster CSV](../../templates/contact-roster.csv)
+- [Emergency Patch Pre-Authorization Template](../../templates/emergency-patch-preauthorization.md) | [Printable PDF](../../printables/emergency-patch-preauthorization.pdf)

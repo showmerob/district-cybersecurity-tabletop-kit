@@ -58,6 +58,7 @@ The defensive takeaway is practical: these tools generally exploit familiar weak
 - **Apply least privilege:** Limit over-privileged accounts, service accounts, and application permissions so a compromised account cannot quickly reach identity or administrative systems (`PR.AA`).
 - **Detect high-velocity automated reconnaissance and scanning:** Collect and retain web, WAF, identity provider, and firewall logs, and alert on bursts of varied requests, rapid retries, unusual error rates, and spikes in failed sign-ins across multiple portals (`DE.CM`, `DE.AE`).
 - **Make after-hours alerts actionable:** Confirm who receives and escalates alerts overnight, on weekends, and during breaks.
+- **Pre-authorize emergency patching and isolation in writing:** Because CVE disclosures grew from 48,150 in 2025 to more than 119,000 through December 16, 2026 and attacks against newly disclosed vulnerabilities occur within minutes to hours ([CoSN December 2026 brief](https://www.cosn.org/wp-content/uploads/2026/12/When-Cybersecurity-Maintenance-Takes-Priority-Over-Scheduled-Maintenance.pdf)), give IT leadership and a designated backup advance written authority to deploy emergency security updates and authorize necessary short service interruptions without waiting for additional approval (`GV.PO`, `GV.RR`, `PR.PS`). Use the [Emergency Patch Pre-Authorization Template](../templates/emergency-patch-preauthorization.md) ([Printable PDF](../printables/emergency-patch-preauthorization.pdf)) and name an isolation backup under [Role Card 8: Pre-Named Isolation Authority](role-cards.md).
 
 ### During the First 15 to 60 Minutes
 
@@ -192,6 +193,8 @@ flowchart TD
 
 *Diagram description: Decision tree for deciding whether to take systems offline. Question 1 asks if active lateral spread, encryption, or ongoing exfiltration is occurring; if not, preserve logs and avoid taking core systems offline. If yes, Question 2 asks if surgical isolation of specific hosts, VLANs, accounts, or a single public service is sufficient; if yes, perform surgical isolation while keeping unaffected schools online. If spread is broad, Question 3 checks whether life-safety systems (911 phones, bells/PA, door locks, fire/security) depend on the network; if yes, verify analog or cellular backups and manual procedures with Facilities and the Superintendent first, then execute an emergency segment or internet cut approved by the CIO and Superintendent.*
 
+> **Note when a primary leader is unreachable:** If the Superintendent or CIO / IT Director cannot be reached during active spread or encryption after attempting the offline out-of-band contact list, the district's pre-named backup under [Role Card 8: Pre-Named Isolation Authority (Designated Backup)](role-cards.md) executes Decision Tree 2 using advance written authority, logs all timestamps and isolated systems in [templates/incident-log.csv](../templates/incident-log.csv), and briefs leadership immediately as soon as reachable. For emergency security updates outside scheduled maintenance windows, use `[District name]`'s signed [Emergency Patch Pre-Authorization Template](../templates/emergency-patch-preauthorization.md) ([Printable PDF](../printables/emergency-patch-preauthorization.pdf)).
+
 ### Decision Tree 3: When to Call Outside Help
 
 External partners are most helpful when contacted early, before critical logs roll over or insurance notice deadlines pass.
@@ -255,6 +258,7 @@ If a threat actor leaves a ransom note, contacts district leadership, or threate
 ## Related Kit Resources
 
 - [First-Hour Incident Response One-Pager (Printable HTML)](../printables/first-hour-incident-response.html) | [PDF](../printables/first-hour-incident-response.pdf)
+- [Emergency Patch Pre-Authorization Template](../templates/emergency-patch-preauthorization.md) | [Printable HTML](../printables/emergency-patch-preauthorization.html) | [PDF](../printables/emergency-patch-preauthorization.pdf)
 - [Role Cards and First-60-Minute Checklists](role-cards.md)
 - [Multi-Agency Coordination Guide](multi-agency-coordination.md)
 - [Tabletop Scenarios Hub](scenarios/index.md)

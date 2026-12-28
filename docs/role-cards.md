@@ -1,8 +1,8 @@
 # Incident Response Role Cards
 
-During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, speed and calm come from knowing exactly which decisions belong to your lane and which questions belong to another leader. This page defines core responsibilities, decision authority, and **first-60-minute checklists** for seven K-12 district roles, aligned to **NIST CSF 2.0 (`GV.RR`, `RS.MA`, `RS.CO`, `RC.CO`)** and **NIST SP 800-61 Rev. 3 (Section 2.2)**.
+During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, speed and calm come from knowing exactly which decisions belong to your lane and which questions belong to another leader. This page defines core responsibilities, decision authority, and **first-60-minute checklists** for eight K-12 district role cards (seven core leadership and operational roles plus a pre-named isolation authority backup), aligned to **NIST CSF 2.0 (`GV.RR`, `RS.MA`, `RS.CO`, `RS.MI`, `RC.CO`)**, **NIST SP 800-61 Rev. 3 (Section 2.2)**, and **CoSN** emergency authority guidance.
 
-> **Note for smaller districts:** Many K-12 districts do not have seven separate full-time administrators for these functions. One leader (for example, the Technology Director) may hold both the CIO / IT Director and Cybersecurity Lead cards, or the Superintendent may also serve as Communications / PIO. Combine cards deliberately in [templates/contact-roster.csv](../templates/contact-roster.csv) and always name a **backup designee** for every card so no single vacancy stalls a first-hour response.
+> **Note for smaller districts:** Many K-12 districts do not have separate full-time administrators for every function below. One leader (for example, the Technology Director) may hold both the CIO / IT Director and Cybersecurity Lead cards, or the Superintendent may also serve as Communications / PIO. Combine cards deliberately in [templates/contact-roster.csv](../templates/contact-roster.csv) and always name a **backup designee** for every card - especially a **Pre-Named Isolation Authority** (Card 8) - so no single vacancy or unreachable leader stalls a first-hour response.
 
 ## Role Overview Matrix
 
@@ -15,6 +15,7 @@ During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, spe
 | **5. Legal / Data Privacy Officer** | Statutory Compliance, Privilege & Vendor DPAs | Breach counsel engagement, legal privilege, statutory notice review, DPA enforcement | Superintendent, CIO, Cyber Insurer, Law Enforcement |
 | **6. Building Principals** | Campus Continuity & Student Safety | Building offline operations, front-office scripts, student safety verification | Superintendent, PIO, IT Help Desk, Facilities |
 | **7. Finance / Operations** | Payroll, Banking, Facilities & Emergency Spend | Payroll fallback, bank fraud alerts, emergency procurement, transport/nutrition ops | Superintendent, CIO, Legal, Cyber Insurer |
+| **8. Pre-Named Isolation Authority (Designated Backup)** | Delegated First-Hour Containment ("Pull the Plug") | Pre-approved network or system isolation when Superintendent or CIO / IT Director is unreachable (after life-safety check) | Cybersecurity Lead, Facilities / Safety, CIO / IT Director, Superintendent |
 
 ---
 
@@ -174,9 +175,45 @@ During a real cybersecurity incident or a 60 to 90 minute tabletop exercise, spe
 - [ ] Open a dedicated incident cost code to track emergency procurement, staff overtime, and vendor invoices for insurance and board reporting.
 - [ ] Confirm emergency spending authority with the Superintendent for rapid replacement hardware, hotspots, or backup equipment if needed.
 
+---
+
+## 8. Pre-Named Isolation Authority (Designated Backup)
+
+**Role Summary:** Holds **written, pre-approved authority** to isolate affected systems, network segments, or internet connections ("pull the plug") during an active cybersecurity incident when the Superintendent or primary IT leader (CIO / IT Director) cannot be reached. Aligned to **NIST CSF 2.0 (`GV.RR`, `RS.MA`, `RS.MI`)**, **NIST SP 800-61 Rev. 3 (Section 2.2)**, and **CoSN** December 2026 emergency maintenance guidance, which recommends that IT leadership or a designated backup hold pre-approved authority to act and authorize necessary service interruptions without waiting for additional approval when immediate action is required.
+
+| Delegation Field | Local Assignment (Complete Ahead of Time & Keep Offline) |
+| :--- | :--- |
+| **District** | `[District name]` |
+| **Pre-Named Primary Designee** | `[Name, Title, Out-of-Band Cell / Backup Contact]` |
+| **Pre-Named Secondary Backup** | `[Name, Title, Out-of-Band Cell / Backup Contact]` |
+| **Unreachable Trigger Window (Kit default, set locally)** | `[e.g., 10 to 15 minutes after attempting all primary and backup out-of-band contacts for CIO / IT Director and Superintendent]` |
+| **Written Authorization & Review Date** | `[Signed / Approved Date] | Next Review: [Annual Date]` |
+
+> **Pre-tabletop verification:** Confirm the named primary and backup for network isolation ahead of every exercise on the [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit](../printables/pre-tabletop-contact-audit.html) ([PDF](../printables/pre-tabletop-contact-audit.pdf)) and record their out-of-band contacts in [templates/contact-roster.csv](../templates/contact-roster.csv). Pair this delegation with a signed [Emergency Patch Pre-Authorization Template](../templates/emergency-patch-preauthorization.md) ([PDF](../printables/emergency-patch-preauthorization.pdf)) so emergency security updates do not stall either.
+
+### Core Responsibilities
+- **Verify the unreachable trigger:** Activate delegated isolation authority only after attempting to reach the CIO / IT Director and Superintendent through every primary and backup channel on the offline out-of-band contact list within `[District name]`'s defined attempt window (Kit default, set locally: 10 to 15 minutes during active ransomware encryption, lateral spread, or ongoing data exfiltration).
+- **Apply scoped containment authority (surgical first, broad when required):** Exercise pre-approved authority to quarantine specific endpoints, disable compromised accounts, isolate affected VLANs or public portals (surgical isolation), or disconnect core network segments / internet uplinks (broad isolation) when spread cannot be contained surgically.
+- **Check life-safety dependencies first:** Follow **Decision Tree 2 (Do We Take Systems Offline?)** in the [Incident Response Playbook](incident-response-playbook.md) before cutting shared networks. Confirm analog or cellular 911 phone access, exterior door locks, bell/PA, intercoms, fire/security monitoring, and active state-testing impacts with Facilities / Safety and available building leaders before broad disconnection.
+- **Preserve forensic evidence while isolating:** Prefer network isolation (EDR containment, switch-port disable, VLAN/firewall block) over powering off live servers unless active encryption makes immediate halt unavoidable, and confirm offline or immutable backups remain protected.
+- **Maintain full documentation:** Record the exact timestamps of contact attempts, trigger decision, reason for isolation, specific systems or segments isolated, life-safety checks performed, and actions taken in [templates/incident-log.csv](../templates/incident-log.csv).
+- **Notify leadership as soon as reachable:** Continue out-of-band outreach and deliver a concise, verified-facts brief to the Superintendent and CIO / IT Director the moment either leader comes online, transferring Technical Incident Command cleanly upon handoff.
+
+### First-60-Minute Checklist
+- [ ] Confirm active spread, encryption, or ongoing exfiltration via a second technical source with the Cybersecurity Lead or on-call engineer.
+- [ ] Attempt to reach the CIO / IT Director and Superintendent via every listed out-of-band channel (cell call, SMS, backup email, backup executive designee) and log attempt timestamps in [templates/incident-log.csv](../templates/incident-log.csv).
+- [ ] Once the defined attempt window expires without contact (or immediately if pre-authorized for confirmed active encryption), announce activation of **Pre-Named Isolation Authority** to the response bridge and Scribe.
+- [ ] Run **Decision Tree 2 (Do We Take Systems Offline?)** in the [Incident Response Playbook](incident-response-playbook.md): prefer surgical isolation of affected hosts, VLANs, accounts, or portals; if broad network/internet isolation is required, verify 911 phones, doors, PA/intercoms, and emergency communications with Facilities / Safety first.
+- [ ] Direct IT staff to isolate networks without wiping logs or rebooting affected hosts unless required to halt active encryption, and verify offline/immutable backups remain disconnected from compromised credentials.
+- [ ] Log exact isolation time, justification, systems/segments taken offline, life-safety status, and any known school-day impacts in [templates/incident-log.csv](../templates/incident-log.csv).
+- [ ] Alert Legal / Data Privacy Officer, Communications / PIO, and available Cabinet leadership so holding communications, school operations, and `[Cyber insurer 24/7 hotline]` escalation continue without delay.
+- [ ] Notify the Superintendent and CIO / IT Director immediately as soon as reachable, review all actions taken, and transition command cleanly.
+
 ## Related Resources
 
 - [Role Cards Quick Sheet One-Pager (Printable HTML)](../printables/role-cards-quick-sheet.html) | [PDF](../printables/role-cards-quick-sheet.pdf)
+- [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit (Printable HTML)](../printables/pre-tabletop-contact-audit.html) | [PDF](../printables/pre-tabletop-contact-audit.pdf)
+- [Emergency Patch Pre-Authorization Template](../templates/emergency-patch-preauthorization.md) | [Printable PDF](../printables/emergency-patch-preauthorization.pdf)
 - [Incident Response Playbook](incident-response-playbook.md)
 - [Contact Roster CSV](../templates/contact-roster.csv)
 - [Tabletop Scenarios Hub](scenarios/index.md)

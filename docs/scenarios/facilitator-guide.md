@@ -44,6 +44,7 @@ flowchart LR
    - The [First-Hour Incident Response One-Pager](../../printables/first-hour-incident-response.pdf)
    - Their section of [Role Cards](../role-cards.md) or the [Role Cards Quick Sheet](../../printables/role-cards-quick-sheet.pdf)
    - `[District name]`'s local [Contact Roster](../../templates/contact-roster.csv) (sanitized if external guests are present)
+   - Optional (especially for Scenarios 04 and 05): `[District name]`'s signed [Emergency Patch Pre-Authorization Template](../../templates/emergency-patch-preauthorization.md) ([PDF](../../printables/emergency-patch-preauthorization.pdf))
    - Blank notepad or copies of [templates/incident-log.csv](../../templates/incident-log.csv) for the Scribe
 
 ### 10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit
@@ -90,6 +91,10 @@ Read these six ground rules aloud at the start of every session so participants 
 | *(Skip in 60 min)* | Minutes 66 to 75 | **Optional Inject 6 (`T+75`)**: Next-day or board pressure | Test multi-day stamina, board briefings, media follow-up, and staffing fatigue. |
 | Minutes 50 to 60 | Minutes 75 to 90 | **Hotwash debrief** | Capture immediate strengths, gaps, and top 30-day fixes while memory is fresh. |
 
+### Optional Reusable Twist: "Leader Is Unreachable" Inject
+
+Facilitators can drop the **"Leader Is Unreachable"** optional first-hour inject from [Scenario 02: Districtwide Ransomware](02-districtwide-ransomware.md#optional-first-hour-inject-t-15-variant-leader-is-unreachable) into **any** scenario in this kit during the first 15 to 30 minutes (`T+15` or `T+30`). Simply announce that the Superintendent or the CIO / IT Director cannot be reached after attempting the out-of-band contact list, and let the room discover whether a pre-named backup holds written authority to isolate systems (see [Role Card 8: Pre-Named Isolation Authority](../role-cards.md)) or apply emergency security patches (see [Emergency Patch Pre-Authorization Template](../../templates/emergency-patch-preauthorization.md)). Running this twist tests whether the backups named on your [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit](../../printables/pre-tabletop-contact-audit.pdf) hold up under real time pressure and surfaces hesitation gaps you can fix in writing before a real incident.
+
 ### Handling Common Facilitation Challenges
 
 - **One technical voice dominates the room:** Pause kindly and redirect: *"Thank you for walking through the containment steps. Before we go deeper on firewall rules, let's check in with our Building Principals and Communications Lead: what are you hearing in schools right now, and what do you need from IT?"*
@@ -121,6 +126,7 @@ Following NIST SP 800-84, a tabletop only creates lasting resilience when findin
 - [60-Minute Tabletop Facilitator Console (Interactive Web Tool)](facilitator-console.html)
 - [Facilitator Quick Reference One-Pager (Printable HTML)](../../printables/facilitator-quick-reference.html) | [PDF](../../printables/facilitator-quick-reference.pdf)
 - [10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit (Printable HTML)](../../printables/pre-tabletop-contact-audit.html) | [PDF](../../printables/pre-tabletop-contact-audit.pdf) | [Gap Log CSV](../../templates/pre-tabletop-gap-log.csv)
+- [Emergency Patch Pre-Authorization Template](../../templates/emergency-patch-preauthorization.md) | [Printable HTML](../../printables/emergency-patch-preauthorization.html) | [PDF](../../printables/emergency-patch-preauthorization.pdf)
 - [Tabletop Scenarios Hub](index.md)
 - [Incident Response Playbook](../incident-response-playbook.md)
 - [Multi-Agency Coordination Guide](../multi-agency-coordination.md)

@@ -70,6 +70,7 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
 <li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
 </ul>
 </div>
@@ -126,6 +127,7 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
 <li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
 </ul>
 </div>
@@ -161,6 +163,17 @@
     <div class="printable-card-actions">
       <a class="btn btn-primary" href="../printables/first-hour-incident-response.pdf">Download print-ready PDF</a>
       <a class="btn btn-secondary" href="../printables/first-hour-incident-response.html">Open printable layout (HTML)</a>
+    </div>
+  </div>
+</section>
+<section class="printable-card-panel" aria-label="Print-ready Emergency Patch Pre-Authorization One-Pager">
+  <a class="printable-card-thumb" href="../printables/emergency-patch-preauthorization.pdf"><img src="../printables/emergency-patch-preauthorization.png" alt="Preview of the print-ready Emergency Patch Pre-Authorization One-Pager" loading="lazy"></a>
+  <div class="printable-card-info">
+    <h2>Print-ready Emergency Patch Pre-Authorization One-Pager</h2>
+    <p>Print or download a one-page pre-authorization form signed ahead of time by the Superintendent granting IT leadership or a designated backup authority to install emergency security patches and authorize brief service interruptions outside normal maintenance windows.</p>
+    <div class="printable-card-actions">
+      <a class="btn btn-primary" href="../printables/emergency-patch-preauthorization.pdf">Download print-ready PDF</a>
+      <a class="btn btn-secondary" href="../printables/emergency-patch-preauthorization.html">Open printable layout (HTML)</a>
     </div>
   </div>
 </section>
@@ -271,6 +284,7 @@
 <li><strong>Apply least privilege:</strong> Limit over-privileged accounts, service accounts, and application permissions so a compromised account cannot quickly reach identity or administrative systems (<code>PR.AA</code>).</li>
 <li><strong>Detect high-velocity automated reconnaissance and scanning:</strong> Collect and retain web, WAF, identity provider, and firewall logs, and alert on bursts of varied requests, rapid retries, unusual error rates, and spikes in failed sign-ins across multiple portals (<code>DE.CM</code>, <code>DE.AE</code>).</li>
 <li><strong>Make after-hours alerts actionable:</strong> Confirm who receives and escalates alerts overnight, on weekends, and during breaks.</li>
+<li><strong>Pre-authorize emergency patching and isolation in writing:</strong> Because CVE disclosures grew from 48,150 in 2025 to more than 119,000 through December 16, 2026 and attacks against newly disclosed vulnerabilities occur within minutes to hours (<a href="https://www.cosn.org/wp-content/uploads/2026/12/When-Cybersecurity-Maintenance-Takes-Priority-Over-Scheduled-Maintenance.pdf" rel="noopener">CoSN December 2026 brief<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), give IT leadership and a designated backup advance written authority to deploy emergency security updates and authorize necessary short service interruptions without waiting for additional approval (<code>GV.PO</code>, <code>GV.RR</code>, <code>PR.PS</code>). Use the <a href="../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> (<a href="../printables/emergency-patch-preauthorization.pdf">Printable PDF</a>) and name an isolation backup under <a href="role-cards.html">Role Card 8: Pre-Named Isolation Authority</a>.</li>
 </ul>
 <h3 id="during-the-first-15-to-60-minutes">During the First 15 to 60 Minutes<a class="heading-anchor" href="#during-the-first-15-to-60-minutes" aria-label="Link to section: During the First 15 to 60 Minutes">#</a></h3>
 <ul>
@@ -399,6 +413,11 @@
 </div>
 <figcaption class="diagram-caption"><strong>Diagram description:</strong> Decision tree for deciding whether to take systems offline. Question 1 asks if active lateral spread, encryption, or ongoing exfiltration is occurring; if not, preserve logs and avoid taking core systems offline. If yes, Question 2 asks if surgical isolation of specific hosts, VLANs, accounts, or a single public service is sufficient; if yes, perform surgical isolation while keeping unaffected schools online. If spread is broad, Question 3 checks whether life-safety systems (911 phones, bells/PA, door locks, fire/security) depend on the network; if yes, verify analog or cellular backups and manual procedures with Facilities and the Superintendent first, then execute an emergency segment or internet cut approved by the CIO and Superintendent.</figcaption>
 </figure>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Note when a primary leader is unreachable:</strong> If the Superintendent or CIO / IT Director cannot be reached during active spread or encryption after attempting the offline out-of-band contact list, the district&#39;s pre-named backup under <a href="role-cards.html">Role Card 8: Pre-Named Isolation Authority (Designated Backup)</a> executes Decision Tree 2 using advance written authority, logs all timestamps and isolated systems in <a href="../templates/incident-log.csv">templates/incident-log.csv</a>, and briefs leadership immediately as soon as reachable. For emergency security updates outside scheduled maintenance windows, use <code>[District name]</code>&#39;s signed <a href="../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> (<a href="../printables/emergency-patch-preauthorization.pdf">Printable PDF</a>).</p>
+</div>
+</div>
 <h3 id="decision-tree-3-when-to-call-outside-help">Decision Tree 3: When to Call Outside Help<a class="heading-anchor" href="#decision-tree-3-when-to-call-outside-help" aria-label="Link to section: Decision Tree 3: When to Call Outside Help">#</a></h3>
 <p>External partners are most helpful when contacted early, before critical logs roll over or insurance notice deadlines pass.</p>
 <figure class="diagram">
@@ -465,6 +484,7 @@
 <h2 id="related-kit-resources">Related Kit Resources<a class="heading-anchor" href="#related-kit-resources" aria-label="Link to section: Related Kit Resources">#</a></h2>
 <ul>
 <li><a href="../printables/first-hour-incident-response.html">First-Hour Incident Response One-Pager (Printable HTML)</a> | <a href="../printables/first-hour-incident-response.pdf">PDF</a></li>
+<li><a href="../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> | <a href="../printables/emergency-patch-preauthorization.html">Printable HTML</a> | <a href="../printables/emergency-patch-preauthorization.pdf">PDF</a></li>
 <li><a href="role-cards.html">Role Cards and First-60-Minute Checklists</a></li>
 <li><a href="multi-agency-coordination.html">Multi-Agency Coordination Guide</a></li>
 <li><a href="scenarios/index.html">Tabletop Scenarios Hub</a></li>

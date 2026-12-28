@@ -4,6 +4,18 @@ All notable changes to the Cybersecurity Tabletop and Incident Response Kit are 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] - 2026-12-28
+
+### Added
+- **Optional first-hour "Leader Is Unreachable" inject (`docs/scenarios/02-districtwide-ransomware.md`):** Added a `T+15` variant inject testing whether a pre-named backup holds written authority to isolate systems when the Superintendent or CIO / IT Director cannot be reached after attempting the out-of-band contact list, plus a reusable facilitator note in `docs/scenarios/facilitator-guide.md` explaining how to drop this twist into any scenario.
+- **Role Card 8: Pre-Named Isolation Authority (Designated Backup) (`docs/role-cards.md`, `printables/role-cards-quick-sheet.html`):** Added an eighth role card with named primary and backup write-in fields, unreachable trigger window, surgical vs. broad isolation scope, life-safety check requirement per Decision Tree 2, `templates/incident-log.csv` documentation duty, and leadership notification duty, cross-linked both ways with `printables/pre-tabletop-contact-audit.html`.
+- **One-Page Emergency Security Patching Pre-Authorization (`printables/emergency-patch-preauthorization.html`, `.pdf`, `.png`, and `templates/emergency-patch-preauthorization.md`):** New single-page US Letter template signed ahead of time by the Superintendent, IT leadership, and designated backup, authorizing urgent security updates and necessary brief service interruptions outside normal maintenance windows with life-safety and essential services coordination, communication expectations, a 24-hour patch log, and annual review cadence. Grounded in CoSN's December 2026 brief, *When Cybersecurity Maintenance Takes Priority Over Scheduled Maintenance: What District Leaders Need to Know*.
+- **CoSN December 2026 brief and Nebraska LB937 (2026) policy reference (`docs/sources.md`, `docs/standards-alignment.md`):** Added CoSN's December 2026 emergency maintenance brief under the CoSN section of `docs/sources.md`, added Nebraska LB937 (2026) under a new `State Policy Examples` subsection near the 50-state K-12 research dashboard reference, and added a brief state policy example mention in `docs/standards-alignment.md`.
+
+### Changed
+- Registered `emergency-patch-preauthorization` in `tools/build-site.mjs` (`generatePrintables()`, `PRINTABLE_MAP`, `JOURNEY_MAP`, site navigation, and pager order) and expanded `printables/role-cards-quick-sheet.html` cleanly to all eight district role cards on one US Letter page.
+- Linked the Emergency Patch Pre-Authorization template and Pre-Named Isolation Authority across `docs/incident-response-playbook.md`, `docs/scenarios/facilitator-guide.md`, `docs/scenarios/04-public-server-zero-day.md`, `docs/scenarios/index.md`, `docs/scenarios/facilitator-console.html`, `docs/standards-alignment.md`, `docs/index.md`, `README.md`, `index.html`, `CUSTOMIZE.md`, and `tools/README.md`.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added

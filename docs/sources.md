@@ -24,6 +24,7 @@ Where this kit recommends a local operational setting not mandated by law or a s
 | **Download the Cybersecurity Rubric (CR) for Education** | CoSN | [Download CR Resource Page](https://www.cosn.org/tools-and-resources/resource/download-the-cybersecurity-rubric-cr-for-education/) | Available rubric formats (Google Sheets recommended, Excel, PDF, and AI-enabled CR Sidekick) and evidence-gathering approach. |
 | **CoSN's Cybersecurity Readiness for Education (CCRE): It Starts with Knowing Where You Are** | CoSN (September 29, 2026) | [CoSN CCRE Roadmap Article](https://www.cosn.org/cosns-cybersecurity-readiness-for-education-ccre-it-starts-with-knowing-where-you-are/) | Three-stage readiness roadmap (Build Your Foundation, Strengthen Your Team, Lead with Resilience) and readiness cycle framing (assessing, prioritizing, building capacity, implementing, and improving). |
 | **Become a CCRE** | CoSN | [cosn.org/become-a-ccre/](https://www.cosn.org/become-a-ccre/) | Details on the individual CCRE designation (passing the official assessment with 85% or higher after the "Learn how to use the Cybersecurity Rubric (CR)" course). |
+| **When Cybersecurity Maintenance Takes Priority Over Scheduled Maintenance: What District Leaders Need to Know** | CoSN (December 2026) | [CoSN Emergency Maintenance Brief (PDF)](https://www.cosn.org/wp-content/uploads/2026/12/When-Cybersecurity-Maintenance-Takes-Priority-Over-Scheduled-Maintenance.pdf) | CVE disclosure growth (48,150 publicly disclosed vulnerabilities in 2025 compared with more than 119,000 through December 16, 2026), exploitation of newly disclosed flaws occurring within minutes to hours, and guidance that IT leadership or a designated backup should hold pre-approved authority to implement emergency security updates and authorize necessary service interruptions without waiting for additional approval when immediate action is required. Grounds the Emergency Patch Pre-Authorization Template and Role Card 8 (Pre-Named Isolation Authority). |
 
 ## CISA (Cybersecurity and Infrastructure Security Agency)
 
@@ -61,6 +62,12 @@ Where this kit recommends a local operational setting not mandated by law or a s
 | Source | Publisher / Context | URL | What We Used |
 | :--- | :--- | :--- | :--- |
 | **50-State K-12 Research Dashboard** | showmerob.com, latest archive December 2026 | [showmerob.com/research](https://showmerob.com/research/) | Companion reference for state K-12 cybersecurity policy, using the K-12 Cybersecurity Floor topic, one of nine tracked K-12 policy topics across the 50 states, with Washington, D.C. listed separately. The December 2026 archive records 5 states under the K-12 Cybersecurity Floor topic. Each snapshot shows what the research recorded at the time, so verify current rules against the linked original sources. |
+
+### State Policy Examples
+
+| Source | Publisher / Date | URL | What We Used |
+| :--- | :--- | :--- | :--- |
+| **Nebraska LB937 (2026) - K-12 Education Cybersecurity Act provisions (via LB599)** | Nebraska Legislature, Unicameral Update, "Omnibus education package approved" (April 13, 2026) | [Unicameral Update](https://update.legislature.ne.gov/?p=41022) | State policy example providing context for district readiness assessments and documented tabletop evidence. LB937 passed the Nebraska Legislature 49-0 on April 10, 2026, after being amended on select file on April 7 to include provisions of LB599 adopting the K-12 Education Cybersecurity Act and creating a coordinating council. The measure requires the Nebraska Department of Education to purchase or develop a standardized cybersecurity readiness assessment and authorizes up to $250,000 in state lottery funds to support the effort. Verify current statutory details and local obligations against primary state sources. |
 
 ## ARTEX and AI-Assisted Intrusions
 

@@ -70,6 +70,7 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
 </ul>
 </div>
@@ -126,6 +127,7 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
 </ul>
 </div>
@@ -166,7 +168,7 @@
   </ul>
 </nav>
         <div class="doc-content">
-<p><strong>Duration:</strong> 60 to 90 minutes (5 core injects plus optional <code>T+75</code> inject)<br><strong>Scenario Summary:</strong> At 5:45 AM on a school morning, IT discovers active ransomware encryption across core district servers, knocking out the student information system (SIS), payroll processing, and district file shares. A ransom note threatens to publish stolen student and employee records unless <code>[District name]</code> pays within 72 hours.</p>
+<p><strong>Duration:</strong> 60 to 90 minutes (5 core injects, optional first-hour &quot;Leader Is Unreachable&quot; inject, plus optional <code>T+75</code> inject)<br><strong>Scenario Summary:</strong> At 5:45 AM on a school morning, IT discovers active ransomware encryption across core district servers, knocking out the student information system (SIS), payroll processing, and district file shares. A ransom note threatens to publish stolen student and employee records unless <code>[District name]</code> pays within 72 hours.</p>
 <div class="callout callout-note">
 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
 <p><strong>Facilitator note:</strong> This is the highest-value executive tabletop in the kit. Include the Superintendent, Cabinet, Principals, Legal, Communications, and Finance alongside IT so leadership practices school-day continuity and external escalation before an emergency hits.</p>
@@ -227,6 +229,11 @@
 <td style="text-align:left">Payroll continuity, bus routing/nutrition fallback, insurance policy details, emergency procurement.</td>
 </tr>
 <tr>
+<td style="text-align:left"><strong>Pre-Named Isolation Authority (Designated Backup)</strong></td>
+<td style="text-align:left">Recommended</td>
+<td style="text-align:left">Tests written delegated containment authority if the Superintendent or CIO / IT Director is unreachable during the first hour.</td>
+</tr>
+<tr>
 <td style="text-align:left"><strong>External Partners (Optional)</strong></td>
 <td style="text-align:left">Recommended for joint drills</td>
 <td style="text-align:left">City/county IT, state CISO/IT agency, CISA regional staff, or local law enforcement observer.</td>
@@ -236,7 +243,7 @@
 </div>
 <h2 id="setup-and-materials">Setup and Materials<a class="heading-anchor" href="#setup-and-materials" aria-label="Link to section: Setup and Materials">#</a></h2>
 <ul>
-<li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> and <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a></li>
+<li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a>, <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a>, and <a href="../../printables/pre-tabletop-contact-audit.pdf">10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit</a></li>
 <li>Printed offline copy of <code>[District name]</code>&#39;s <a href="../../templates/contact-roster.csv">Contact Roster</a> (including cyber insurance policy number and 24/7 hotline)</li>
 <li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
 <li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
@@ -263,16 +270,40 @@
 <h4 id="facilitator-notes">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes" aria-label="Link to section: Facilitator Notes">#</a></h4>
 <p>This inject tests pre-dawn readiness. Ask: <em>&quot;Where are the cell numbers for the Superintendent, Legal Counsel, Principals, and Cyber Insurer stored right now? If your network is down at 5:45 AM, can you reach them in 5 minutes?&quot;</em></p>
 <hr>
+<h3 id="optional-first-hour-inject-t-15-variant-leader-is-unreachable">Optional First-Hour Inject (<code>T+15</code> Variant): Leader Is Unreachable<a class="heading-anchor" href="#optional-first-hour-inject-t-15-variant-leader-is-unreachable" aria-label="Link to section: Optional First-Hour Inject (T+15 Variant): Leader Is Unreachable">#</a></h3>
+<div class="callout callout-note">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
+<p><strong>Facilitator option:</strong> Drop this inject into the first hour (right after Inject 1 or folded into Inject 2) whenever you want to stress-test delegated containment authority. Choose whichever primary leader makes the exercise most realistic for <code>[District name]</code> - either the <strong>Superintendent</strong> or the <strong>CIO / IT Director</strong> (or both for the first 20 minutes). Facilitators can also reuse this inject in any other scenario in this kit (see the <a href="facilitator-guide.html">Facilitator Guide</a>).</p>
+</div>
+</div>
+<p><strong>Scenario Update (Read Aloud):</strong><br>It is now 5:58 AM - 13 minutes after the first ransomware alert, and 32 minutes before buses roll. Encryption is visibly spreading across additional virtual servers and shared drives every few minutes. Your team has tried the primary and backup cell numbers on the out-of-band contact list three times, but <code>[the CIO / IT Director is on an overnight flight with no connectivity / the Superintendent is out of cell range at a conference and cannot be reached]</code>. An engineer asks on the bridge: <em>&quot;Should we wait until we reach <code>[the CIO / Superintendent]</code> before cutting core network segments, or does someone on this call have written authority to isolate systems right now?&quot;</em></p>
+<h4 id="role-specific-discussion-prompts-2">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-2" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<ul>
+<li><strong>Pre-Named Isolation Authority (Designated Backup) &amp; Cybersecurity Lead:</strong> Does <code>[District name]</code> have a pre-named person with <strong>written authority</strong> to isolate core network segments or disconnect internet uplinks without waiting for executive sign-off? If yes, who is named, what is the trigger window before acting, and how do you execute Decision Tree 2 (taking systems offline) while checking life-safety dependencies first?</li>
+<li><strong>Remaining Leadership (Cabinet / Legal / Finance / Principals):</strong> If nobody in the room is sure who can &quot;pull the plug,&quot; what happens to the clock over the next 15 to 20 minutes while people wait, debate, or keep calling voicemail? Who makes the interim school-operations call if the Superintendent is still unreachable at 6:20 AM?</li>
+<li><strong>Scribe &amp; Incident Command:</strong> What exact timestamps, unsuccessful outreach attempts, isolation rationale, and affected systems must be recorded in <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> so the unreachable leader gets a clean briefing the moment they come online?</li>
+</ul>
+<h4 id="expected-actions-2">Expected Actions<a class="heading-anchor" href="#expected-actions-2" aria-label="Link to section: Expected Actions">#</a></h4>
+<ul>
+<li>Confirm whether a named backup holds pre-approved written authority under <strong>Role Card 8: Pre-Named Isolation Authority (Designated Backup)</strong> (<a href="../role-cards.html">Role Cards</a>) and matches the owner recorded on the <a href="../../printables/pre-tabletop-contact-audit.pdf">10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit</a>, aligned with <strong>NIST CSF 2.0 (<code>GV.RR</code>, <code>RS.MA</code>, <code>RS.MI</code>)</strong>, <strong>NIST SP 800-61 Rev. 3</strong>, and <strong>CoSN</strong> emergency authority guidance.</li>
+<li>Enforce a clear, pre-agreed attempt window (Kit default, set locally: 10 to 15 minutes across out-of-band contacts) rather than letting active ransomware encrypt more servers and backups while waiting indefinitely for an unreachable executive.</li>
+<li>Follow <strong>Decision Tree 2 (Do We Take Systems Offline?)</strong> in the <a href="../incident-response-playbook.html">Incident Response Playbook</a>: isolate affected hosts and VLANs surgically where possible, and verify analog/cellular 911 phones, exterior doors, and bell/PA dependencies with Facilities / Safety before any broad network cut.</li>
+<li>Document contact-attempt times, trigger decision, justification, systems isolated, and evidence preserved in <a href="../../templates/incident-log.csv">templates/incident-log.csv</a>, and keep attempting out-of-band outreach so the Superintendent and CIO / IT Director are briefed immediately when reachable.</li>
+<li>If no written delegation exists today, log that gap explicitly as a high-priority 30-day corrective action for the After-Action Report.</li>
+</ul>
+<h4 id="facilitator-notes-2">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-2" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<p>Watch the clock during this inject. Every minute participants spend hesitating, debating whether someone &quot;might get in trouble,&quot; or trying a fourth phone number represents more servers encrypted and less time before the 6:30 AM bus rollout. If the room discovers that authority is informal or undocumented, highlight it as a high-value tabletop win and point directly to Role Card 8 (<a href="../role-cards.html">docs/role-cards.md</a>) and the <a href="../../printables/pre-tabletop-contact-audit.pdf">10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit</a>.</p>
+<hr>
 <h3 id="inject-2-t-15-school-day-impact-and-payroll-deadline">Inject 2 (<code>T+15</code>): School-Day Impact and Payroll Deadline<a class="heading-anchor" href="#inject-2-t-15-school-day-impact-and-payroll-deadline" aria-label="Link to section: Inject 2 (T+15): School-Day Impact and Payroll Deadline">#</a></h3>
 <p><strong>Scenario Update (Read Aloud):</strong><br>At 6:10 AM, IT confirms approximately 40% of on-premises servers and 120 administrative desktops are encrypted. Cloud-hosted email still functions for staff with active tokens, but new logins are failing. Building security cameras and VoIP phones in three schools depend on the isolated data center VLAN and are currently down (cell phones and POTS emergency lines remain operational). Finance alerts Cabinet that <strong>biweekly district payroll for all employees is scheduled to transmit to the bank at 2:00 PM today</strong>, and the payroll server is encrypted.</p>
-<h4 id="role-specific-discussion-prompts-2">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-2" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<h4 id="role-specific-discussion-prompts-3">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-3" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
 <ul>
 <li><strong>Superintendent / Cabinet:</strong> With 20 minutes before buses depart, what is your call on school operations today, and how do you notify families if the district website or SIS messaging portal is down?</li>
 <li><strong>Communications / PIO:</strong> How do you push an urgent 6:15 AM message to staff and families using backup channels, and what do you say (and avoid saying)?</li>
 <li><strong>Finance / Operations:</strong> What is your backup procedure to make payroll on time (for example, repeating prior pay-period batch with your bank/payroll processor) if the payroll server is unavailable?</li>
 <li><strong>Legal / Data Privacy Officer:</strong> Who are you calling right now, and in what order?</li>
 </ul>
-<h4 id="expected-actions-2">Expected Actions<a class="heading-anchor" href="#expected-actions-2" aria-label="Link to section: Expected Actions">#</a></h4>
+<h4 id="expected-actions-3">Expected Actions<a class="heading-anchor" href="#expected-actions-3" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Superintendent makes a clear go / delay / close decision grounded in physical student safety (confirmed 911 calling, door security, supervision, and transportation).</li>
 <li>PIO issues a brief, Legal-reviewed holding message via pre-verified backup mass-notification channels (SMS, backup phone tree, external status page, local media alerts) describing a &quot;network outage / technology disruption&quot; without speculating on cause or data impact, aligned with <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">NIST SP 800-61 Rev. 3<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> (<code>RS.CO</code>), <a href="https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/protecting-our-future-cybersecurity-k12" rel="noopener">CISA Protecting Our Future<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, and <a href="https://www.schoolsafety.gov/cybersecurity" rel="noopener">SchoolSafety.gov Cybersecurity<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>.</li>
@@ -280,56 +311,56 @@
 <li>Finance contacts the district&#39;s bank/payroll processor to activate emergency payroll continuity (such as prior-period repeat or manual batch procedures).</li>
 <li>Cybersecurity Lead initiates notification to MS-ISAC and CISA (<a href="https://www.cisa.gov/report" rel="noopener">cisa.gov/report<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) and prepares an FBI IC3 report (<a href="https://www.ic3.gov/" rel="noopener">ic3.gov<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>) with counsel.</li>
 </ul>
-<h4 id="facilitator-notes-2">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-2" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<h4 id="facilitator-notes-3">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-3" aria-label="Link to section: Facilitator Notes">#</a></h4>
 <p>Pay attention to payroll. Many districts have never tested how employees get paid if the ERP/payroll server dies on payroll cutoff day. Log any gap directly in the incident log.</p>
 <hr>
 <h3 id="inject-3-t-30-ransom-note-and-data-leak-threat">Inject 3 (<code>T+30</code>): Ransom Note and Data Leak Threat<a class="heading-anchor" href="#inject-3-t-30-ransom-note-and-data-leak-threat" aria-label="Link to section: Inject 3 (T+30): Ransom Note and Data Leak Threat">#</a></h3>
 <p><strong>Scenario Update (Read Aloud):</strong><br>At 8:00 AM (simulated progression), the forensic review of <code>READ_TO_RESTORE.txt</code> reveals an organized ransomware group claiming to have spent nine days inside the network and exfiltrated <strong>150 GB of files</strong>, including HR records, student health and special education folders, and board financial records. The note demands a cryptocurrency payment within 72 hours and threatens to publish sample student records on a public leak site if <code>[District name]</code> contacts law enforcement or fails to open their negotiation portal. At the same time, a local television reporter emails the Superintendent and PIO asking whether <code>[District name]</code> has been hit by ransomware and whether student data was stolen.</p>
-<h4 id="role-specific-discussion-prompts-3">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-3" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<h4 id="role-specific-discussion-prompts-4">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-4" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
 <ul>
 <li><strong>Superintendent / Cabinet &amp; Legal:</strong> What is <code>[District name]</code>&#39;s posture on the ransom demand and the threat actor&#39;s warning not to call law enforcement? Who must be part of any decision?</li>
 <li><strong>Cybersecurity Lead:</strong> How do you preserve the ransom note and investigate whether 150 GB actually left the network (firewall egress logs, cloud uploads, staging archives)?</li>
 <li><strong>Communications / PIO:</strong> How do you respond to the television reporter within 30 minutes without confirming unverified claims or jeopardizing the investigation?</li>
 <li><strong>Building Principals:</strong> Teachers are seeing rumors online and parents are calling front offices asking if their children&#39;s Social Security numbers or health records were stolen. What talking points do front-office staff need right now?</li>
 </ul>
-<h4 id="expected-actions-3">Expected Actions<a class="heading-anchor" href="#expected-actions-3" aria-label="Link to section: Expected Actions">#</a></h4>
+<h4 id="expected-actions-4">Expected Actions<a class="heading-anchor" href="#expected-actions-4" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Follow <strong>FBI and CISA guidance</strong> (<a href="https://www.cisa.gov/stopransomware/ransomware-guide" rel="noopener">CISA/MS-ISAC #StopRansomware Ransomware Guide<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), which strongly discourages paying ransom; never obey a threat actor&#39;s demand to avoid law enforcement. Confirm that <strong>no individual</strong> contacts the negotiation portal; any ransom-related decision rests strictly with district executive leadership, legal counsel, cyber insurer, and law enforcement (FBI / local police).</li>
 <li>Preserve the ransom note and begin forensic verification of actual data exfiltration (network egress logs, endpoint telemetry) with the panel IR firm; never take a threat actor&#39;s claim at face value, nor dismiss it prematurely.</li>
 <li>PIO issues a short, accurate media and family update reviewed by Legal and CIO (using <a href="../../templates/comms-templates.html">templates/comms-templates.md</a>) confirming a cybersecurity incident, noting law enforcement and external specialists are engaged, and committing to direct notification if investigation confirms personal information was affected.</li>
 <li>Principals receive a one-paragraph front-office script so every building gives families the exact same verified answers and routes media calls to the PIO.</li>
 </ul>
-<h4 id="facilitator-notes-3">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-3" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<h4 id="facilitator-notes-4">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-4" aria-label="Link to section: Facilitator Notes">#</a></h4>
 <p>Watch for anyone saying <em>&quot;Let&#39;s tell parents no student data was taken to calm them down.&quot;</em> Pause immediately and ask Legal and PIO what happens to district credibility if forensics later prove exfiltration occurred.</p>
 <hr>
 <h3 id="inject-4-t-45-backup-integrity-question-and-multi-agency-offer">Inject 4 (<code>T+45</code>): Backup Integrity Question and Multi-Agency Offer<a class="heading-anchor" href="#inject-4-t-45-backup-integrity-question-and-multi-agency-offer" aria-label="Link to section: Inject 4 (T+45): Backup Integrity Question and Multi-Agency Offer">#</a></h3>
 <p><strong>Scenario Update (Read Aloud):</strong><br>At 11:00 AM, IT reports mixed backup news: the primary on-premises backup appliance was <strong>partially wiped</strong> by the attacker using a compromised domain admin account, <strong>but</strong> the immutable offline cloud/tape backup set from 11:00 PM last night appears intact and encrypted with separate credentials. However, restoring all core systems cleanly will take <strong>4 to 7 days</strong>. Meanwhile, the state CISO&#39;s office and your regional CISA advisor reach out offering technical coordination, and the county IT director offers spare clean laptops and mobile hotspots for district command staff.</p>
-<h4 id="role-specific-discussion-prompts-4">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-4" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<h4 id="role-specific-discussion-prompts-5">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-5" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
 <ul>
 <li><strong>CIO / IT Director &amp; Cybersecurity Lead:</strong> How do you verify that the immutable backup set is truly malware-free and that attacker persistence is eradicated before restoring anything? What is your exact <strong>Tier 1 / Tier 2 / Tier 3</strong> restoration order?</li>
 <li><strong>Superintendent &amp; Finance / Operations:</strong> How does <code>[District name]</code> operate instruction, attendance, special education services, nutrition, and communications during a 5-day offline period?</li>
 <li><strong>Legal / Data Privacy Officer:</strong> What agreements or documentation are needed to accept mutual aid hardware from county IT or coordinate threat data with state/federal partners?</li>
 <li><strong>Communications / PIO:</strong> How do you set realistic expectations with families, staff, and the School Board about a multi-day recovery timeline?</li>
 </ul>
-<h4 id="expected-actions-4">Expected Actions<a class="heading-anchor" href="#expected-actions-4" aria-label="Link to section: Expected Actions">#</a></h4>
+<h4 id="expected-actions-5">Expected Actions<a class="heading-anchor" href="#expected-actions-5" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Enforce clean-room recovery discipline: do <strong>not</strong> restore backups into a dirty Active Directory / identity environment. Rebuild clean identity infrastructure, rotate all privileged and service account credentials (including KRBTGT twice where applicable), scan restored images, and validate with the IR firm before reconnecting to production networks.</li>
 <li>Lock a clear restoration priority order: (1) Clean identity/network core and security monitoring, (2) Life-safety/phones and payroll/finance, (3) SIS and attendance/gradebooks, (4) Classroom instructional tools and general file shares.</li>
 <li>Accept mutual aid (clean laptops, hotspots, threat coordination) through documented handoffs (see <a href="../multi-agency-coordination.html">Multi-Agency Coordination</a>).</li>
 <li>Issue a transparent multi-day operational plan to staff, families, and the School Board setting daily update times.</li>
 </ul>
-<h4 id="facilitator-notes-4">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-4" aria-label="Link to section: Facilitator Notes">#</a></h4>
+<h4 id="facilitator-notes-5">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-5" aria-label="Link to section: Facilitator Notes">#</a></h4>
 <p>Ask IT directly: <em>&quot;Have we actually tested restoring our SIS and payroll database from our immutable backup in the last 12 months, and do we know how many hours it really takes?&quot;</em></p>
 <hr>
 <h3 id="inject-5-t-60-staged-recovery-and-legal-notification-planning">Inject 5 (<code>T+60</code>): Staged Recovery and Legal Notification Planning<a class="heading-anchor" href="#inject-5-t-60-staged-recovery-and-legal-notification-planning" aria-label="Link to section: Inject 5 (T+60): Staged Recovery and Legal Notification Planning">#</a></h3>
 <p><strong>Scenario Update (Read Aloud):</strong><br>Simulated Day 4: Clean identity infrastructure, phones, payroll, and the SIS have been restored under enhanced EDR monitoring, and schools are running smoothly. However, the forensic IR firm confirms that approximately 40 GB of files from one HR share and one student-services share were exfiltrated before containment. Breach counsel is reviewing the exact file inventory to determine statutory notification duties.</p>
-<h4 id="role-specific-discussion-prompts-5">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-5" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<h4 id="role-specific-discussion-prompts-6">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-6" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
 <ul>
 <li><strong>Legal / Data Privacy Officer:</strong> What is the sequence for data mining, individual notification letters, state attorney general or education agency notices, and credit/identity monitoring (confirmed with counsel and state law)?</li>
 <li><strong>Communications / PIO &amp; Superintendent:</strong> How do you communicate transparently with affected staff and families once counsel clears the verified facts, while balancing compassion and accuracy?</li>
 <li><strong>Cybersecurity Lead &amp; CIO:</strong> What sustained monitoring and staff fatigue management do you put in place over the next 30 days?</li>
 </ul>
-<h4 id="expected-actions-5">Expected Actions<a class="heading-anchor" href="#expected-actions-5" aria-label="Link to section: Expected Actions">#</a></h4>
+<h4 id="expected-actions-6">Expected Actions<a class="heading-anchor" href="#expected-actions-6" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Legal Counsel and breach counsel oversee formal document review, statutory notification timelines under applicable state laws and FERPA, and board executive-session briefings.</li>
 <li>PIO prepares clear, plain-language family and employee notification letters, FAQ pages, and a dedicated call-center or support desk plan ready for counsel approval.</li>
@@ -338,12 +369,12 @@
 <hr>
 <h3 id="optional-inject-6-t-75-for-90-minute-sessions-public-board-meeting-and-funding-ask">Optional Inject 6 (<code>T+75</code>, for 90-Minute Sessions): Public Board Meeting and Funding Ask<a class="heading-anchor" href="#optional-inject-6-t-75-for-90-minute-sessions-public-board-meeting-and-funding-ask" aria-label="Link to section: Optional Inject 6 (T+75, for 90-Minute Sessions): Public Board Meeting and Funding Ask">#</a></h3>
 <p><strong>Scenario Update (Read Aloud):</strong><br>Two weeks after recovery, the School Board holds a regular public meeting. Community members ask why the district was vulnerable, whether any ransom was paid, and what prevents a repeat attack next semester.</p>
-<h4 id="role-specific-discussion-prompts-6">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-6" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
+<h4 id="role-specific-discussion-prompts-7">Role-Specific Discussion Prompts<a class="heading-anchor" href="#role-specific-discussion-prompts-7" aria-label="Link to section: Role-Specific Discussion Prompts">#</a></h4>
 <ul>
 <li><strong>Superintendent &amp; CIO:</strong> How do you present an honest, non-technical summary of what happened, what worked, and a prioritized multi-year resilience roadmap grounded in your CoSN CCRE Cybersecurity Rubric and NIST CSF 2.0?</li>
 <li><strong>Finance / Operations:</strong> How do you structure post-incident funding requests (immutable backups, MFA, EDR, segmentation, tabletop cadence) using insurance findings and CCRE priorities?</li>
 </ul>
-<h4 id="expected-actions-6">Expected Actions<a class="heading-anchor" href="#expected-actions-6" aria-label="Link to section: Expected Actions">#</a></h4>
+<h4 id="expected-actions-7">Expected Actions<a class="heading-anchor" href="#expected-actions-7" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Deliver a concise, transparent board briefing that protects sensitive security details (no IP addresses, unpatched details, or network diagrams in public packets) while clearly stating facts, confirming adherence to federal guidance on ransom, and presenting funded CCRE / CSF 2.0 improvement milestones.</li>
 </ul>
@@ -351,7 +382,7 @@
 <h2 id="hotwash-debrief-questions">Hotwash Debrief Questions<a class="heading-anchor" href="#hotwash-debrief-questions" aria-label="Link to section: Hotwash Debrief Questions">#</a></h2>
 <p>Use the final 10 to 15 minutes to capture immediate observations for <a href="../../templates/after-action-report.html">templates/after-action-report.md</a>:</p>
 <ol>
-<li>Could <code>[District name]</code> reach all seven leadership roles and its cyber insurer before 6:00 AM if district email and phones were down?</li>
+<li>Could <code>[District name]</code> reach all leadership roles and its cyber insurer before 6:00 AM if district email and phones were down - and if the Superintendent or CIO / IT Director were unreachable, did a pre-named backup have written authority to isolate systems without losing critical minutes?</li>
 <li>Did we know which life-safety and building systems (911 phones, doors, bells, HVAC, bus routing) depend on the central data center?</li>
 <li>Are our backups genuinely immutable and protected by separate credentials, and when was the last verified full restore test?</li>
 <li>Do we have a tested offline backup plan for payroll and school-day attendance?</li>

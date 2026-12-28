@@ -39,6 +39,7 @@ const JOURNEY_MAP = {
   "docs/scenarios/05-ai-accelerated-intrusion.md": { steps: [3, 4, 5], pill: "Scenario 05: 60 to 90 min", tone: "alert" },
   "templates/after-action-report.md": { steps: [2, 6], pill: "ID.IM Improvement", tone: "recovery" },
   "templates/comms-templates.md": { steps: [5, 6], pill: "RS.CO & RC.CO Comms", tone: "secondary" },
+  "templates/emergency-patch-preauthorization.md": { steps: [1, 3, 5], pill: "GV.RR & PR.PS Pre-Auth", tone: "secondary" },
   "CUSTOMIZE.md": { steps: [1, 2, 3], pill: "Customize & Adopt", tone: "primary" }
 };
 
@@ -52,11 +53,18 @@ const WIDE_PAGES = new Set([
 ]);
 
 const PRINTABLE_MAP = {
-  "docs/incident-response-playbook.md": {
-    base: "first-hour-incident-response",
-    label: "First-Hour Incident Response One-Pager",
-    summary: "Print or download a one-page desk reference with the SEV-1 to SEV-4 matrix, minutes 0 to 60 checklist, isolation and evidence rules, external escalation contacts, and ransom demand guidance."
-  },
+  "docs/incident-response-playbook.md": [
+    {
+      base: "first-hour-incident-response",
+      label: "First-Hour Incident Response One-Pager",
+      summary: "Print or download a one-page desk reference with the SEV-1 to SEV-4 matrix, minutes 0 to 60 checklist, isolation and evidence rules, external escalation contacts, and ransom demand guidance."
+    },
+    {
+      base: "emergency-patch-preauthorization",
+      label: "Emergency Patch Pre-Authorization One-Pager",
+      summary: "Print or download a one-page pre-authorization form signed ahead of time by the Superintendent granting IT leadership or a designated backup authority to install emergency security patches and authorize brief service interruptions outside normal maintenance windows."
+    }
+  ],
   "docs/scenarios/facilitator-guide.md": [
     {
       base: "facilitator-quick-reference",
@@ -72,7 +80,12 @@ const PRINTABLE_MAP = {
   "docs/role-cards.md": {
     base: "role-cards-quick-sheet",
     label: "Role Cards Quick Sheet One-Pager",
-    summary: "Print or download a one-page summary of first-60-minute duties for all seven district incident roles plus an out-of-band bridge fill-in strip."
+    summary: "Print or download a one-page summary of first-60-minute duties for all eight district incident role cards (including Pre-Named Isolation Authority) plus an out-of-band bridge and delegation fill-in strip."
+  },
+  "templates/emergency-patch-preauthorization.md": {
+    base: "emergency-patch-preauthorization",
+    label: "Emergency Patch Pre-Authorization One-Pager",
+    summary: "Print or download a single-page US Letter pre-authorization form signed in advance by the Superintendent, IT leadership, and designated backup for emergency security patching outside normal maintenance windows."
   }
 };
 
@@ -471,13 +484,22 @@ ${PRINTABLE_BASE_CSS}
   <style>
     :root { --accent: #13325B; --stripe: #0E7490; }
 ${PRINTABLE_BASE_CSS}
+    .card-header { padding: 9.5px 14px; }
+    h1 { font-size: 15pt; }
+    .stripe { margin-bottom: 7px; }
+    main { gap: 6.5px; }
+    .panel { padding: 6.5px 8.5px; }
+    table.mini { font-size: 7.9pt; }
+    table.mini th, table.mini td { padding: 2.8px 4.8px; line-height: 1.22; }
+    ul.list { font-size: 8.2pt; gap: 2.5px; }
+    .strip { padding: 5.5px 8.5px; font-size: 8pt; line-height: 1.35; }
   </style>
 </head>
 <body>
   <div class="page">
     <header class="card-header">
       <div>
-        <span class="badge">Quick Sheet | 7 District Roles</span>
+        <span class="badge">Quick Sheet | 8 District Roles</span>
         <h1>Incident Response Role Cards Summary</h1>
         <div class="meta">[District name] | Use during tabletops and real SEV-1 / SEV-2 activations | Full checklists: docs/role-cards.html</div>
       </div>
@@ -487,10 +509,10 @@ ${PRINTABLE_BASE_CSS}
 
     <main>
       <section class="panel">
-        <h2 class="panel-head">First-60-Minute Responsibilities Across All Seven District Roles</h2>
+        <h2 class="panel-head">First-60-Minute Responsibilities Across All Eight District Role Cards</h2>
         <table class="mini">
           <thead>
-            <tr><th style="width:20%">District Role</th><th style="width:24%">Core Authority &amp; Lane</th><th style="width:56%">First-60-Minute Priority Actions</th></tr>
+            <tr><th style="width:21%">District Role</th><th style="width:24%">Core Authority &amp; Lane</th><th style="width:55%">First-60-Minute Priority Actions</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -528,6 +550,11 @@ ${PRINTABLE_BASE_CSS}
               <td>Protects payroll, banking, procurement, transportation, nutrition, and facilities continuity.</td>
               <td>Verify payroll/AP/wire-transfer controls and bank fraud alerts; confirm cyber insurance policy number &amp; deductible; authorize emergency IR/hardware spend; coordinate bus routing, nutrition, and building systems.</td>
             </tr>
+            <tr>
+              <td><strong>8. Pre-Named Isolation Authority</strong><br><span style="color:#475569">Designated Backup</span></td>
+              <td>Written pre-approved authority to isolate systems ("pull the plug") when CIO or Superintendent is unreachable.</td>
+              <td>Log out-of-band outreach attempts until trigger window expires; check life-safety (911 phones, doors, PA) per Decision Tree 2; execute surgical or broad isolation while preserving volatile state; log time, reason &amp; systems in <code>incident-log.csv</code>; notify leaders once reachable.</td>
+            </tr>
           </tbody>
         </table>
       </section>
@@ -538,7 +565,7 @@ ${PRINTABLE_BASE_CSS}
           <ul class="list">
             <li><strong>One verified source of truth:</strong> All roles work from the same timestamped status log maintained by the Scribe.</li>
             <li><strong>Separate facts from hypotheses:</strong> Label unconfirmed details clearly as "unverified" in every Cabinet and PIO update.</li>
-            <li><strong>Name a deputy for every role:</strong> Record a primary and backup designee on <code>templates/contact-roster.csv</code> before exercise day.</li>
+            <li><strong>Name a deputy for every role:</strong> Record a primary and backup designee on <code>templates/contact-roster.csv</code> and verify isolation authority on <code>pre-tabletop-contact-audit.pdf</code>.</li>
           </ul>
         </section>
 
@@ -553,14 +580,15 @@ ${PRINTABLE_BASE_CSS}
       </div>
 
       <section class="strip">
-        <strong>Local Command &amp; Out-of-Band Bridge Assignment (Fill In Before Storing Offline):</strong><br>
-        Out-of-Band Voice / SMS Channel: _____________________________________ | Physical Command Room: _________________________<br>
-        Primary / Backup Scribe: _____________________________________________ | Last Roster Verification Date: ____________________
+        <strong>Local Command, Bridge &amp; Isolation Authority Assignment (Fill In Before Storing Offline):</strong><br>
+        Out-of-Band Voice / SMS Channel: ____________________________________ | Physical Command Room: _________________________<br>
+        Primary / Backup Scribe: ____________________________________________ | Last Roster Verification Date: ___________________<br>
+        Pre-Named Isolation Primary / Backup: ________________________________ | Attempt Window: ______ min | Pre-Auth Date: ________
       </section>
     </main>
 
     <footer class="card-footer">
-      <span>Cybersecurity Tabletop and Incident Response Kit | Full role cards: docs/role-cards.html</span>
+      <span>Cybersecurity Tabletop and Incident Response Kit | Full role cards: docs/role-cards.html | Audit: printables/pre-tabletop-contact-audit.html</span>
       <span>Content: CC BY 4.0 | Print and keep offline</span>
     </footer>
   </div>
@@ -771,7 +799,7 @@ ${PRINTABLE_BASE_CSS}
           </thead>
           <tbody>
             <tr>
-              <td><strong>Authorize network isolation</strong> (segment or disconnect systems during active spread)</td>
+              <td><strong>Authorize network isolation</strong> (segment/disconnect during active spread; see Role Card 8)</td>
               <td style="text-align:center"><span class="chk"></span></td>
               <td></td>
               <td></td>
@@ -865,6 +893,214 @@ ${PRINTABLE_BASE_CSS}
   fs.writeFileSync(path.join(dir, "pre-tabletop-contact-audit.html"), preTabletopAuditHtml, "utf8");
   generated.push("printables/pre-tabletop-contact-audit.html");
 
+  // 5. Emergency Security Patching Pre-Authorization One-Pager
+  const emergencyPatchHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Security Patching Pre-Authorization | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #0B1F3A; --stripe: #C2410C; }
+${PRINTABLE_BASE_CSS}
+    .card-header { padding: 9px 13px; }
+    h1 { font-size: 14.4pt; line-height: 1.14; }
+    .tagline-box { width: 2.55in; padding: 6px 9px; font-size: 7.8pt; line-height: 1.24; }
+    .stripe { margin-bottom: 6px; }
+    main { gap: 5.5px; }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: 1.55fr 0.9fr 1fr 1.15fr;
+      gap: 6px;
+      border: 1.3px solid #B8CBE0;
+      background: #EDF2F8;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 7.8pt;
+      color: #0F172A;
+    }
+    .meta-field { display: flex; flex-direction: column; gap: 2px; }
+    .meta-label { font-size: 6.8pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #0B1F3A; }
+    .meta-line { border-bottom: 1px solid #64748B; min-height: 12px; font-size: 7.7pt; color: #475569; }
+    .panel { padding: 5.8px 8.5px; }
+    .panel-head { font-size: 8.3pt; margin-bottom: 3.5px; }
+    .panel-copy { font-size: 7.9pt; line-height: 1.27; color: #1E293B; }
+    ul.list { padding-left: 14px; gap: 2.2px; font-size: 7.9pt; line-height: 1.24; }
+    table.mini { font-size: 7.5pt; }
+    table.mini th, table.mini td { padding: 2.6px 4.5px; line-height: 1.18; }
+    .log-row td { height: 15.5px; }
+    .sig-row td { height: 22px; vertical-align: bottom; }
+    .cadence-strip {
+      border-radius: 6px;
+      padding: 4.8px 8px;
+      border: 1.2px solid #B8CBE0;
+      background: #F8FAFC;
+      font-size: 7.7pt;
+      line-height: 1.25;
+    }
+    .card-footer { padding-top: 4.5px; font-size: 7.1pt; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Signed in Advance | Standing Authority</span>
+        <h1>Emergency Security Patching Pre-Authorization</h1>
+        <div class="meta">Authorizes IT leadership or a designated backup to install urgent security updates outside scheduled maintenance windows.</div>
+      </div>
+      <div class="tagline-box"><strong>Why Sign Ahead of Time:</strong> CVE disclosures rose from 48,150 in 2025 to 119,000+ through Dec. 16, 2026, and exploitation now occurs within minutes to hours (CoSN, Dec. 2026).</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="meta-strip" aria-label="Pre-authorization document details">
+        <div class="meta-field">
+          <span class="meta-label">District Name</span>
+          <span class="meta-line">[District name]</span>
+        </div>
+        <div class="meta-field">
+          <span class="meta-label">Effective Date</span>
+          <span class="meta-line"></span>
+        </div>
+        <div class="meta-field">
+          <span class="meta-label">Review / Expiration Date</span>
+          <span class="meta-line"></span>
+        </div>
+        <div class="meta-field">
+          <span class="meta-label">Policy / Playbook Ref</span>
+          <span class="meta-line"></span>
+        </div>
+      </section>
+
+      <section class="panel panel--tint">
+        <h2 class="panel-head">1. Purpose Statement</h2>
+        <p class="panel-copy">This standing authorization, signed in advance by the Superintendent of <strong>[District name]</strong>, empowers IT leadership - or a named designated backup - to apply urgent security patches, deploy vendor mitigations, and authorize necessary short service interruptions outside scheduled maintenance windows without waiting for additional executive approval when immediate action is needed to protect district systems, campuses, and student or staff data.</p>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h2 class="panel-head">2. Qualifying Scope (Systems &amp; Patch Types)</h2>
+          <ul class="list">
+            <li><strong>Qualifying triggers:</strong> Actively exploited vulnerabilities (CISA, MS-ISAC, or vendor alerts), critical/high flaws with rapid exploit windows, or vendor out-of-band emergency security updates and workarounds.</li>
+            <li><strong>Covered systems:</strong> Internet-facing portals and web servers, identity/SSO, VPN/remote access, firewalls and edge appliances, domain controllers, SIS/ERP/payroll servers, backup systems, and critical endpoints.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--teal">
+          <h2 class="panel-head">3. Pre-Authorized Actions</h2>
+          <ul class="list">
+            <li>Install emergency vendor security updates, firmware patches, or urgent firewall/WAF/access-restriction mitigations outside normal maintenance windows without waiting for additional approval.</li>
+            <li>Authorize necessary brief service interruptions, controlled restarts, or temporary portal suspension.</li>
+            <li>Capture logs/snapshots before patching if prior compromise is suspected, and verify no attacker persistence remains.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2 class="panel-head">4. Authorized Personnel (IT Leadership &amp; Designated Backup)</h2>
+        <table class="mini">
+          <thead>
+            <tr>
+              <th style="width:31%">Authorized Role</th>
+              <th style="width:39%">Named Person &amp; Title</th>
+              <th style="width:30%">Out-of-Band Cell / Backup Contact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primary: IT Leadership</strong> (CIO / IT Director)</td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Designated Backup</strong> (acts if Primary unreachable)</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel panel--alert">
+        <h2 class="panel-head">5. Life-Safety, Essential Services Coordination &amp; Communication Expectations</h2>
+        <ul class="list">
+          <li><strong>Verify life-safety and essential services before cutting shared connectivity:</strong> Coordinate with Facilities / Safety and affected building leads to confirm fallback for <strong>phones and 911 calling, intercoms / bell / PA, exterior door access and security controls, emergency communications, and active state testing windows</strong>.</li>
+          <li><strong>Notify stakeholders as soon as practicable:</strong> Alert the <strong>Superintendent, Building Principals (for campus impacts), and Communications / PIO</strong> - ahead of any user-facing disruption whenever feasible - with affected services, expected duration, fallback guidance, and confirmation once normal operations resume.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-head">6. Emergency Patch Documentation Log (Log Within 24 Hours)</h2>
+        <table class="mini">
+          <thead>
+            <tr>
+              <th style="width:13%">Date / Time</th>
+              <th style="width:17%">System(s)</th>
+              <th style="width:15%">CVE / Advisory</th>
+              <th style="width:18%">Reason / Urgency</th>
+              <th style="width:17%">Interruption &amp; Duration</th>
+              <th style="width:20%">Notified Parties &amp; Verifier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="log-row"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr class="log-row"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr class="log-row"><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="cadence-strip">
+        <strong>7. Review Cadence (Kit default, set locally):</strong> Review and re-sign <strong>annually</strong>, immediately upon turnover of the Superintendent, IT Leadership, or Designated Backup, or after any emergency patching event or tabletop after-action review. Keep a signed copy in the offline incident binder alongside <code>templates/contact-roster.csv</code> and <code>docs/role-cards.html</code> (Role Card 8).
+      </div>
+
+      <section class="panel">
+        <h2 class="panel-head">8. Advance Signatures</h2>
+        <table class="mini">
+          <thead>
+            <tr>
+              <th style="width:28%">Role</th>
+              <th style="width:28%">Printed Name &amp; Title</th>
+              <th style="width:30%">Signature</th>
+              <th style="width:14%">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="sig-row">
+              <td><strong>Superintendent</strong> (Signed in Advance)</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr class="sig-row">
+              <td><strong>IT Leadership</strong> (CIO / IT Director)</td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr class="sig-row">
+              <td><strong>Designated Backup</strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Grounded in CoSN (Dec. 2026), "When Cybersecurity Maintenance Takes Priority Over Scheduled Maintenance" | Template: templates/emergency-patch-preauthorization.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "emergency-patch-preauthorization.html"), emergencyPatchHtml, "utf8");
+  generated.push("printables/emergency-patch-preauthorization.html");
+
   return generated;
 }
 
@@ -947,6 +1183,7 @@ function buildNavGroups() {
       items: [
         { label: "After-action report template", href: "templates/after-action-report.html" },
         { label: "Communications templates", href: "templates/comms-templates.html" },
+        { label: "Emergency patch pre-authorization", href: "templates/emergency-patch-preauthorization.html" },
         { label: "Sources and attribution", href: "docs/sources.html" }
       ]
     },
@@ -979,6 +1216,7 @@ function buildPagerOrder() {
     { href: "docs/scenarios/05-ai-accelerated-intrusion.html", label: "Scenario 05: AI-accelerated automated intrusion" },
     { href: "templates/after-action-report.html", label: "After-action report template" },
     { href: "templates/comms-templates.html", label: "Communications templates" },
+    { href: "templates/emergency-patch-preauthorization.html", label: "Emergency patch pre-authorization" },
     { href: "docs/using-with-ai-tools.html", label: "Use with AI assistants" },
     { href: "docs/sources.html", label: "Sources and attribution" },
     { href: "CUSTOMIZE.html", label: "Customize this kit" },

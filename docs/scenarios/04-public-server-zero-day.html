@@ -70,6 +70,7 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
 </ul>
 </div>
@@ -126,6 +127,7 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
 </ul>
 </div>
@@ -235,7 +237,7 @@
 <li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a></li>
 <li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
 <li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
-<li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and <a href="../../templates/after-action-report.html">templates/after-action-report.md</a></li>
+<li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a>, <a href="../../templates/after-action-report.html">templates/after-action-report.md</a>, and <code>[District name]</code>&#39;s signed <a href="../../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> (<a href="../../printables/emergency-patch-preauthorization.pdf">PDF</a>)</li>
 </ul>
 <hr>
 <h2 id="timed-injects">Timed Injects<a class="heading-anchor" href="#timed-injects" aria-label="Link to section: Timed Injects">#</a></h2>
@@ -252,11 +254,11 @@
 <ul>
 <li>Open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> at <strong><code>SEV-2</code> (High)</strong> due to active internet-wide exploitation of a critical vulnerability.</li>
 <li>Immediately audit all external IPs, reverse proxies, DMZ servers, and department-run web apps to compile a complete list of instances running <code>[Web Server Software Y]</code>.</li>
-<li>Authorize emergency change procedures: snapshot/back up current server state and logs <strong>before</strong> patching, apply vendor-recommended WAF/firewall mitigations or temporarily block untrusted internet access where patching cannot happen within the hour.</li>
+<li>Authorize emergency change procedures using <code>[District name]</code>&#39;s pre-approved <a href="../../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> (or designated backup authority if the CIO is unreachable): snapshot/back up current server state and logs <strong>before</strong> patching, apply vendor-recommended WAF/firewall mitigations or temporarily block untrusted internet access where patching cannot happen within the hour.</li>
 <li>Alert PIO and Superintendent on potential brief downtime for public web services.</li>
 </ul>
 <h4 id="facilitator-notes">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes" aria-label="Link to section: Facilitator Notes">#</a></h4>
-<p>Ask IT candidly: <em>&quot;How confident are we that no school, athletics site, or facilities contractor spun up a separate public-facing web server that is not on our central inventory?&quot;</em></p>
+<p>Ask IT candidly: <em>&quot;How confident are we that no school, athletics site, or facilities contractor spun up a separate public-facing web server that is not on our central inventory?&quot;</em> If you want to test delegated authority under pressure, you can also drop the optional &quot;Leader Is Unreachable&quot; twist from <a href="02-districtwide-ransomware.html#optional-first-hour-inject-t-15-variant-leader-is-unreachable">Scenario 02</a> here to confirm whether a designated backup is pre-authorized to patch or isolate public servers.</p>
 <hr>
 <h3 id="inject-2-t-15-unmanaged-legacy-server-found-and-suspicious-web-logs-appear">Inject 2 (<code>T+15</code>): Unmanaged Legacy Server Found and Suspicious Web Logs Appear<a class="heading-anchor" href="#inject-2-t-15-unmanaged-legacy-server-found-and-suspicious-web-logs-appear" aria-label="Link to section: Inject 2 (T+15): Unmanaged Legacy Server Found and Suspicious Web Logs Appear">#</a></h3>
 <p><strong>Scenario Update (Read Aloud):</strong><br>At 1:35 PM, the asset sweep locates <strong>three</strong> internet-facing servers running vulnerable versions of <code>[Web Server Software Y]</code>:</p>
@@ -363,6 +365,7 @@
 <li><a href="../../templates/after-action-report.html">After-Action Report and Improvement Plan</a></li>
 <li><a href="../../templates/comms-templates.html">Communications Templates</a></li>
 <li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a></li>
+<li><a href="../../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> | <a href="../../printables/emergency-patch-preauthorization.pdf">Printable PDF</a></li>
 </ul>
 
         </div>

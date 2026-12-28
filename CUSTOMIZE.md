@@ -21,7 +21,7 @@ Search the Markdown, CSV, and printable files you adopt for bracketed placeholde
 ## Step 2: Populate Your Offline Contact Roster
 
 1. Open [templates/contact-roster.csv](templates/contact-roster.csv) in your spreadsheet tool.
-2. Fill in a **primary** and **backup** person for all seven internal incident roles described in [docs/role-cards.md](docs/role-cards.md). In smaller districts where one person wears multiple hats (for example, IT Director and Cybersecurity Lead), document that clearly and identify who backs them up during travel or leave.
+2. Fill in a **primary** and **backup** person for all eight internal incident role cards described in [docs/role-cards.md](docs/role-cards.md), including a **Pre-Named Isolation Authority (Designated Backup)** authorized to isolate systems if the Superintendent or CIO / IT Director cannot be reached. In smaller districts where one person wears multiple hats (for example, IT Director and Cybersecurity Lead), document that clearly and identify who backs them up during travel or leave.
 3. Add verified external contacts from [docs/multi-agency-coordination.md](docs/multi-agency-coordination.md): your cyber insurance 24/7 hotline, pre-approved incident response firm and breach counsel (if designated by your insurer), city and county IT peers, state CISO or state IT agency, MS-ISAC, CISA regional staff, local law enforcement, and your regional FBI field office.
 4. Print copies for the Superintendent, CIO, Cybersecurity Lead, Legal Counsel, and Communications Lead, and review the roster every six months.
 
@@ -29,7 +29,8 @@ Search the Markdown, CSV, and printable files you adopt for bracketed placeholde
 
 Review the SEV-1 to SEV-4 matrix in [docs/incident-response-playbook.md](docs/incident-response-playbook.md). Every operational threshold in this kit is labeled **Kit default (set locally)**. Confirm with your Superintendent, CIO, and Legal Counsel:
 
-- Who can authorize taking core networks, student information systems, or building internet access offline during a school day.
+- Who can authorize taking core networks, student information systems, or building internet access offline during a school day (and who holds written pre-authorized backup authority under Role Card 8 if primary leadership is unreachable).
+- Pre-approved emergency security patching outside scheduled maintenance windows: have the Superintendent, IT leadership, and designated backup sign [templates/emergency-patch-preauthorization.md](templates/emergency-patch-preauthorization.md) ([Printable PDF](printables/emergency-patch-preauthorization.pdf)) ahead of time and store a signed copy offline.
 - Which severity levels automatically notify the Superintendent, Board President, Legal Counsel, and Cyber Insurance carrier.
 - Your district's policy on ransom demands, aligned with FBI and CISA guidance discouraging payment and confirming who must be at the table if a threat actor makes a demand.
 - State-specific breach notification windows and student privacy reporting obligations (confirm with legal counsel).
