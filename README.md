@@ -1,5 +1,7 @@
 # Cybersecurity Tabletop and Incident Response Kit
 
+This kit compiles existing research and practitioner guidance into repeatable school processes.
+
 An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **five ready-to-run 60 to 90 minute tabletop exercise scenarios**, an interactive **60-Minute Tabletop Facilitator Console**, **eight district role cards** (including a pre-named isolation authority backup), a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **fill-in templates and printables**.
 
 This toolkit is a practical compilation of existing cybersecurity research, federal standards, and K-12 practitioner guidance, translated into repeatable school workflows. Every staff- and student-facing routine (including blameless phishing reporting, out-of-band callback verification, rapid credential containment, family crisis communication, and recurring tabletop drills) is grounded in verified public-sector guidance listed in [Sources and Attribution](docs/sources.md).
