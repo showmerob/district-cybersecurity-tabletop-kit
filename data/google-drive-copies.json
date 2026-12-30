@@ -1,0 +1,47 @@
+{
+  "folder": "https://drive.google.com/drive/folders/1jZ1i-xzju28hl9Fc5HghKKdTjDM1gt_P",
+  "docs": {
+    "after-action-report": {
+      "id": "1YzCso5kmUsz-lsIVQsszZdeOL4a2I47WtsBGGuRi2SA",
+      "title": "After-Action Report Template"
+    },
+    "comms-templates": {
+      "id": "1gCGgdx8Tx00hoCzVKH4ZwTTJmKR7Kc5v8_cI_JUKfqY",
+      "title": "Communications Templates"
+    },
+    "emergency-patch-preauthorization": {
+      "id": "1jZfrjoNjjW4UltwxgMZa3pvx6xTSJOAuduyL6P7VH8A",
+      "title": "Emergency Patch Preauthorization"
+    },
+    "incident-response-playbook": {
+      "id": "1X_cI8Sknc6r_0uVohE0xqx3Eq2DSraAcA1yEsFeBcJM",
+      "title": "Incident Response Playbook"
+    },
+    "multi-agency-coordination": {
+      "id": "1VuEglVeUN0YZ6_Nz_rmMNMk0PjwEUTPBmRmyqgBB8F8",
+      "title": "Multi-Agency Coordination"
+    },
+    "role-cards": {
+      "id": "1aombICAIn70U6oNt8waGCxNITuA_yPsGv-GuLu4qwcQ",
+      "title": "Role Cards"
+    }
+  },
+  "sheets": {
+    "contact-roster": {
+      "id": "11JhtaURiwWZ5sjfq6_P9-8WC4zOkrtoWuYIaUEc0Jvc",
+      "title": "Offline Contact Roster"
+    },
+    "incident-log": {
+      "id": "1fGjTb9db2kuYaf0y26XKHsmqWuVmFNxgPeAYDs26qZA",
+      "title": "Incident Log"
+    },
+    "pre-tabletop-gap-log": {
+      "id": "1gHomyLImoKPtVYO8QdJalBha7QUnUbeKf_dXoenHqvY",
+      "title": "Pre-Tabletop Gap Log"
+    },
+    "tabletop-readiness-checklist": {
+      "id": "1oZYqWCEv2fBYqNgR4yOkhTKxCw-6NIQyFfQ9GolTU6I",
+      "title": "Tabletop Readiness Checklist"
+    }
+  }
+}
