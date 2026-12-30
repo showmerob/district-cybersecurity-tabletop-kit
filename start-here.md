@@ -8,7 +8,7 @@ You do not need a GitHub account, coding tools, or technical setup to use the **
 
 1. **Pick what you need today:** Start with the single recommended first document below, or choose one need from the quick picker table.
 2. **Download an editable copy:** Click **Download Word (.docx)** for one template, or grab all six core Word templates at once in the [Starter Word Kit (.zip)](downloads/district-cybersecurity-tabletop-kit-starter-word-kit.zip).
-   - *Using Google Docs?* Click **Download Word (.docx)**, upload the file to Google Drive, then right-click the file and choose **Open with Google Docs** to save your own editable copy.
+   - *Using Google Docs?* Click **Make a Google Docs copy** to save your own editable copy directly to Google Drive.
 3. **Fill in the blanks and share with your team:** Replace every highlighted blank like `[Your district name]` with your district's details, review with leadership and legal counsel, and print a copy for your offline emergency binder.
 
 ## Default First Document: Incident Response Playbook
