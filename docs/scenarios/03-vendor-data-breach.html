@@ -18,7 +18,7 @@
         <span>Cybersecurity Tabletop and Incident Response Kit</span>
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link header-link-primary" href="../../start-here.html">Start here (15 min)</a>
         <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
         <a class="header-link" href="index.html">Scenarios</a>
         <a class="header-link" href="../role-cards.html">Role Cards</a>
@@ -37,6 +37,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
@@ -66,9 +67,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
@@ -94,6 +96,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
@@ -123,9 +126,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
@@ -155,6 +159,7 @@
 </div>
           <h1 class="page-title">Scenario 03: Vendor Data Breach</h1>
         </div>
+        
         
         <nav class="page-toc" aria-label="On this page">
   <h2 class="page-toc-title">On this page</h2>
@@ -234,9 +239,9 @@
 <h2 id="setup-and-materials">Setup and Materials<a class="heading-anchor" href="#setup-and-materials" aria-label="Link to section: Setup and Materials">#</a></h2>
 <ul>
 <li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> and <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a></li>
-<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a></li>
-<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
-<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
+<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a> (<a href="../../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>)</li>
+<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
+<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a> (<a href="../../downloads/excel/tabletop-readiness-checklist.xlsx">Download Excel .xlsx</a>)</li>
 <li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and <a href="../../templates/after-action-report.html">templates/after-action-report.md</a></li>
 <li><em>(Optional local prop)</em> A blank copy of <code>[District name]</code>&#39;s standard Data Privacy Agreement (DPA) to test how quickly staff locate the breach-notice clause.</li>
 </ul>
@@ -254,7 +259,7 @@
 <h4 id="expected-actions">Expected Actions<a class="heading-anchor" href="#expected-actions" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Authenticate the vendor notice via an independently established, known-good phone number or official vendor account contact before opening links, countering phishing or BEC impersonation (<a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" rel="noopener">CISA Recognize and Report Phishing<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, <a href="https://www.ic3.gov/PSA/2024/PSA241203" rel="noopener">FBI IC3 PSA241203<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
-<li>Declare <strong><code>SEV-2</code> (High)</strong> (monitoring for escalation to <strong><code>SEV-1</code></strong> once student PII scope is confirmed), open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a>, and brief Superintendent and Legal.</li>
+<li>Declare <strong><code>SEV-2</code> (High)</strong> (monitoring for escalation to <strong><code>SEV-1</code></strong> once student PII scope is confirmed), open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>), and brief Superintendent and Legal.</li>
 <li>Pull the executed contract, Data Privacy Agreement (DPA), and data-sharing inventory to check exactly what data fields are synced (for example, student IDs, names, dates of birth, grade levels, demographic/IEP flags, parent emails, or assessment scores).</li>
 <li>Confirm with Legal Counsel that a vendor&#39;s request for confidentiality cannot override statutory public-district duties or prevent <code>[District name]</code> from consulting counsel, cyber insurance, or law enforcement.</li>
 </ul>
@@ -354,11 +359,11 @@
 </ol>
 <h2 id="linked-templates">Linked Templates<a class="heading-anchor" href="#linked-templates" aria-label="Link to section: Linked Templates">#</a></h2>
 <ul>
-<li><a href="../../templates/incident-log.csv">Incident Log CSV</a></li>
-<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></li>
+<li><a href="../../templates/incident-log.csv">Incident Log CSV</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
+<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a> (<a href="../../downloads/excel/tabletop-readiness-checklist.xlsx">Download Excel .xlsx</a>)</li>
 <li><a href="../../templates/after-action-report.html">After-Action Report and Improvement Plan</a></li>
 <li><a href="../../templates/comms-templates.html">Communications Templates</a></li>
-<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a></li>
+<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a> (<a href="../../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>)</li>
 </ul>
 
         </div>

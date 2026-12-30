@@ -2,13 +2,23 @@
 
 This kit compiles existing research and practitioner guidance into repeatable school processes.
 
-An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **five ready-to-run 60 to 90 minute tabletop exercise scenarios**, an interactive **60-Minute Tabletop Facilitator Console**, **eight district role cards** (including a pre-named isolation authority backup), a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **fill-in templates and printables**.
+An open-source, district-neutral, and vendor-neutral K-12 cybersecurity tabletop and incident response kit built for school districts. It brings together a practical **incident response playbook**, **five ready-to-run 60 to 90 minute tabletop exercise scenarios**, an interactive **60-Minute Tabletop Facilitator Console**, **eight district role cards** (including a pre-named isolation authority backup), a **multi-agency coordination guide**, an explicit **standards alignment crosswalk**, and **editable Word, PDF, Excel, and printable templates**.
 
 This toolkit is a practical compilation of existing cybersecurity research, federal standards, and K-12 practitioner guidance, translated into repeatable school workflows. Every staff- and student-facing routine (including blameless phishing reporting, out-of-band callback verification, rapid credential containment, family crisis communication, and recurring tabletop drills) is grounded in verified public-sector guidance listed in [Sources and Attribution](docs/sources.md).
 
 This kit sits alongside three sibling open-source kits for K-12 districts: the **District AI Guidelines Kit**, the **District Technology Guidelines Kit**, and the **Edtech Vendor Evaluation Kit**. For a companion view of state K-12 cybersecurity policy, see the [50-state K-12 research dashboard](https://showmerob.com/research/) (K-12 Cybersecurity Floor topic).
 
 > **Not legal advice:** Legal, privacy, breach notification, and law enforcement sections in this kit are provided for district planning and tabletop training. Always confirm statutory reporting timelines, cyber insurance terms, student privacy obligations, and incident disclosures with your district's legal counsel.
+
+## Start Here in 15 Minutes (No GitHub Needed)
+
+District leaders, principals, and IT staff can use every core document in Microsoft Word, Google Docs, Excel, or PDF without a GitHub account:
+
+- **[Start here in 15 minutes](start-here.md):** Guided 3-step no-GitHub path, needs-based quick picker, and Google Docs instructions.
+- **[Download a free editable copy: Starter Word Kit (.zip)](downloads/district-cybersecurity-tabletop-kit-starter-word-kit.zip):** All 6 core templates formatted in Microsoft Word (`.docx`) with plain-language `[Your ...]` blanks.
+- **Default first document:** [Incident Response Playbook (Word .docx)](downloads/word/incident-response-playbook.docx) | [Clean PDF](downloads/pdf/incident-response-playbook.pdf) | [View online](docs/incident-response-playbook.md)
+- **See a finished example:** [Completed Sample After-Action Report for Oak Ridge Public Schools](docs/sample-after-action-report.md) ([Sample PDF](downloads/pdf/sample-after-action-report.pdf))
+- **Print a one-page kickoff guide:** [Getting Started Checklist PDF](printables/getting-started-checklist.pdf) | [Printable HTML](printables/getting-started-checklist.html)
 
 ## Why AI-Accelerated Attacks Compress the First Hour
 
@@ -33,15 +43,17 @@ That compressed timeline is why practicing the first 15 to 60 minutes matters. D
 
 ### Core Documents
 
-| File | What It Provides |
-| :--- | :--- |
-| [docs/index.md](docs/index.md) | Documentation hub with quick-start paths by district role and readiness stage. |
-| [docs/standards-alignment.md](docs/standards-alignment.md) | Complete crosswalk mapping every kit component to NIST CSF 2.0 functions and verified category IDs, NIST SP 800-61 Rev. 3, NIST SP 800-84, CoSN CCRE (including the three readiness roadmap stages), K12 SIX Essentials, and CISA CTEP. |
-| [docs/incident-response-playbook.md](docs/incident-response-playbook.md) | SEV-1 to SEV-4 severity matrix, first-hour checklist, Detect-to-Improve Mermaid workflow, evidence preservation and chain of custody, three Mermaid decision trees (is this an incident, taking systems offline, calling outside help), legal notification review, and ransom demand handling. |
-| [docs/role-cards.md](docs/role-cards.md) | Responsibilities, decision lanes, and first-60-minute checklists for CIO / IT Director, Cybersecurity Lead, Superintendent / Cabinet, Communications / PIO, Legal / Data Privacy Officer, Building Principals, Finance / Operations, and Pre-Named Isolation Authority (Designated Backup). |
-| [docs/multi-agency-coordination.md](docs/multi-agency-coordination.md) | District-neutral guide to building standing pre-incident relationships and running joint tabletops with city and county IT, state CISO or state IT agencies, National Guard cyber units, MS-ISAC, CISA regional staff, FBI field offices and local law enforcement, and cyber insurance carriers. |
-| [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) | Practical guide for using this kit with district-approved AI assistants, featuring strict security guardrails (never upload real incident logs, IPs, hostnames, network diagrams, credentials, or PII), setup steps, and seven ready-to-paste starter prompts. |
-| [docs/sources.md](docs/sources.md) | Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit, plus FBI, Microsoft, CrowdStrike, Palo Alto Networks Unit 42, and UK NCSC reporting on ARTEX and AI-assisted intrusions. Also links the [50-state K-12 research dashboard](https://showmerob.com/research/) as a companion reference for state K-12 cybersecurity policy (K-12 Cybersecurity Floor topic). |
+| File | What It Provides | Editable Downloads |
+| :--- | :--- | :--- |
+| [start-here.md](start-here.md) | 15-minute no-GitHub onboarding guide, default first document, needs-based quick picker, and Google Docs steps. | [Starter Word Kit (.zip)](downloads/district-cybersecurity-tabletop-kit-starter-word-kit.zip) \| [Checklist PDF](printables/getting-started-checklist.pdf) |
+| [docs/index.md](docs/index.md) | Documentation hub with quick-start paths by district role and readiness stage. | Online hub |
+| [docs/standards-alignment.md](docs/standards-alignment.md) | Complete crosswalk mapping every kit component to NIST CSF 2.0 functions and verified category IDs, NIST SP 800-61 Rev. 3, NIST SP 800-84, CoSN CCRE (including the three readiness roadmap stages), K12 SIX Essentials, and CISA CTEP. | Online reference |
+| [docs/incident-response-playbook.md](docs/incident-response-playbook.md) | SEV-1 to SEV-4 severity matrix, first-hour checklist, Detect-to-Improve Mermaid workflow, evidence preservation and chain of custody, three Mermaid decision trees (is this an incident, taking systems offline, calling outside help), legal notification review, and ransom demand handling. | [Word (.docx)](downloads/word/incident-response-playbook.docx) \| [PDF](downloads/pdf/incident-response-playbook.pdf) |
+| [docs/role-cards.md](docs/role-cards.md) | Responsibilities, decision lanes, and first-60-minute checklists for CIO / IT Director, Cybersecurity Lead, Superintendent / Cabinet, Communications / PIO, Legal / Data Privacy Officer, Building Principals, Finance / Operations, and Pre-Named Isolation Authority (Designated Backup). | [Word (.docx)](downloads/word/role-cards.docx) \| [PDF](downloads/pdf/role-cards.pdf) |
+| [docs/multi-agency-coordination.md](docs/multi-agency-coordination.md) | District-neutral guide to building standing pre-incident relationships and running joint tabletops with city and county IT, state CISO or state IT agencies, National Guard cyber units, MS-ISAC, CISA regional staff, FBI field offices and local law enforcement, and cyber insurance carriers. | [Word (.docx)](downloads/word/multi-agency-coordination.docx) \| [PDF](downloads/pdf/multi-agency-coordination.pdf) |
+| [docs/sample-after-action-report.md](docs/sample-after-action-report.md) | Completed fictional example for Oak Ridge Public Schools showing a finished After-Action Report and Improvement Plan for a phishing/ransomware tabletop. | [Sample PDF](downloads/pdf/sample-after-action-report.pdf) |
+| [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) | 5-minute Quick-Start Prompt Pack plus full setup guide for district-approved AI assistants, featuring strict security guardrails (never upload real incident logs, IPs, hostnames, network diagrams, credentials, or PII). | [AI Prompt Bundle (.zip)](downloads/district-cybersecurity-tabletop-kit-ai-prompt-bundle.zip) |
+| [docs/sources.md](docs/sources.md) | Verified directory of every NIST, CoSN CCRE, CISA, K12 SIX, MS-ISAC, and FBI IC3 source cited in the kit, plus FBI, Microsoft, CrowdStrike, Palo Alto Networks Unit 42, and UK NCSC reporting on ARTEX and AI-assisted intrusions. Also links the [50-state K-12 research dashboard](https://showmerob.com/research/) as a companion reference for state K-12 cybersecurity policy (K-12 Cybersecurity Floor topic). | Online reference |
 
 ### Tabletop Exercise Suite (`docs/scenarios/`)
 
@@ -56,38 +68,44 @@ That compressed timeline is why practicing the first 15 to 60 minutes matters. D
 | [docs/scenarios/04-public-server-zero-day.md](docs/scenarios/04-public-server-zero-day.md) | **60 to 90 minutes:** Actively exploited flaw in a public-facing district web server requiring emergency patching, threat hunting, and containment of possible compromise. |
 | [docs/scenarios/05-ai-accelerated-intrusion.md](docs/scenarios/05-ai-accelerated-intrusion.md) | **60 to 90 minutes:** Noisy automated reconnaissance by an ARTEX-style agentic framework against internet-facing portals, rapid credential and web application exploitation, and a lateral movement and privileged access attempt within the same morning. |
 
-### Templates and Print-Ready One-Pagers
+### Templates, Spreadsheets, and Print-Ready One-Pagers
 
 | Resource | Format(s) |
 | :--- | :--- |
+| Getting Started Checklist One-Pager | [Printable HTML](printables/getting-started-checklist.html) \| [PDF](printables/getting-started-checklist.pdf) |
 | First-Hour Incident Response One-Pager | [Printable HTML](printables/first-hour-incident-response.html) \| [PDF](printables/first-hour-incident-response.pdf) |
 | Facilitator Quick Reference One-Pager | [Printable HTML](printables/facilitator-quick-reference.html) \| [PDF](printables/facilitator-quick-reference.pdf) |
 | 10-Minute Pre-Tabletop Contact & First-Hour Ownership Audit | [Printable HTML](printables/pre-tabletop-contact-audit.html) \| [PDF](printables/pre-tabletop-contact-audit.pdf) |
 | Role Cards Quick Sheet One-Pager | [Printable HTML](printables/role-cards-quick-sheet.html) \| [PDF](printables/role-cards-quick-sheet.pdf) |
-| Emergency Security Patching Pre-Authorization | [Printable HTML](printables/emergency-patch-preauthorization.html) \| [PDF](printables/emergency-patch-preauthorization.pdf) \| [Markdown / Web](templates/emergency-patch-preauthorization.md) |
-| Incident Log | [CSV](templates/incident-log.csv) |
-| Pre-Tabletop Gap Log | [CSV](templates/pre-tabletop-gap-log.csv) |
-| After-Action Report and Improvement Plan | [Markdown / Web](templates/after-action-report.md) |
-| Tabletop Readiness Checklist (CSF 2.0 mapped) | [CSV](templates/tabletop-readiness-checklist.csv) |
-| Communications Templates (Staff, Families, Board, Media) | [Markdown / Web](templates/comms-templates.md) |
-| Internal and External Contact Roster | [CSV](templates/contact-roster.csv) |
+| Emergency Security Patching Pre-Authorization | [Word (.docx)](downloads/word/emergency-patch-preauthorization.docx) \| [PDF](downloads/pdf/emergency-patch-preauthorization.pdf) \| [One-Pager PDF](printables/emergency-patch-preauthorization.pdf) \| [Web](templates/emergency-patch-preauthorization.md) |
+| After-Action Report and Improvement Plan | [Word (.docx)](downloads/word/after-action-report.docx) \| [PDF](downloads/pdf/after-action-report.pdf) \| [Web](templates/after-action-report.md) \| [Completed Sample](docs/sample-after-action-report.md) |
+| Communications Templates (Staff, Families, Board, Media) | [Word (.docx)](downloads/word/comms-templates.docx) \| [PDF](downloads/pdf/comms-templates.pdf) \| [Web](templates/comms-templates.md) |
+| Internal and External Contact Roster | [Excel (.xlsx)](downloads/excel/contact-roster.xlsx) \| [CSV](templates/contact-roster.csv) |
+| Incident Log | [Excel (.xlsx)](downloads/excel/incident-log.xlsx) \| [CSV](templates/incident-log.csv) |
+| Pre-Tabletop Gap Log | [Excel (.xlsx)](downloads/excel/pre-tabletop-gap-log.xlsx) \| [CSV](templates/pre-tabletop-gap-log.csv) |
+| Tabletop Readiness Checklist (CSF 2.0 mapped) | [Excel (.xlsx)](downloads/excel/tabletop-readiness-checklist.xlsx) \| [CSV](templates/tabletop-readiness-checklist.csv) |
 
-## How to Customize and Rebuild
+## How to Customize for Your District
 
-See [CUSTOMIZE.md](CUSTOMIZE.md) to replace `[District name]` style placeholders, populate your offline contact roster and cyber insurance hotline, tailor severity thresholds, and schedule your district's annual tabletop cadence.
+See [Start Here in 15 Minutes](start-here.md) for the fastest no-GitHub path, or [CUSTOMIZE.md](CUSTOMIZE.md) to replace `[Your district name]` blanks, populate your offline contact roster and cyber insurance hotline, tailor severity thresholds, and schedule your district's annual tabletop cadence.
 
-### Using This Kit with AI Assistants
+### Optional: Using This Kit with AI Assistants
 
-District teams can load kit files into a district-approved AI assistant to tailor scenarios to district size, generate custom injects, adapt role cards, summarize anonymized hotwash notes into an after-action report, or draft communication templates. See [docs/using-with-ai-tools.md](docs/using-with-ai-tools.md) for strict data-handling rules, setup instructions, and ready-to-paste starter prompts. Never upload real incident logs, IP addresses, hostnames, network diagrams, vulnerability scans, credentials, configurations, or student or staff PII to AI tools, and have district staff review all output.
+District teams can load clean kit files into a district-approved AI assistant to tailor scenarios to district size, adapt role cards, summarize anonymized hotwash notes into an after-action report, or draft communication templates. Start with the [Quick-Start Prompt Pack (5 Minutes)](docs/using-with-ai-tools.md#quick-start-prompt-pack-5-minutes) or download the [AI Prompt Bundle (.zip)](downloads/district-cybersecurity-tabletop-kit-ai-prompt-bundle.zip). Never upload real incident logs, IP addresses, hostnames, network diagrams, vulnerability scans, credentials, configurations, or student or staff PII to AI tools, and have district staff review all output.
 
-To rebuild HTML pages and printables locally:
+## Advanced: For Technical Teams and GitHub Users
+
+Most school districts only need the ready-to-edit Word, PDF, and Excel downloads above. Technical teams who want to host a customized copy of the full static website, edit Markdown sources in Git, or regenerate downloadable packages locally can run:
 
 ```bash
 cd tools && npm install && cd ..
+uv run --with python-docx --with openpyxl python3 tools/build_downloads.py
 node tools/build-site.mjs
 node tools/render-printables.mjs
 node tools/check-site.mjs
 ```
+
+See [tools/README.md](tools/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for generator and contribution details.
 
 ## License Summary
 

@@ -18,7 +18,7 @@
         <span>Cybersecurity Tabletop and Incident Response Kit</span>
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a class="header-link" href="index.html">Home</a>
+        <a class="header-link header-link-primary" href="start-here.html">Start here (15 min)</a>
         <a class="header-link" href="docs/incident-response-playbook.html">Playbook</a>
         <a class="header-link" href="docs/scenarios/index.html">Scenarios</a>
         <a class="header-link" href="docs/role-cards.html">Role Cards</a>
@@ -37,6 +37,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Home</a></li>
+<li><a class="nav-link" href="start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="README.html">About this kit</a></li>
 <li><a class="nav-link" href="docs/index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="docs/standards-alignment.html">Standards alignment</a></li>
@@ -66,9 +67,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="docs/sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="docs/sources.html">Sources and attribution</a></li>
@@ -94,6 +96,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="index.html">Home</a></li>
+<li><a class="nav-link" href="start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="README.html">About this kit</a></li>
 <li><a class="nav-link" href="docs/index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="docs/standards-alignment.html">Standards alignment</a></li>
@@ -123,9 +126,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="docs/sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="docs/sources.html">Sources and attribution</a></li>
@@ -156,6 +160,7 @@
           <h1 class="page-title">Customizing This Kit</h1>
         </div>
         
+        
         <nav class="page-toc" aria-label="On this page">
   <h2 class="page-toc-title">On this page</h2>
   <ul class="page-toc-list">
@@ -163,11 +168,14 @@
 <li><a class="page-toc-link" href="#step-2-populate-your-offline-contact-roster">Step 2: Populate Your Offline Contact Roster</a></li>
 <li><a class="page-toc-link" href="#step-3-confirm-severity-thresholds-and-decision-authority">Step 3: Confirm Severity Thresholds and Decision Authority</a></li>
 <li><a class="page-toc-link" href="#step-4-pair-your-baseline-assessment-with-an-annual-tabletop-cadence">Step 4: Pair Your Baseline Assessment with an Annual Tabletop Cadence</a></li>
-<li><a class="page-toc-link" href="#step-5-rebuild-the-static-site-and-printables-optional">Step 5: Rebuild the Static Site and Printables (Optional)</a></li>
+<li><a class="page-toc-link" href="#advanced-for-technical-teams-and-github-users-optional-local-rebuild">Advanced: For Technical Teams and GitHub Users (Optional Local Rebuild)</a></li>
   </ul>
 </nav>
         <div class="doc-content">
 <p>This guide helps your district adapt the <strong>Cybersecurity Tabletop and Incident Response Kit</strong> into a local operational binder and annual tabletop training program.</p>
+<blockquote>
+<p><strong>Fastest no-GitHub path:</strong> Visit <a href="start-here.html">Start Here in 15 Minutes</a> to download editable Microsoft Word (<code>.docx</code>), PDF, and Excel (<code>.xlsx</code>) copies of every core template, or grab all six core Word documents in the <a href="downloads/district-cybersecurity-tabletop-kit-starter-word-kit.zip">Starter Word Kit (.zip)</a>. To edit any <code>.docx</code> file in Google Docs, upload it to Google Drive, right-click it, and choose <strong>Open with &gt; Google Docs</strong>.</p>
+</blockquote>
 <h2 id="step-1-replace-bracketed-placeholders">Step 1: Replace Bracketed Placeholders<a class="heading-anchor" href="#step-1-replace-bracketed-placeholders" aria-label="Link to section: Step 1: Replace Bracketed Placeholders">#</a></h2>
 <p>Search the Markdown, CSV, and printable files you adopt for bracketed placeholders like <code>[District name]</code> and replace them with your local details. Keep a printed copy of your completed contact roster and first-hour checklist in an offline physical binder so you can still reach people if email and cloud storage are unavailable.</p>
 <div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
@@ -230,7 +238,7 @@
 </div>
 <h2 id="step-2-populate-your-offline-contact-roster">Step 2: Populate Your Offline Contact Roster<a class="heading-anchor" href="#step-2-populate-your-offline-contact-roster" aria-label="Link to section: Step 2: Populate Your Offline Contact Roster">#</a></h2>
 <ol>
-<li>Open <a href="templates/contact-roster.csv">templates/contact-roster.csv</a> in your spreadsheet tool.</li>
+<li>Open <a href="downloads/excel/contact-roster.xlsx">Contact Roster Excel (.xlsx)</a> (or <a href="templates/contact-roster.csv">templates/contact-roster.csv</a>) in Excel, Google Sheets, or LibreOffice Calc.</li>
 <li>Fill in a <strong>primary</strong> and <strong>backup</strong> person for all eight internal incident role cards described in <a href="docs/role-cards.html">docs/role-cards.md</a>, including a <strong>Pre-Named Isolation Authority (Designated Backup)</strong> authorized to isolate systems if the Superintendent or CIO / IT Director cannot be reached. In smaller districts where one person wears multiple hats (for example, IT Director and Cybersecurity Lead), document that clearly and identify who backs them up during travel or leave.</li>
 <li>Add verified external contacts from <a href="docs/multi-agency-coordination.html">docs/multi-agency-coordination.md</a>: your cyber insurance 24/7 hotline, pre-approved incident response firm and breach counsel (if designated by your insurer), city and county IT peers, state CISO or state IT agency, MS-ISAC, CISA regional staff, local law enforcement, and your regional FBI field office.</li>
 <li>Print copies for the Superintendent, CIO, Cybersecurity Lead, Legal Counsel, and Communications Lead, and review the roster every six months.</li>
@@ -248,13 +256,14 @@
 <ol>
 <li>Start with the free <strong>CoSN Cybersecurity Rubric (CR) for Education</strong> (see <a href="docs/standards-alignment.html">docs/standards-alignment.md</a>) to establish an honest baseline maturity picture. Remember CoSN&#39;s rule: only mark levels supported by evidence.</li>
 <li>Pick one scenario from <a href="docs/scenarios/index.html">docs/scenarios/index.md</a> that targets your highest-priority gaps.</li>
-<li>Run a 60 to 90 minute exercise using <a href="docs/scenarios/facilitator-guide.html">docs/scenarios/facilitator-guide.md</a>, capture decisions in <a href="templates/incident-log.csv">templates/incident-log.csv</a>, and complete <a href="templates/after-action-report.html">templates/after-action-report.md</a> within 10 business days.</li>
+<li>Run a 60 to 90 minute exercise using <a href="docs/scenarios/facilitator-guide.html">docs/scenarios/facilitator-guide.md</a>, capture decisions in <a href="downloads/excel/incident-log.xlsx">Incident Log Excel (.xlsx)</a> (<a href="templates/incident-log.csv">CSV</a>), and complete <a href="templates/after-action-report.html">templates/after-action-report.md</a> (<a href="downloads/word/after-action-report.docx">Word .docx</a>) within 10 business days.</li>
 <li>Save the completed after-action report and updated playbook as documented evidence when you next review your CCRE Cybersecurity Rubric ratings.</li>
 <li>Aim for at least two tabletops per school year (for example, one internal IT and Cabinet drill in the fall and one multi-agency or vendor-focused drill in the spring).</li>
 </ol>
-<h2 id="step-5-rebuild-the-static-site-and-printables-optional">Step 5: Rebuild the Static Site and Printables (Optional)<a class="heading-anchor" href="#step-5-rebuild-the-static-site-and-printables-optional" aria-label="Link to section: Step 5: Rebuild the Static Site and Printables (Optional)">#</a></h2>
-<p>If you edit Markdown files or printable layouts and host an internal copy of this kit, rebuild all HTML pages and printables from the repository root:</p>
+<h2 id="advanced-for-technical-teams-and-github-users-optional-local-rebuild">Advanced: For Technical Teams and GitHub Users (Optional Local Rebuild)<a class="heading-anchor" href="#advanced-for-technical-teams-and-github-users-optional-local-rebuild" aria-label="Link to section: Advanced: For Technical Teams and GitHub Users (Optional Local Rebuild)">#</a></h2>
+<p>If your technical team edits Markdown files or printable layouts and hosts an internal copy of this kit, rebuild all downloads, HTML pages, and printables from the repository root:</p>
 <pre><code class="language-bash">cd tools &amp;&amp; npm install &amp;&amp; cd ..
+uv run --with python-docx --with openpyxl python3 tools/build_downloads.py
 node tools/build-site.mjs
 node tools/render-printables.mjs
 node tools/check-site.mjs

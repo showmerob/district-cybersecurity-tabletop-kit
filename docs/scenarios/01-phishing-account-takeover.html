@@ -18,7 +18,7 @@
         <span>Cybersecurity Tabletop and Incident Response Kit</span>
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link header-link-primary" href="../../start-here.html">Start here (15 min)</a>
         <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
         <a class="header-link" href="index.html">Scenarios</a>
         <a class="header-link" href="../role-cards.html">Role Cards</a>
@@ -37,6 +37,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
@@ -66,9 +67,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
@@ -94,6 +96,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
@@ -123,9 +126,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
@@ -155,6 +159,7 @@
 </div>
           <h1 class="page-title">Scenario 01: Phishing and Account Takeover</h1>
         </div>
+        
         
         <nav class="page-toc" aria-label="On this page">
   <h2 class="page-toc-title">On this page</h2>
@@ -239,9 +244,9 @@
 <h2 id="setup-and-materials">Setup and Materials<a class="heading-anchor" href="#setup-and-materials" aria-label="Link to section: Setup and Materials">#</a></h2>
 <ul>
 <li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> and <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a></li>
-<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a></li>
-<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
-<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
+<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a> (<a href="../../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>)</li>
+<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
+<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a> (<a href="../../downloads/excel/tabletop-readiness-checklist.xlsx">Download Excel .xlsx</a>)</li>
 <li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and <a href="../../templates/after-action-report.html">templates/after-action-report.md</a></li>
 </ul>
 <hr>
@@ -261,7 +266,7 @@
 <li>Immediately disable or reset the confirmed compromised teacher account, <strong>revoke all active SSO/OAuth sessions and refresh tokens</strong> (per <a href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" rel="noopener">NIST SP 800-63B-4<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> and <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" rel="noopener">NIST SP 800-61 Rev. 3<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>), and audit registered MFA devices (checking whether the attacker registered a new MFA factor).</li>
 <li>Thank the reporting teachers promptly and avoid blame so staff continue reporting mistaken clicks within minutes instead of hiding them (<a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener">UK NCSC Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>, <a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" rel="noopener">CISA Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>).</li>
 <li>Block the lookalike domain and sender infrastructure at email and web/DNS filters.</li>
-<li>Open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> at <code>SEV-3</code> or <code>SEV-2</code> (pending scope check) and preserve a copy of the original phishing email with full headers.</li>
+<li>Open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>) at <code>SEV-3</code> or <code>SEV-2</code> (pending scope check) and preserve a copy of the original phishing email with full headers.</li>
 </ul>
 <h4 id="facilitator-notes">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes" aria-label="Link to section: Facilitator Notes">#</a></h4>
 <p>Watch whether the team only mentions &quot;reset the password.&quot; Prompt gently: <em>&quot;Does resetting a password in our cloud platform automatically kill an active browser session token, or do we have to revoke sessions separately?&quot;</em></p>
@@ -317,7 +322,7 @@
 <h4 id="expected-actions-4">Expected Actions<a class="heading-anchor" href="#expected-actions-4" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Confirm <strong><code>SEV-1</code></strong> status and formally activate cyber insurance panel <strong>breach counsel</strong> and a <strong>forensic incident response firm</strong> under counsel&#39;s direction to verify exact file access and exfiltration scope.</li>
-<li>Preserve immutable copies of cloud-drive audit logs, mailbox audit logs, and affected file inventories with chain-of-custody entries in <a href="../../templates/incident-log.csv">templates/incident-log.csv</a>.</li>
+<li>Preserve immutable copies of cloud-drive audit logs, mailbox audit logs, and affected file inventories with chain-of-custody entries in <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>).</li>
 <li>Legal Counsel begins statutory review of state breach notification timelines, employee identity-protection requirements, and FERPA/state student privacy obligations (<strong>confirming with counsel before sending any formal breach notice</strong>).</li>
 <li>Finance notifies the district&#39;s banking institution and payroll processor to place heightened fraud monitoring on district accounts.</li>
 <li>Superintendent briefs the Board President confidentially on confirmed facts and next steps.</li>
@@ -366,11 +371,11 @@
 </ol>
 <h2 id="linked-templates">Linked Templates<a class="heading-anchor" href="#linked-templates" aria-label="Link to section: Linked Templates">#</a></h2>
 <ul>
-<li><a href="../../templates/incident-log.csv">Incident Log CSV</a></li>
-<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></li>
+<li><a href="../../templates/incident-log.csv">Incident Log CSV</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
+<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a> (<a href="../../downloads/excel/tabletop-readiness-checklist.xlsx">Download Excel .xlsx</a>)</li>
 <li><a href="../../templates/after-action-report.html">After-Action Report and Improvement Plan</a></li>
 <li><a href="../../templates/comms-templates.html">Communications Templates</a></li>
-<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a></li>
+<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a> (<a href="../../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>)</li>
 </ul>
 
         </div>

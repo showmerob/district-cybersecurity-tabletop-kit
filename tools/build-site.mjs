@@ -25,11 +25,13 @@ const JOURNEY_STEPS = [
 ];
 
 const JOURNEY_MAP = {
+  "start-here.md": { steps: [1, 2, 3, 4, 5, 6], pill: "Start Here in 15 Minutes", tone: "accent" },
   "docs/index.md": { steps: [1, 2, 3, 4, 5, 6], pill: "All 6 CSF 2.0 Functions", tone: "primary" },
   "docs/standards-alignment.md": { steps: [1, 2, 3, 4, 5, 6], pill: "CSF 2.0 + CCRE + SP 800-61r3", tone: "primary" },
   "docs/incident-response-playbook.md": { steps: [4, 5, 6], pill: "Detect, Respond & Recover", tone: "alert" },
   "docs/role-cards.md": { steps: [1, 5, 6], pill: "Roles & First 60 Minutes", tone: "secondary" },
   "docs/multi-agency-coordination.md": { steps: [1, 2, 5], pill: "Govern, Identify & Respond", tone: "accent" },
+  "docs/sample-after-action-report.md": { steps: [2, 6], pill: "Completed Sample (Fictional)", tone: "recovery" },
   "docs/scenarios/index.md": { steps: [2, 3, 4, 5, 6], pill: "SP 800-84 Tabletop Suite", tone: "accent" },
   "docs/scenarios/facilitator-guide.md": { steps: [1, 2, 3], pill: "Plan, Conduct & Improve", tone: "accent" },
   "docs/scenarios/01-phishing-account-takeover.md": { steps: [3, 4, 5], pill: "Scenario 01: 60 to 90 min", tone: "alert" },
@@ -44,15 +46,102 @@ const JOURNEY_MAP = {
 };
 
 const WIDE_PAGES = new Set([
+  "start-here.md",
   "docs/standards-alignment.md",
   "docs/incident-response-playbook.md",
   "docs/role-cards.md",
   "docs/multi-agency-coordination.md",
+  "docs/sample-after-action-report.md",
   "docs/scenarios/index.md",
   "docs/sources.md"
 ]);
 
+const CORE_DOWNLOAD_MAP = {
+  "docs/incident-response-playbook.md": {
+    slug: "incident-response-playbook",
+    label: "Incident Response Playbook",
+    isDefault: true
+  },
+  "docs/role-cards.md": {
+    slug: "role-cards",
+    label: "Incident Response Role Cards"
+  },
+  "docs/multi-agency-coordination.md": {
+    slug: "multi-agency-coordination",
+    label: "Multi-Agency Coordination Guide"
+  },
+  "templates/after-action-report.md": {
+    slug: "after-action-report",
+    label: "After-Action Report and Improvement Plan"
+  },
+  "templates/comms-templates.md": {
+    slug: "comms-templates",
+    label: "Incident Communications Templates"
+  },
+  "templates/emergency-patch-preauthorization.md": {
+    slug: "emergency-patch-preauthorization",
+    label: "Emergency Security Patching Pre-Authorization"
+  }
+};
+
+const SAMPLE_DOWNLOAD_MAP = {
+  "docs/sample-after-action-report.md": {
+    samplePdf: "downloads/pdf/sample-after-action-report.pdf",
+    blankWord: "downloads/word/after-action-report.docx",
+    blankPdf: "downloads/pdf/after-action-report.pdf",
+    blankHtml: "templates/after-action-report.html"
+  }
+};
+
+const EXCEL_CSV_SLUGS = new Set([
+  "contact-roster",
+  "incident-log",
+  "pre-tabletop-gap-log",
+  "tabletop-readiness-checklist"
+]);
+
+const FRIENDLY_PLACEHOLDER_PAIRS = [
+  ["{{DISTRICT_NAME}}", "[Your district name]"],
+  ["{{DISTRICT_SHORT}}", "[Short district name]"],
+  ["{{SCHOOL_YEAR}}", "[School year]"],
+  ["{{EFFECTIVE_DATE}}", "[Effective date]"],
+  ["{{REVIEW_DATE}}", "[Annual review date]"],
+  ["{{CONTACT_EMAIL}}", "[Contact email]"],
+  ["{{PRIVACY_EMAIL}}", "[Privacy contact email]"],
+  ["{{STATE_NAME}}", "[State name]"],
+  ["{{SUPERINTENDENT_NAME}}", "[Superintendent name]"],
+  ["[District name]", "[Your district name]"],
+  ["[Out-of-band bridge / phone line]", "[Your backup phone bridge or text group]"],
+  ["[Cyber insurer 24/7 hotline]", "[Your cyber insurance 24/7 hotline and policy number]"],
+  ["[IT help desk / reporting channel]", "[Your IT help desk phone or reporting link]"],
+  ["[Public status URL]", "[Your public status web page]"],
+  ["[District readiness archive location]", "[Your district readiness folder or offline binder]"],
+  ["[District IT Security / Change Management Policy & Incident Response Playbook]", "[Your district IT security policy and playbook name]"],
+  ["[Name, Title, Out-of-Band Cell / Backup Contact]", "[Full name, title, cell phone, and backup email]"],
+  ["[Name, Title]", "[Full name and job title]"],
+  ["[Cell # / Backup Email]", "[Cell phone number and backup email]"],
+  ["[CIO / IT Director name]", "[Your CIO or IT Director name]"],
+  ["[Designated backup name]", "[Your designated backup name]"],
+  ["[Superintendent name or CIO / IT Director name]", "[Superintendent or IT Director name]"],
+  ["[Communications / PIO name and contact]", "[Your Communications Lead name and contact]"],
+  ["[Communications / PIO name]", "[Your Communications Lead name]"],
+  ["[PIO phone or email]", "[Your Communications Office phone or email]"],
+  ["[Privacy / Family support email or phone]", "[Your district privacy or family support contact]"],
+  ["[School name]", "[Your school name]"],
+  ["[Vendor name]", "[Affected vendor name]"],
+  ["[YYYY-MM-DD, e.g., 2026-11-12, 90 minutes]", "[Exercise date and duration, e.g., 2026-11-12, 90 minutes]"],
+  ["[YYYY-MM-DD, Scenario #]", "[Next exercise date and scenario number]"],
+  ["[YYYY-MM-DD HH:MM TZ]", "[Date, time, and time zone]"],
+  ["[YYYY-MM-DD HH:MM]", "[Date and time]"],
+  ["[YYYY-MM-DD]", "[Date: YYYY-MM-DD]"]
+];
+
 const PRINTABLE_MAP = {
+  "start-here.md": {
+    base: "getting-started-checklist",
+    label: "One-Page Getting Started Checklist",
+    summary: "Print or download a single-page US Letter checklist walking your leadership team through picking your first document, editing in Word or Google Docs, completing offline contacts, reviewing with legal counsel, and setting an annual tabletop review."
+  },
   "docs/incident-response-playbook.md": [
     {
       base: "first-hour-incident-response",
@@ -1101,6 +1190,187 @@ ${PRINTABLE_BASE_CSS}
   fs.writeFileSync(path.join(dir, "emergency-patch-preauthorization.html"), emergencyPatchHtml, "utf8");
   generated.push("printables/emergency-patch-preauthorization.html");
 
+  // 6. One-Page Getting Started Checklist
+  const gettingStartedHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started Checklist One-Pager | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #0B1F3A; --stripe: #0E7490; }
+${PRINTABLE_BASE_CSS}
+    .card-header { padding: 10px 14px; }
+    h1 { font-size: 15.5pt; line-height: 1.15; }
+    .tagline-box { width: 2.55in; padding: 6.5px 9.5px; font-size: 8.2pt; line-height: 1.25; }
+    .stripe { margin-bottom: 8px; }
+    main { gap: 7px; }
+    .step-panel {
+      border: 1.3px solid #CBD5E1;
+      border-left: 4.5px solid var(--step-accent, #0B1F3A);
+      border-radius: 7px;
+      padding: 7px 10px;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .step-title {
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: var(--step-accent, #0B1F3A);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .step-time {
+      font-size: 7.7pt;
+      font-weight: 700;
+      color: #475569;
+    }
+    .chk {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border: 1.3px solid #0B1F3A;
+      border-radius: 2px;
+      background: #FFFFFF;
+      vertical-align: -1px;
+      margin-right: 5px;
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 8.5pt;
+      line-height: 1.28;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 8px;
+      border: 1.3px solid #B8CBE0;
+      background: #EDF2F8;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 8pt;
+    }
+    .meta-cell { display: flex; flex-direction: column; gap: 3px; }
+    .meta-label { font-size: 7pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #0B1F3A; }
+    .meta-line { border-bottom: 1px solid #64748B; min-height: 13px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">No-GitHub Quick Start | 15-Minute Onboarding</span>
+        <h1>Getting Started Checklist: District Cybersecurity Kit</h1>
+        <div class="meta">A plain-language 5-step path to adopt editable Word, PDF, and Excel templates without GitHub or technical setup.</div>
+      </div>
+      <div class="tagline-box"><strong>Start Small, Win Early:</strong> Download one Word template today, fill in your district blanks, and put a printed copy in your offline binder.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="step-panel" style="--step-accent:#0B1F3A; background:#F8FAFC;">
+        <div class="step-head">
+          <span class="step-title">Step 1. Pick Your First Document</span>
+          <span class="step-time">~3 minutes</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span><strong>Default first choice:</strong> Start with the <strong>Incident Response Playbook</strong> (<code>incident-response-playbook.docx</code>) for SEV-1 to SEV-4 triage, first-hour steps, decision trees, and ransom guardrails.</li>
+          <li><span class="chk"></span>Or grab all 6 core Word templates at once in the <strong>Starter Word Kit (.zip)</strong> from <code>start-here.html</code>.</li>
+          <li><span class="chk"></span>Optional: Skim the <strong>Completed Sample After-Action Report (Oak Ridge Public Schools)</strong> to see what a finished document looks like.</li>
+        </ul>
+      </section>
+
+      <section class="step-panel" style="--step-accent:#0E7490; background:#ECFEFF;">
+        <div class="step-head">
+          <span class="step-title">Step 2. Download and Edit (Word or Google Docs)</span>
+          <span class="step-time">~5 minutes</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span><strong>Microsoft Word:</strong> Click <strong>Download Word (.docx)</strong> on any core template page and save a district copy in your secure leadership folder.</li>
+          <li><span class="chk"></span><strong>Google Docs:</strong> Click <strong>Download Word (.docx)</strong>, upload the file to Google Drive, then right-click and choose <strong>Open with &gt; Google Docs</strong>.</li>
+          <li><span class="chk"></span><strong>Spreadsheets:</strong> Download the formatted <strong>Excel (.xlsx)</strong> versions of the Contact Roster, Incident Log, Gap Log, and Readiness Checklist (next to each CSV).</li>
+        </ul>
+      </section>
+
+      <section class="step-panel" style="--step-accent:#13325B;">
+        <div class="step-head">
+          <span class="step-title">Step 3. Fill In District Blanks &amp; Offline Contacts</span>
+          <span class="step-time">~15 to 30 minutes</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span>Search for highlighted blanks like <strong>[Your district name]</strong> and replace them with your district's real titles, channels, and procedures.</li>
+          <li><span class="chk"></span>Complete <code>contact-roster.xlsx</code> with primary and backup contacts for all 8 incident roles, cyber insurance 24/7 hotline, MS-ISAC, CISA, and local law enforcement.</li>
+          <li><span class="chk"></span>Name a <strong>Pre-Named Isolation Authority</strong> (Role Card 8) and prepare the one-page <strong>Emergency Patch Pre-Authorization</strong> for advance Superintendent signature.</li>
+        </ul>
+      </section>
+
+      <section class="step-panel" style="--step-accent:#C2410C; background:#FFF7ED;">
+        <div class="step-head">
+          <span class="step-title">Step 4. Review with Stakeholders &amp; Legal Counsel</span>
+          <span class="step-time">1 short leadership meeting</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span><strong>Superintendent &amp; CIO:</strong> Confirm SEV-1 to SEV-4 thresholds, school-closure authority, and emergency network isolation rules.</li>
+          <li><span class="chk"></span><strong>Legal Counsel &amp; Privacy Officer:</strong> Confirm state breach notification timelines, FERPA rules, legal privilege, and cyber insurance notice terms (this kit is not legal advice).</li>
+          <li><span class="chk"></span><strong>Communications / PIO, Principals &amp; Finance:</strong> Pre-approve holding statements, campus 911/life-safety fallbacks, and offline payroll verification procedures.</li>
+        </ul>
+      </section>
+
+      <section class="step-panel" style="--step-accent:#166534; background:#F0FDF4;">
+        <div class="step-head">
+          <span class="step-title">Step 5. Publish Offline Binders, Practice &amp; Set Annual Review</span>
+          <span class="step-time">Ongoing rhythm</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span>Print your customized playbook, role cards, signed patch pre-authorization, and contact roster into physical <strong>offline binders</strong> (never rely solely on cloud storage during an outage).</li>
+          <li><span class="chk"></span>Schedule one 60-minute blameless tabletop using the 5 built-in scenarios and the live <strong>Facilitator Console</strong>, then publish an After-Action Report within 10 business days.</li>
+          <li><span class="chk"></span>Put a recurring calendar reminder to verify out-of-band phone numbers every 6 months and review all documents annually (or after staff turnover).</li>
+        </ul>
+      </section>
+
+      <section class="meta-grid" aria-label="District progress tracker">
+        <div class="meta-cell">
+          <span class="meta-label">Your District Name</span>
+          <span class="meta-line"></span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">First Document Owner</span>
+          <span class="meta-line"></span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">First Tabletop Target Date</span>
+          <span class="meta-line"></span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Annual Review Date</span>
+          <span class="meta-line"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Cybersecurity Tabletop and Incident Response Kit | Online quick start: start-here.html | AI optional: docs/using-with-ai-tools.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "getting-started-checklist.html"), gettingStartedHtml, "utf8");
+  generated.push("printables/getting-started-checklist.html");
+
   return generated;
 }
 
@@ -1109,7 +1379,7 @@ ${PRINTABLE_BASE_CSS}
  * ========================================================================== */
 
 function listMarkdownFiles() {
-  const rootDocs = ["README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
+  const rootDocs = ["start-here.md", "README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
   const found = [];
   for (const name of rootDocs) {
     if (!fileExists(name)) {
@@ -1147,6 +1417,7 @@ function buildNavGroups() {
       tone: "primary",
       items: [
         { label: "Home", href: "index.html" },
+        { label: "Start here in 15 minutes", href: "start-here.html" },
         { label: "About this kit", href: "README.html" },
         { label: "Documentation hub", href: "docs/index.html" },
         { label: "Standards alignment", href: "docs/standards-alignment.html" },
@@ -1178,10 +1449,11 @@ function buildNavGroups() {
       ]
     },
     {
-      title: "Templates & sources",
+      title: "Templates & samples",
       tone: "secondary",
       items: [
         { label: "After-action report template", href: "templates/after-action-report.html" },
+        { label: "Completed sample AAR (fictional)", href: "docs/sample-after-action-report.html" },
         { label: "Communications templates", href: "templates/comms-templates.html" },
         { label: "Emergency patch pre-authorization", href: "templates/emergency-patch-preauthorization.html" },
         { label: "Sources and attribution", href: "docs/sources.html" }
@@ -1201,6 +1473,7 @@ function buildNavGroups() {
 
 function buildPagerOrder() {
   return [
+    { href: "start-here.html", label: "Start here in 15 minutes" },
     { href: "README.html", label: "About this kit" },
     { href: "docs/index.html", label: "Documentation hub" },
     { href: "docs/standards-alignment.html", label: "Standards alignment" },
@@ -1215,6 +1488,7 @@ function buildPagerOrder() {
     { href: "docs/scenarios/04-public-server-zero-day.html", label: "Scenario 04: Public server zero-day" },
     { href: "docs/scenarios/05-ai-accelerated-intrusion.html", label: "Scenario 05: AI-accelerated automated intrusion" },
     { href: "templates/after-action-report.html", label: "After-action report template" },
+    { href: "docs/sample-after-action-report.html", label: "Completed sample AAR (Oak Ridge Public Schools)" },
     { href: "templates/comms-templates.html", label: "Communications templates" },
     { href: "templates/emergency-patch-preauthorization.html", label: "Emergency patch pre-authorization" },
     { href: "docs/using-with-ai-tools.html", label: "Use with AI assistants" },
@@ -1333,6 +1607,111 @@ function renderPager(currentHtmlPath, pagerOrder) {
     : "<div></div>";
 
   return `<nav class="pager" aria-label="Page pagination">\n${prevHtml}\n${nextHtml}\n</nav>`;
+}
+
+function buildFriendlyPlainText(rawMd) {
+  let text = String(rawMd || "")
+    .replace(/\u2014/g, " - ")
+    .replace(/\u2013/g, "-");
+  // Remove Mermaid fenced blocks (the Diagram description below stays intact)
+  text = text.replace(/```mermaid[\s\S]*?```/gi, "");
+  // Strip backticks around placeholders
+  text = text.replace(/`(\[[^\]]+\])`/g, "$1");
+  text = text.replace(/`(\{\{[A-Z0-9_]+\}\})`/g, "$1");
+  for (const [oldTok, newTok] of FRIENDLY_PLACEHOLDER_PAIRS) {
+    text = text.split(oldTok).join(newTok);
+  }
+  text = text.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_m, tok) => `[Your ${tok.toLowerCase().replace(/_/g, " ")}]`);
+  // Convert markdown links to clean plain text
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, url) => {
+    const u = String(url || "").trim();
+    if (/^https?:\/\//i.test(u)) {
+      return `${label} (${u})`;
+    }
+    return label;
+  });
+  // Strip markdown emphasis/code formatting cleanly
+  text = text
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^>\s?/gm, "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^\s*[-*_]{3,}\s*$/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return text;
+}
+
+function renderDownloadActionBar(mdRelPath, currentHtmlPath, rawMd) {
+  const core = CORE_DOWNLOAD_MAP[mdRelPath];
+  if (core) {
+    const docxRel = `downloads/word/${core.slug}.docx`;
+    const pdfRel = `downloads/pdf/${core.slug}.pdf`;
+    const docxHref = relHref(currentHtmlPath, docxRel);
+    const pdfHref = relHref(currentHtmlPath, pdfRel);
+    const plainText = buildFriendlyPlainText(rawMd);
+    const badgeHtml = core.isDefault
+      ? '<span class="download-bar-badge">Recommended first document</span>'
+      : "";
+
+    return `<section class="download-bar no-print" aria-label="Get an editable copy">
+  <div class="download-bar-header">
+    <h2 class="download-bar-title">Get an editable copy</h2>
+    ${badgeHtml}
+  </div>
+  <p class="download-bar-note">No GitHub needed. Download an editable Microsoft Word file or clean PDF with plain-language blanks like [Your district name], or copy the plain text directly.</p>
+  <div class="download-bar-actions">
+    <a class="btn btn-primary" href="${escapeAttr(docxHref)}" download>Download Word (.docx)</a>
+    <a class="btn btn-secondary" href="${escapeAttr(pdfHref)}">Download PDF</a>
+    <button type="button" class="btn btn-secondary" data-copy-template>Copy text</button>
+  </div>
+  <details class="gdocs-disclosure">
+    <summary>Open in Google Docs</summary>
+    <ol class="gdocs-steps">
+      <li>Click <strong>Download Word (.docx)</strong> above.</li>
+      <li>Upload the downloaded file to Google Drive.</li>
+      <li>Right-click the file in Google Drive and choose <strong>Open with &gt; Google Docs</strong> to save your own editable copy.</li>
+    </ol>
+  </details>
+  <template data-template-plain-text>${escapeHtml(plainText)}</template>
+</section>`;
+  }
+
+  const sample = SAMPLE_DOWNLOAD_MAP[mdRelPath];
+  if (sample) {
+    return `<section class="download-bar download-bar--sample no-print" aria-label="Sample download and blank template">
+  <div class="download-bar-header">
+    <h2 class="download-bar-title">Fictional Example: Download or Grab the Blank Template</h2>
+    <span class="download-bar-badge">Fictional District</span>
+  </div>
+  <p class="download-bar-note">Review this completed sample for Oak Ridge Public Schools, then download the blank After-Action Report template to build your own district's copy.</p>
+  <div class="download-bar-actions">
+    <a class="btn btn-accent" href="${escapeAttr(relHref(currentHtmlPath, sample.samplePdf))}">Download Sample PDF</a>
+    <a class="btn btn-primary" href="${escapeAttr(relHref(currentHtmlPath, sample.blankWord))}" download>Download Blank Word Template (.docx)</a>
+    <a class="btn btn-secondary" href="${escapeAttr(relHref(currentHtmlPath, sample.blankHtml))}">View Blank Template Online</a>
+  </div>
+</section>`;
+  }
+
+  return "";
+}
+
+function appendSiblingExcelLinks(html, currentHtmlPath) {
+  // Append a sibling "Download Excel (.xlsx)" link next to any templates/*.csv link
+  // that does not already have its downloads/excel/<slug>.xlsx link nearby.
+  const csvLinkRe = /<a\s+href="([^"]*templates\/([a-z0-9-]+)\.csv)"[^>]*>[\s\S]*?<\/a>/gi;
+  return html.replace(csvLinkRe, (match, _href, slug, offset, fullStr) => {
+    if (!EXCEL_CSV_SLUGS.has(slug)) return match;
+    const windowStart = Math.max(0, offset - 220);
+    const windowEnd = Math.min(fullStr.length, offset + match.length + 220);
+    const nearby = fullStr.slice(windowStart, windowEnd);
+    if (nearby.includes(`downloads/excel/${slug}.xlsx`)) {
+      return match;
+    }
+    const xlsxHref = relHref(currentHtmlPath, `downloads/excel/${slug}.xlsx`);
+    return `${match} (<a href="${escapeAttr(xlsxHref)}">Download Excel .xlsx</a>)`;
+  });
 }
 
 function renderPrintablePanel(mdRelPath, currentHtmlPath) {
@@ -1541,6 +1920,9 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
         }
         const safeCode = escaped ? code : escapeHtml(code.replace(/\n$/, "") + "\n");
         const cls = lang ? ` class="language-${escapeAttr(lang)}"` : "";
+        if (mdRelPath === "docs/using-with-ai-tools.md" && (lang === "text" || lang === "")) {
+          return `<div class="prompt-block">\n<div class="prompt-block-bar"><span class="prompt-block-label">Copy-paste prompt</span><button type="button" class="copy-btn" data-copy-prompt>Copy prompt</button></div>\n<pre><code${cls}>${safeCode}</code></pre>\n</div>\n`;
+        }
         return `<pre><code${cls}>${safeCode}</code></pre>\n`;
       },
 
@@ -1609,6 +1991,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
   let bodyHtml = marked.parse(rawMd);
   bodyHtml = attachDiagramCaptions(bodyHtml);
   bodyHtml = highlightPlaceholders(bodyHtml);
+  bodyHtml = appendSiblingExcelLinks(bodyHtml, outHtmlPath);
 
   const navCtx = findNavContext(navGroups, outHtmlPath);
   const pageTitlePlain = firstH1Text || navCtx.itemLabel || KIT_NAME;
@@ -1624,6 +2007,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
   const navHtml = renderNavHtml(navGroups, outHtmlPath);
   const breadcrumbsHtml = renderBreadcrumbs(outHtmlPath, navCtx, pageTitlePlain);
   const journeyHtml = renderJourneyBlock(mdRelPath, navCtx);
+  const downloadBarHtml = renderDownloadActionBar(mdRelPath, outHtmlPath, rawMd);
   const printablePanelHtml = renderPrintablePanel(mdRelPath, outHtmlPath);
   const pageTocHtml = renderPageToc(tocItems);
   const pagerHtml = renderPager(outHtmlPath, pagerOrder);
@@ -1652,7 +2036,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
         <span>${escapeHtml(KIT_NAME)}</span>
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a class="header-link" href="${escapeAttr(homeHref)}">Home</a>
+        <a class="header-link header-link-primary" href="${escapeAttr(relHref(outHtmlPath, "start-here.html"))}">Start here (15 min)</a>
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/incident-response-playbook.html"))}">Playbook</a>
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/scenarios/index.html"))}">Scenarios</a>
         <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, "docs/role-cards.html"))}">Role Cards</a>
@@ -1687,6 +2071,7 @@ ${navHtml}
           ${journeyHtml}
           <h1 class="page-title">${pageTitleHtml}</h1>
         </div>
+        ${downloadBarHtml}
         ${printablePanelHtml}
         ${pageTocHtml}
         <div class="doc-content">

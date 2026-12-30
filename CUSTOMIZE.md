@@ -2,6 +2,8 @@
 
 This guide helps your district adapt the **Cybersecurity Tabletop and Incident Response Kit** into a local operational binder and annual tabletop training program.
 
+> **Fastest no-GitHub path:** Visit [Start Here in 15 Minutes](start-here.md) to download editable Microsoft Word (`.docx`), PDF, and Excel (`.xlsx`) copies of every core template, or grab all six core Word documents in the [Starter Word Kit (.zip)](downloads/district-cybersecurity-tabletop-kit-starter-word-kit.zip). To edit any `.docx` file in Google Docs, upload it to Google Drive, right-click it, and choose **Open with > Google Docs**.
+
 ## Step 1: Replace Bracketed Placeholders
 
 Search the Markdown, CSV, and printable files you adopt for bracketed placeholders like `[District name]` and replace them with your local details. Keep a printed copy of your completed contact roster and first-hour checklist in an offline physical binder so you can still reach people if email and cloud storage are unavailable.
@@ -20,7 +22,7 @@ Search the Markdown, CSV, and printable files you adopt for bracketed placeholde
 
 ## Step 2: Populate Your Offline Contact Roster
 
-1. Open [templates/contact-roster.csv](templates/contact-roster.csv) in your spreadsheet tool.
+1. Open [Contact Roster Excel (.xlsx)](downloads/excel/contact-roster.xlsx) (or [templates/contact-roster.csv](templates/contact-roster.csv)) in Excel, Google Sheets, or LibreOffice Calc.
 2. Fill in a **primary** and **backup** person for all eight internal incident role cards described in [docs/role-cards.md](docs/role-cards.md), including a **Pre-Named Isolation Authority (Designated Backup)** authorized to isolate systems if the Superintendent or CIO / IT Director cannot be reached. In smaller districts where one person wears multiple hats (for example, IT Director and Cybersecurity Lead), document that clearly and identify who backs them up during travel or leave.
 3. Add verified external contacts from [docs/multi-agency-coordination.md](docs/multi-agency-coordination.md): your cyber insurance 24/7 hotline, pre-approved incident response firm and breach counsel (if designated by your insurer), city and county IT peers, state CISO or state IT agency, MS-ISAC, CISA regional staff, local law enforcement, and your regional FBI field office.
 4. Print copies for the Superintendent, CIO, Cybersecurity Lead, Legal Counsel, and Communications Lead, and review the roster every six months.
@@ -39,16 +41,17 @@ Review the SEV-1 to SEV-4 matrix in [docs/incident-response-playbook.md](docs/in
 
 1. Start with the free **CoSN Cybersecurity Rubric (CR) for Education** (see [docs/standards-alignment.md](docs/standards-alignment.md)) to establish an honest baseline maturity picture. Remember CoSN's rule: only mark levels supported by evidence.
 2. Pick one scenario from [docs/scenarios/index.md](docs/scenarios/index.md) that targets your highest-priority gaps.
-3. Run a 60 to 90 minute exercise using [docs/scenarios/facilitator-guide.md](docs/scenarios/facilitator-guide.md), capture decisions in [templates/incident-log.csv](templates/incident-log.csv), and complete [templates/after-action-report.md](templates/after-action-report.md) within 10 business days.
+3. Run a 60 to 90 minute exercise using [docs/scenarios/facilitator-guide.md](docs/scenarios/facilitator-guide.md), capture decisions in [Incident Log Excel (.xlsx)](downloads/excel/incident-log.xlsx) ([CSV](templates/incident-log.csv)), and complete [templates/after-action-report.md](templates/after-action-report.md) ([Word .docx](downloads/word/after-action-report.docx)) within 10 business days.
 4. Save the completed after-action report and updated playbook as documented evidence when you next review your CCRE Cybersecurity Rubric ratings.
 5. Aim for at least two tabletops per school year (for example, one internal IT and Cabinet drill in the fall and one multi-agency or vendor-focused drill in the spring).
 
-## Step 5: Rebuild the Static Site and Printables (Optional)
+## Advanced: For Technical Teams and GitHub Users (Optional Local Rebuild)
 
-If you edit Markdown files or printable layouts and host an internal copy of this kit, rebuild all HTML pages and printables from the repository root:
+If your technical team edits Markdown files or printable layouts and hosts an internal copy of this kit, rebuild all downloads, HTML pages, and printables from the repository root:
 
 ```bash
 cd tools && npm install && cd ..
+uv run --with python-docx --with openpyxl python3 tools/build_downloads.py
 node tools/build-site.mjs
 node tools/render-printables.mjs
 node tools/check-site.mjs

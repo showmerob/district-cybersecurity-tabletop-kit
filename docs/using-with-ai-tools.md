@@ -43,6 +43,61 @@ Follow these non-negotiable guardrails before opening any AI workspace:
 >
 > AI assistants can invent NIST control IDs, misstate state breach notification timelines, drop critical life-safety checks, or flatten important district nuances. Every scenario inject, role card edit, after-action report draft, communication template, or readiness roadmap produced with an AI assistant must be reviewed and edited line by line by district staff, checked against this kit's verified source files, and approved by appropriate district leaders (and legal counsel for any external or breach-related messaging) before use.
 
+## Quick-Start Prompt Pack (5 Minutes)
+
+Prefer not to use AI tools? You do not need them at all: go straight to [Start Here in 15 Minutes](../start-here.md) to download ready-to-edit Microsoft Word (`.docx`), PDF, and Excel (`.xlsx`) templates.
+
+If you want a fast starting draft inside your district-approved AI workspace, follow these three steps:
+
+1. **Download the one-click bundle:** [Download AI Prompt Bundle (.zip)](../downloads/district-cybersecurity-tabletop-kit-ai-prompt-bundle.zip) (contains the 6 core kit templates in clean Markdown plus a plain-text `README-AI-PROMPTS.txt` with privacy rules and starter prompts).
+2. **Upload only 1 or 2 files** from the unzipped bundle into your district-managed AI workspace (never upload real logs, network details, filled-in contact rosters, or student/staff PII).
+3. **Click "Copy prompt" on one of the four quick-start prompts below**, fill in only general district context (such as student count and school count), and review every line of the draft with your team.
+
+### Quick Prompt A: Customize the Incident Response Playbook for Our District Size
+
+*Upload:* `incident-response-playbook.md` from the AI Prompt Bundle ZIP.
+
+```text
+Use only the uploaded incident-response-playbook.md file. Do not invent laws, statistics, NIST control IDs, or vendor names.
+
+Tailor the severity matrix and first-hour checklist for a K-12 public school district with approximately [Number of students, e.g., 3,500] students, [Number of schools, e.g., 6] schools, and an IT team of [Team size, e.g., 5] staff. Keep all [Your ...] blanks intact, preserve all life-safety and legal-review reminders, and end with 5 local decisions our Superintendent, CIO, and Legal Counsel should confirm together.
+```
+
+### Quick Prompt B: Adapt the 8 Role Cards to Our Staffing Chart
+
+*Upload:* `role-cards.md` from the AI Prompt Bundle ZIP.
+
+```text
+Use only the uploaded role-cards.md file. Do not invent real names, phone numbers, or laws.
+
+Adapt all eight incident response role cards for our district staffing structure (titles only): [Describe your roles, e.g., Director of Technology covers CIO and Cybersecurity Lead; Superintendent covers PIO with an executive assistant; Business Manager covers Finance/Operations; Outside Counsel covers Legal]. Make sure no first-60-minute duty or backup isolation authority step is dropped, keep all [Your ...] blanks intact, and flag any single points of failure.
+```
+
+### Quick Prompt C: Turn Anonymized Tabletop Notes into an After-Action Report
+
+*Upload:* `after-action-report.md` from the AI Prompt Bundle ZIP.
+
+```text
+Use only the uploaded after-action-report.md file and the strictly anonymized tabletop notes below. Do not invent findings, metrics, or dates not present in my notes.
+
+Draft a blameless After-Action Report and Improvement Plan with concrete 30, 60, and 90 day corrective actions. Keep [Owner role] and [Date: YYYY-MM-DD] blanks wherever my notes do not specify them, and end with a short human verification checklist before we file this report as readiness evidence.
+
+Anonymized tabletop notes (confirm zero real names, IPs, hostnames, logs, or PII):
+[Paste sanitized notes here]
+```
+
+### Quick Prompt D: Pre-Draft Staff and Family Holding Statements
+
+*Upload:* `comms-templates.md` from the AI Prompt Bundle ZIP.
+
+```text
+Use only the uploaded comms-templates.md file. Do not invent legal advice or statutory deadlines.
+
+Pre-draft plain-language holding statements for Staff, Families, School Board, and Front-Office Phone Scripts for a [Non-sensitive scenario, e.g., morning network disruption or third-party vendor incident] in a K-12 school district. Keep all [Your ...] blanks intact. Follow every rule strictly: do not speculate on root cause, do not promise "no data was accessed", and do not use the legal term "data breach" before forensic and legal clearance.
+```
+
+Need detailed platform setup steps or advanced prompts (custom scenario injects, CoSN CCRE roadmaps, and multi-agency tabletop briefs)? Keep reading below.
+
 ## Which Files to Load
 
 Load only the kit files needed for your specific task. Keeping the context small produces cleaner, more verifiable drafts.
@@ -57,7 +112,7 @@ Load only the kit files needed for your specific task. Keeping the context small
 | [docs/multi-agency-coordination.md](multi-agency-coordination.md) | When preparing a joint tabletop planning brief or partner invitation checklist. |
 | [templates/after-action-report.md](../templates/after-action-report.md) | When turning strictly anonymized hotwash notes into a structured NIST SP 800-84 AAR and Improvement Plan. |
 | [templates/comms-templates.md](../templates/comms-templates.md) | When adapting holding statements and updates for staff, families, the school board, or media. |
-| [templates/tabletop-readiness-checklist.csv](../templates/tabletop-readiness-checklist.csv) | When organizing readiness gaps and CSF 2.0 priorities. |
+| [templates/tabletop-readiness-checklist.csv](../templates/tabletop-readiness-checklist.csv) ([Excel .xlsx](../downloads/excel/tabletop-readiness-checklist.xlsx)) | When organizing readiness gaps and CSF 2.0 priorities. |
 
 ### Ways to Give Kit Files to an Assistant
 
@@ -247,6 +302,8 @@ Task:
 
 ## Related Kit Resources
 
+- [Start Here in 15 Minutes](../start-here.md) (No-AI, No-GitHub Path)
+- [Download AI Prompt Bundle (.zip)](../downloads/district-cybersecurity-tabletop-kit-ai-prompt-bundle.zip)
 - [Documentation Hub](index.md)
 - [Standards Alignment Crosswalk](standards-alignment.md)
 - [Incident Response Playbook](incident-response-playbook.md)

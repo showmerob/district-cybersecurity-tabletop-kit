@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started Checklist One-Pager | Cybersecurity Tabletop and Incident Response Kit</title>
+  <style>
+    :root { --accent: #0B1F3A; --stripe: #0E7490; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.28;
+      color: #0F172A;
+      background: #E2E8F0;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(11, 31, 58, 0.16); border-radius: 6px; }
+    }
+    @media print {
+      body { background: #FFFFFF; color: #0F172A; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; box-shadow: none; }
+      h1, h2, h3, .panel-head { break-after: avoid; page-break-after: avoid; }
+      .panel, .strip, .card-header, .card-footer { break-inside: avoid; page-break-inside: avoid; }
+      table.mini thead { display: table-header-group; }
+      table.mini tr, table.mini td, table.mini th { break-inside: avoid; page-break-inside: avoid; }
+    }
+    .card-header {
+      background: var(--accent, #0B1F3A);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--accent, #0B1F3A);
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 16pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8.1pt; color: rgba(255,255,255,0.92); margin-top: 3px; }
+    .tagline-box {
+      background: rgba(11, 31, 58, 0.32);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.5in;
+      flex-shrink: 0;
+      font-size: 8.4pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--stripe, #0E7490); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 7.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .panel {
+      border: 1.3px solid #CBD5E1;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #0B1F3A));
+      border-radius: 7px;
+      padding: 7.5px 9.5px;
+      background: #FFFFFF;
+    }
+    .panel--tint { background: #EDF2F8; border-color: #B8CBE0; --panel-accent: #0B1F3A; }
+    .panel--teal { background: #ECFEFF; border-color: #A5F3FC; --panel-accent: #0E7490; }
+    .panel--alert { background: #FFF7ED; border-color: #FED7AA; --panel-accent: #C2410C; }
+    .panel--green { background: #F0FDF4; border-color: #BBF7D0; --panel-accent: #166534; }
+    .panel-head {
+      font-size: 8.9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #0B1F3A));
+      margin-bottom: 4.5px;
+    }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 8.6pt; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+    table.mini th, table.mini td { border: 1px solid #CBD5E1; padding: 3.2px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #EDF2F8; font-weight: 700; color: #0B1F3A; }
+    .sev-tag { display: inline-block; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-size: 7.8pt; }
+    .sev-1 { background: #C2410C; color: #FFFFFF; }
+    .sev-2 { background: #FFF7ED; color: #C2410C; border: 1px solid #C2410C; }
+    .sev-3 { background: #ECFEFF; color: #0E7490; border: 1px solid #0E7490; }
+    .sev-4 { background: #F1F5F9; color: #334155; border: 1px solid #94A3B8; }
+    .strip {
+      border-radius: 7px;
+      padding: 6.5px 9.5px;
+      border: 1.3px solid #B8CBE0;
+      background: #F8FAFC;
+      font-size: 8.4pt;
+      line-height: 1.3;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.3px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.7pt;
+      color: #475569;
+    }
+
+    .card-header { padding: 10px 14px; }
+    h1 { font-size: 15.5pt; line-height: 1.15; }
+    .tagline-box { width: 2.55in; padding: 6.5px 9.5px; font-size: 8.2pt; line-height: 1.25; }
+    .stripe { margin-bottom: 8px; }
+    main { gap: 7px; }
+    .step-panel {
+      border: 1.3px solid #CBD5E1;
+      border-left: 4.5px solid var(--step-accent, #0B1F3A);
+      border-radius: 7px;
+      padding: 7px 10px;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .step-title {
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: var(--step-accent, #0B1F3A);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .step-time {
+      font-size: 7.7pt;
+      font-weight: 700;
+      color: #475569;
+    }
+    .chk {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border: 1.3px solid #0B1F3A;
+      border-radius: 2px;
+      background: #FFFFFF;
+      vertical-align: -1px;
+      margin-right: 5px;
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 8.5pt;
+      line-height: 1.28;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 8px;
+      border: 1.3px solid #B8CBE0;
+      background: #EDF2F8;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 8pt;
+    }
+    .meta-cell { display: flex; flex-direction: column; gap: 3px; }
+    .meta-label { font-size: 7pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #0B1F3A; }
+    .meta-line { border-bottom: 1px solid #64748B; min-height: 13px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">No-GitHub Quick Start | 15-Minute Onboarding</span>
+        <h1>Getting Started Checklist: District Cybersecurity Kit</h1>
+        <div class="meta">A plain-language 5-step path to adopt editable Word, PDF, and Excel templates without GitHub or technical setup.</div>
+      </div>
+      <div class="tagline-box"><strong>Start Small, Win Early:</strong> Download one Word template today, fill in your district blanks, and put a printed copy in your offline binder.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <section class="step-panel" style="--step-accent:#0B1F3A; background:#F8FAFC;">
+        <div class="step-head">
+          <span class="step-title">Step 1. Pick Your First Document</span>
+          <span class="step-time">~3 minutes</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span><strong>Default first choice:</strong> Start with the <strong>Incident Response Playbook</strong> (<code>incident-response-playbook.docx</code>) for SEV-1 to SEV-4 triage, first-hour steps, decision trees, and ransom guardrails.</li>
+          <li><span class="chk"></span>Or grab all 6 core Word templates at once in the <strong>Starter Word Kit (.zip)</strong> from <code>start-here.html</code>.</li>
+          <li><span class="chk"></span>Optional: Skim the <strong>Completed Sample After-Action Report (Oak Ridge Public Schools)</strong> to see what a finished document looks like.</li>
+        </ul>
+      </section>
+
+      <section class="step-panel" style="--step-accent:#0E7490; background:#ECFEFF;">
+        <div class="step-head">
+          <span class="step-title">Step 2. Download and Edit (Word or Google Docs)</span>
+          <span class="step-time">~5 minutes</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span><strong>Microsoft Word:</strong> Click <strong>Download Word (.docx)</strong> on any core template page and save a district copy in your secure leadership folder.</li>
+          <li><span class="chk"></span><strong>Google Docs:</strong> Click <strong>Download Word (.docx)</strong>, upload the file to Google Drive, then right-click and choose <strong>Open with &gt; Google Docs</strong>.</li>
+          <li><span class="chk"></span><strong>Spreadsheets:</strong> Download the formatted <strong>Excel (.xlsx)</strong> versions of the Contact Roster, Incident Log, Gap Log, and Readiness Checklist (next to each CSV).</li>
+        </ul>
+      </section>
+
+      <section class="step-panel" style="--step-accent:#13325B;">
+        <div class="step-head">
+          <span class="step-title">Step 3. Fill In District Blanks &amp; Offline Contacts</span>
+          <span class="step-time">~15 to 30 minutes</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span>Search for highlighted blanks like <strong>[Your district name]</strong> and replace them with your district's real titles, channels, and procedures.</li>
+          <li><span class="chk"></span>Complete <code>contact-roster.xlsx</code> with primary and backup contacts for all 8 incident roles, cyber insurance 24/7 hotline, MS-ISAC, CISA, and local law enforcement.</li>
+          <li><span class="chk"></span>Name a <strong>Pre-Named Isolation Authority</strong> (Role Card 8) and prepare the one-page <strong>Emergency Patch Pre-Authorization</strong> for advance Superintendent signature.</li>
+        </ul>
+      </section>
+
+      <section class="step-panel" style="--step-accent:#C2410C; background:#FFF7ED;">
+        <div class="step-head">
+          <span class="step-title">Step 4. Review with Stakeholders &amp; Legal Counsel</span>
+          <span class="step-time">1 short leadership meeting</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span><strong>Superintendent &amp; CIO:</strong> Confirm SEV-1 to SEV-4 thresholds, school-closure authority, and emergency network isolation rules.</li>
+          <li><span class="chk"></span><strong>Legal Counsel &amp; Privacy Officer:</strong> Confirm state breach notification timelines, FERPA rules, legal privilege, and cyber insurance notice terms (this kit is not legal advice).</li>
+          <li><span class="chk"></span><strong>Communications / PIO, Principals &amp; Finance:</strong> Pre-approve holding statements, campus 911/life-safety fallbacks, and offline payroll verification procedures.</li>
+        </ul>
+      </section>
+
+      <section class="step-panel" style="--step-accent:#166534; background:#F0FDF4;">
+        <div class="step-head">
+          <span class="step-title">Step 5. Publish Offline Binders, Practice &amp; Set Annual Review</span>
+          <span class="step-time">Ongoing rhythm</span>
+        </div>
+        <ul class="check-list">
+          <li><span class="chk"></span>Print your customized playbook, role cards, signed patch pre-authorization, and contact roster into physical <strong>offline binders</strong> (never rely solely on cloud storage during an outage).</li>
+          <li><span class="chk"></span>Schedule one 60-minute blameless tabletop using the 5 built-in scenarios and the live <strong>Facilitator Console</strong>, then publish an After-Action Report within 10 business days.</li>
+          <li><span class="chk"></span>Put a recurring calendar reminder to verify out-of-band phone numbers every 6 months and review all documents annually (or after staff turnover).</li>
+        </ul>
+      </section>
+
+      <section class="meta-grid" aria-label="District progress tracker">
+        <div class="meta-cell">
+          <span class="meta-label">Your District Name</span>
+          <span class="meta-line"></span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">First Document Owner</span>
+          <span class="meta-line"></span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">First Tabletop Target Date</span>
+          <span class="meta-line"></span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Annual Review Date</span>
+          <span class="meta-line"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Cybersecurity Tabletop and Incident Response Kit | Online quick start: start-here.html | AI optional: docs/using-with-ai-tools.html</span>
+      <span>Content: CC BY 4.0 | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>

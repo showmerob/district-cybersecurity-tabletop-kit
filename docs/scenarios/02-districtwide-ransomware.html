@@ -18,7 +18,7 @@
         <span>Cybersecurity Tabletop and Incident Response Kit</span>
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link header-link-primary" href="../../start-here.html">Start here (15 min)</a>
         <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
         <a class="header-link" href="index.html">Scenarios</a>
         <a class="header-link" href="../role-cards.html">Role Cards</a>
@@ -37,6 +37,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
@@ -66,9 +67,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
@@ -94,6 +96,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
@@ -123,9 +126,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
@@ -155,6 +159,7 @@
 </div>
           <h1 class="page-title">Scenario 02: Districtwide Ransomware</h1>
         </div>
+        
         
         <nav class="page-toc" aria-label="On this page">
   <h2 class="page-toc-title">On this page</h2>
@@ -244,9 +249,9 @@
 <h2 id="setup-and-materials">Setup and Materials<a class="heading-anchor" href="#setup-and-materials" aria-label="Link to section: Setup and Materials">#</a></h2>
 <ul>
 <li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a>, <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a>, and <a href="../../printables/pre-tabletop-contact-audit.pdf">10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit</a></li>
-<li>Printed offline copy of <code>[District name]</code>&#39;s <a href="../../templates/contact-roster.csv">Contact Roster</a> (including cyber insurance policy number and 24/7 hotline)</li>
-<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
-<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
+<li>Printed offline copy of <code>[District name]</code>&#39;s <a href="../../templates/contact-roster.csv">Contact Roster</a> (<a href="../../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>) (including cyber insurance policy number and 24/7 hotline)</li>
+<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
+<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a> (<a href="../../downloads/excel/tabletop-readiness-checklist.xlsx">Download Excel .xlsx</a>)</li>
 <li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and <a href="../../templates/after-action-report.html">templates/after-action-report.md</a></li>
 </ul>
 <hr>
@@ -281,14 +286,14 @@
 <ul>
 <li><strong>Pre-Named Isolation Authority (Designated Backup) &amp; Cybersecurity Lead:</strong> Does <code>[District name]</code> have a pre-named person with <strong>written authority</strong> to isolate core network segments or disconnect internet uplinks without waiting for executive sign-off? If yes, who is named, what is the trigger window before acting, and how do you execute Decision Tree 2 (taking systems offline) while checking life-safety dependencies first?</li>
 <li><strong>Remaining Leadership (Cabinet / Legal / Finance / Principals):</strong> If nobody in the room is sure who can &quot;pull the plug,&quot; what happens to the clock over the next 15 to 20 minutes while people wait, debate, or keep calling voicemail? Who makes the interim school-operations call if the Superintendent is still unreachable at 6:20 AM?</li>
-<li><strong>Scribe &amp; Incident Command:</strong> What exact timestamps, unsuccessful outreach attempts, isolation rationale, and affected systems must be recorded in <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> so the unreachable leader gets a clean briefing the moment they come online?</li>
+<li><strong>Scribe &amp; Incident Command:</strong> What exact timestamps, unsuccessful outreach attempts, isolation rationale, and affected systems must be recorded in <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>) so the unreachable leader gets a clean briefing the moment they come online?</li>
 </ul>
 <h4 id="expected-actions-2">Expected Actions<a class="heading-anchor" href="#expected-actions-2" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
 <li>Confirm whether a named backup holds pre-approved written authority under <strong>Role Card 8: Pre-Named Isolation Authority (Designated Backup)</strong> (<a href="../role-cards.html">Role Cards</a>) and matches the owner recorded on the <a href="../../printables/pre-tabletop-contact-audit.pdf">10-Minute Pre-Tabletop Contact &amp; First-Hour Ownership Audit</a>, aligned with <strong>NIST CSF 2.0 (<code>GV.RR</code>, <code>RS.MA</code>, <code>RS.MI</code>)</strong>, <strong>NIST SP 800-61 Rev. 3</strong>, and <strong>CoSN</strong> emergency authority guidance.</li>
 <li>Enforce a clear, pre-agreed attempt window (Kit default, set locally: 10 to 15 minutes across out-of-band contacts) rather than letting active ransomware encrypt more servers and backups while waiting indefinitely for an unreachable executive.</li>
 <li>Follow <strong>Decision Tree 2 (Do We Take Systems Offline?)</strong> in the <a href="../incident-response-playbook.html">Incident Response Playbook</a>: isolate affected hosts and VLANs surgically where possible, and verify analog/cellular 911 phones, exterior doors, and bell/PA dependencies with Facilities / Safety before any broad network cut.</li>
-<li>Document contact-attempt times, trigger decision, justification, systems isolated, and evidence preserved in <a href="../../templates/incident-log.csv">templates/incident-log.csv</a>, and keep attempting out-of-band outreach so the Superintendent and CIO / IT Director are briefed immediately when reachable.</li>
+<li>Document contact-attempt times, trigger decision, justification, systems isolated, and evidence preserved in <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>), and keep attempting out-of-band outreach so the Superintendent and CIO / IT Director are briefed immediately when reachable.</li>
 <li>If no written delegation exists today, log that gap explicitly as a high-priority 30-day corrective action for the After-Action Report.</li>
 </ul>
 <h4 id="facilitator-notes-2">Facilitator Notes<a class="heading-anchor" href="#facilitator-notes-2" aria-label="Link to section: Facilitator Notes">#</a></h4>
@@ -390,11 +395,11 @@
 </ol>
 <h2 id="linked-templates">Linked Templates<a class="heading-anchor" href="#linked-templates" aria-label="Link to section: Linked Templates">#</a></h2>
 <ul>
-<li><a href="../../templates/incident-log.csv">Incident Log CSV</a></li>
-<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></li>
+<li><a href="../../templates/incident-log.csv">Incident Log CSV</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
+<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a> (<a href="../../downloads/excel/tabletop-readiness-checklist.xlsx">Download Excel .xlsx</a>)</li>
 <li><a href="../../templates/after-action-report.html">After-Action Report and Improvement Plan</a></li>
 <li><a href="../../templates/comms-templates.html">Communications Templates</a></li>
-<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a></li>
+<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a> (<a href="../../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>)</li>
 </ul>
 
         </div>

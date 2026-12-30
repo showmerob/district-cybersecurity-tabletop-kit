@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Completed Sample: After-Action Report (Oak Ridge Public Schools) | Cybersecurity Tabletop and Incident Response Kit</title>
+  <meta name="description" content="Completed Sample: After-Action Report (Oak Ridge Public Schools) - Cybersecurity Tabletop and Incident Response Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="Cybersecurity Tabletop and Incident Response Kit emblem" width="34" height="34">
+        <span>Cybersecurity Tabletop and Incident Response Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link header-link-primary" href="../start-here.html">Start here (15 min)</a>
+        <a class="header-link" href="incident-response-playbook.html">Playbook</a>
+        <a class="header-link" href="scenarios/index.html">Scenarios</a>
+        <a class="header-link" href="role-cards.html">Role Cards</a>
+        <a class="header-link" href="standards-alignment.html">Standards</a>
+        <a class="header-link" href="using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../start-here.html">Start here in 15 minutes</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; samples</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="sample-after-action-report.html" aria-current="page">Completed sample AAR (fictional)</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<h2 class="nav-group-title">Start here</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../start-here.html">Start here in 15 minutes</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--alert">
+<h2 class="nav-group-title">Incident response</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="incident-response-playbook.html">Incident response playbook</a></li>
+<li><a class="nav-link" href="role-cards.html">Role cards</a></li>
+<li><a class="nav-link" href="multi-agency-coordination.html">Multi-agency coordination</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<h2 class="nav-group-title">Tabletop exercises</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="scenarios/index.html">Scenarios hub</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-console.html">Facilitator console (live timer)</a></li>
+<li><a class="nav-link" href="scenarios/facilitator-guide.html">Facilitator guide</a></li>
+<li><a class="nav-link" href="scenarios/01-phishing-account-takeover.html">01: Phishing &amp; account takeover</a></li>
+<li><a class="nav-link" href="scenarios/02-districtwide-ransomware.html">02: Districtwide ransomware</a></li>
+<li><a class="nav-link" href="scenarios/03-vendor-data-breach.html">03: Vendor data breach</a></li>
+<li><a class="nav-link" href="scenarios/04-public-server-zero-day.html">04: Public server zero-day</a></li>
+<li><a class="nav-link" href="scenarios/05-ai-accelerated-intrusion.html">05: AI-accelerated intrusion</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<h2 class="nav-group-title">Templates &amp; samples</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="sample-after-action-report.html" aria-current="page">Completed sample AAR (fictional)</a></li>
+<li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
+<li><a class="nav-link" href="../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<h2 class="nav-group-title">Project</h2>
+<ul class="nav-list">
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Templates &amp; samples</span></li><li aria-current="page"><span>Completed sample AAR (fictional)</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--recovery">Completed Sample (Fictional)</span>
+    <span class="journey-step-label">CSF 2.0: Identify (ID), Recover (RC)</span>
+  </div>
+  <div class="journey-bar" role="img" aria-label="Completed Sample (Fictional): NIST CSF 2.0 functions Identify (ID), Recover (RC)"><span class="journey-seg" title="Govern (GV)"></span><span class="journey-seg is-current" title="Identify (ID)"></span><span class="journey-seg" title="Protect (PR)"></span><span class="journey-seg" title="Detect (DE)"></span><span class="journey-seg" title="Respond (RS)"></span><span class="journey-seg is-current" title="Recover (RC)"></span></div>
+</div>
+          <h1 class="page-title">Completed Sample: After-Action Report (Oak Ridge Public Schools)</h1>
+        </div>
+        <section class="download-bar download-bar--sample no-print" aria-label="Sample download and blank template">
+  <div class="download-bar-header">
+    <h2 class="download-bar-title">Fictional Example: Download or Grab the Blank Template</h2>
+    <span class="download-bar-badge">Fictional District</span>
+  </div>
+  <p class="download-bar-note">Review this completed sample for Oak Ridge Public Schools, then download the blank After-Action Report template to build your own district's copy.</p>
+  <div class="download-bar-actions">
+    <a class="btn btn-accent" href="../downloads/pdf/sample-after-action-report.pdf">Download Sample PDF</a>
+    <a class="btn btn-primary" href="../downloads/word/after-action-report.docx" download>Download Blank Word Template (.docx)</a>
+    <a class="btn btn-secondary" href="../templates/after-action-report.html">View Blank Template Online</a>
+  </div>
+</section>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#1-exercise-or-incident-overview">1. Exercise or Incident Overview</a></li>
+<li><a class="page-toc-link" href="#2-participating-roles-and-agencies">2. Participating Roles and Agencies</a></li>
+<li><a class="page-toc-link" href="#3-executive-summary">3. Executive Summary</a></li>
+<li><a class="page-toc-link" href="#4-objectives-and-csf-2-0-capability-assessment">4. Objectives and CSF 2.0 Capability Assessment</a></li>
+<li><a class="page-toc-link" href="#5-key-strengths-to-sustain">5. Key Strengths to Sustain</a></li>
+<li><a class="page-toc-link" href="#6-areas-for-improvement-observed-gaps">6. Areas for Improvement (Observed Gaps)</a></li>
+<li><a class="page-toc-link" href="#7-improvement-plan-action-tracker">7. Improvement Plan (Action Tracker)</a></li>
+<li><a class="page-toc-link" href="#8-cosn-ccre-cybersecurity-rubric-cr-evidence-package">8. CoSN CCRE Cybersecurity Rubric (CR) Evidence Package</a></li>
+<li><a class="page-toc-link" href="#9-sign-off-and-next-exercise-date">9. Sign-Off and Next Exercise Date</a></li>
+<li><a class="page-toc-link" href="#ready-to-build-your-own">Ready to Build Your Own?</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<blockquote>
+<p><strong>Completed Sample (Fictional District):</strong> This is a filled-in example for <strong>Oak Ridge Public Schools</strong> showing what a finished After-Action Report and Improvement Plan looks like after a fictional phishing and ransomware tabletop exercise. Do not adopt it as-is; use the blank editable <a href="../templates/after-action-report.html">After-Action Report Template</a> (<a href="../downloads/word/after-action-report.docx">Download Word .docx</a> | <a href="../downloads/pdf/after-action-report.pdf">Download PDF</a>) for your district.</p>
+</blockquote>
+<blockquote>
+<p><strong>Blameless reporting rule:</strong> Document system, process, playbook, tooling, and communication gaps, never personal blame, following <a href="https://csrc.nist.gov/pubs/sp/800/84/final" rel="noopener">NIST SP 800-84<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> and <a href="https://www.ncsc.gov.uk/guidance/phishing" rel="noopener">UK NCSC Phishing Guidance<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> on psychological safety and learning culture. Keep real IP addresses, hostnames, credentials, and student or staff PII out of general-circulation copies.</p>
+</blockquote>
+<h2 id="1-exercise-or-incident-overview">1. Exercise or Incident Overview<a class="heading-anchor" href="#1-exercise-or-incident-overview" aria-label="Link to section: 1. Exercise or Incident Overview">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Field</th>
+<th scope="col" style="text-align:left">Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>District</strong></td>
+<td style="text-align:left">Oak Ridge Public Schools (Fictional K-12 District, 4,200 students, 7 schools)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Event Type</strong></td>
+<td style="text-align:left">[x] Tabletop Exercise (Internal Cabinet, IT, and Building Leadership)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Scenario / Incident Title</strong></td>
+<td style="text-align:left">Combined Phishing Account Takeover Leading to Early-Morning Ransomware (Adapted from Scenarios 01 and 02)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Date and Duration</strong></td>
+<td style="text-align:left">2026-10-15, 90 minutes (08:30 to 10:00 local time)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Facilitator / Incident Commander</strong></td>
+<td style="text-align:left">Alex Morgan, Director of Technology (Facilitator: Samira Brooks, Regional ESC Partner)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Note Taker (Scribe)</strong></td>
+<td style="text-align:left">Devon Morales, Systems Administrator</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Evaluator(s)</strong></td>
+<td style="text-align:left">Jordan Vance, County IT Security Liaison (Guest Evaluator)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Date AAR Published (Target: within 10 business days)</strong></td>
+<td style="text-align:left">2026-10-23 (6 business days post-exercise)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Information Handling Marking (TLP)</strong></td>
+<td style="text-align:left">TLP:AMBER - Internal District Leadership Only</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="2-participating-roles-and-agencies">2. Participating Roles and Agencies<a class="heading-anchor" href="#2-participating-roles-and-agencies" aria-label="Link to section: 2. Participating Roles and Agencies">#</a></h2>
+<ul>
+<li><strong>Internal District Roles:</strong> Superintendent (Dr. Jordan Taylor), Director of Technology / CIO (Alex Morgan), Information Security Lead (Casey Patel), Communications Director / PIO (Taylor Chen), District Legal Counsel (Morgan Ellis, Esq.), Elementary Principal Liaison (Principal Riley Foster), High School Principal Liaison (Principal Avery Brooks), Finance and Operations Director (Jamie Lin), Incident Scribe (Devon Morales).</li>
+<li><strong>External Partners (if joint exercise):</strong> County IT Security Liaison (neutral Evaluator only).</li>
+<li><strong>Roles Absent or Represented by Backup:</strong> Facilities and Transportation Supervisor was out on medical leave; Finance and Operations Director covered facilities questions, which exposed a gap in campus-by-campus 911 phone dependency documentation.</li>
+</ul>
+<h2 id="3-executive-summary">3. Executive Summary<a class="heading-anchor" href="#3-executive-summary" aria-label="Link to section: 3. Executive Summary">#</a></h2>
+<p>On October 15, 2026, Oak Ridge Public Schools conducted a 90-minute leadership tabletop exercise simulating a spoofed payroll-calendar phishing email that compromised a business-office account and progressed into ransomware encryption on a shared file server at 06:20 AM before buses rolled. The leadership team worked calmly together, escalated cleanly to SEV-1 within 14 minutes, protected school opening decisions with student safety first, and consistently avoided blaming the fictional staff member who clicked the phishing link. Two standout strengths were rapid executive alignment on the holding statement review workflow (CIO, Legal, and Superintendent) and verified immutable backups for the Student Information System (SIS) and payroll exports. Three high-priority gaps surfaced and now have named owners and 30 to 90 day target dates: (1) the cyber insurance 24/7 breach hotline and panel firm list were stored only inside district email rather than offline binders, (2) no written backup isolation authority was named in case the Director of Technology and Superintendent were both unreachable, and (3) three older elementary schools lacked a verified analog 911 phone test card if district VoIP went offline.</p>
+<h2 id="4-objectives-and-csf-2-0-capability-assessment">4. Objectives and CSF 2.0 Capability Assessment<a class="heading-anchor" href="#4-objectives-and-csf-2-0-capability-assessment" aria-label="Link to section: 4. Objectives and CSF 2.0 Capability Assessment">#</a></h2>
+<p>Ratings follow CoSN&#39;s evidence standard (<strong>&quot;only mark levels supported by evidence&quot;</strong>):</p>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">#</th>
+<th scope="col" style="text-align:left">Objective Tested</th>
+<th scope="col" style="text-align:left">NIST CSF 2.0 Category</th>
+<th scope="col" style="text-align:left">CoSN CCRE Roadmap Stage</th>
+<th scope="col" style="text-align:left">Rating (Demonstrated / Partial / Gap)</th>
+<th scope="col" style="text-align:left">Key Evidence Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left">Verify suspicious login and encryption alerts from a second source, declare SEV-1, and open the incident log within 15 minutes</td>
+<td style="text-align:left"><code>DE.AE</code>, <code>RS.MA</code></td>
+<td style="text-align:left">Stage 3: Lead with Resilience</td>
+<td style="text-align:left"><strong>Demonstrated</strong></td>
+<td style="text-align:left">Security Lead cross-checked EDR alerts against IdP sign-in logs; Scribe opened <code>incident-log.csv</code> at T+11 min and recorded SEV-1 declaration at T+14 min.</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left">Contain compromised accounts and isolate affected server VLANs without wiping volatile evidence or risking offline backups</td>
+<td style="text-align:left"><code>RS.MI</code>, <code>PR.AA</code></td>
+<td style="text-align:left">Stage 2: Strengthen Your Team</td>
+<td style="text-align:left"><strong>Partially Demonstrated</strong></td>
+<td style="text-align:left">Team correctly revoked SSO sessions and avoided rebooting infected servers, but hesitated 9 minutes on whether a backup engineer could isolate the core switch while the CIO was simulated unreachable.</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left">Activate out-of-band command bridge, notify cyber insurer first, and align holding statement across CIO, Legal, and Superintendent</td>
+<td style="text-align:left"><code>RS.CO</code>, <code>GV.RR</code></td>
+<td style="text-align:left">Stage 3: Lead with Resilience</td>
+<td style="text-align:left"><strong>Partially Demonstrated</strong></td>
+<td style="text-align:left">Out-of-band SMS group worked immediately and Legal/PIO drafted a clean holding statement within 22 minutes, but nobody had the cyber insurance 24/7 hotline or policy number printed offline.</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left">Confirm campus life-safety dependencies (911 phones, doors, PA) before broad network disconnect and verify clean restore order</td>
+<td style="text-align:left"><code>RC.RP</code>, <code>PR.IR</code></td>
+<td style="text-align:left">Stage 3: Lead with Resilience</td>
+<td style="text-align:left"><strong>Gap Identified</strong></td>
+<td style="text-align:left">Principals knew paper attendance procedures, but neither IT nor Operations had a current campus-by-campus sheet confirming which elementary buildings rely on network VoIP vs. analog lines for 911 calling.</td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left">Conduct a blameless hotwash and assign dated 30/60/90-day improvement owners for CCRE evidence</td>
+<td style="text-align:left"><code>ID.IM</code></td>
+<td style="text-align:left">Stage 1: Build Your Foundation</td>
+<td style="text-align:left"><strong>Demonstrated</strong></td>
+<td style="text-align:left">All 9 participants completed the 15-minute hotwash constructively; 4 corrective actions were assigned owners and dates before adjourning.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="5-key-strengths-to-sustain">5. Key Strengths to Sustain<a class="heading-anchor" href="#5-key-strengths-to-sustain" aria-label="Link to section: 5. Key Strengths to Sustain">#</a></h2>
+<ol>
+<li><strong>Calm, Blameless First-Hour Reporting Culture (<code>DE.AE</code>, <code>PR.AT</code>):</strong> Every leader reinforced thanking staff who report suspicious clicks promptly, preventing hesitation when the T+15 inject revealed a second employee had opened the spoofed document.</li>
+<li><strong>Disciplined Single-Voice Holding Statement Workflow (<code>RS.CO</code>, <code>RC.CO</code>):</strong> Communications / PIO adapted the kit&#39;s Family Holding Statement in 18 minutes, routed it cleanly to CIO and Legal Counsel, avoided calling the event a &quot;confirmed data breach&quot; prior to forensics, and committed to a clear 10:30 AM next update via the backup SMS provider.</li>
+<li><strong>Immutable Cloud and Offline Backup Architecture for SIS and Payroll (<code>PR.IR</code>):</strong> IT confirmed that SIS and payroll backups are stored in an immutable vault protected by separate non-federated credentials and were last test-restored in August 2026.</li>
+</ol>
+<h2 id="6-areas-for-improvement-observed-gaps">6. Areas for Improvement (Observed Gaps)<a class="heading-anchor" href="#6-areas-for-improvement-observed-gaps" aria-label="Link to section: 6. Areas for Improvement (Observed Gaps)">#</a></h2>
+<ol>
+<li><strong>Cyber Insurance Hotline and External Partner Roster Not Stored Offline (<code>GV.RR</code>, <code>RS.CO</code>):</strong><ul>
+<li><strong>Observation:</strong> During the T+30 inject when district email and cloud drives were simulated offline, Finance and Legal realized the cyber insurance policy number, 24/7 breach hotline, and MS-ISAC member ID were saved only in a shared cloud folder.</li>
+<li><strong>Operational Impact:</strong> Searching for carrier details during a real SEV-1 ransomware event could delay panel breach counsel and IR firm activation by hours and risk violating policy notice clauses.</li>
+<li><strong>Recommendation:</strong> Complete <code>contact-roster.xlsx</code>, print physical copies for all 8 incident roles, and place sealed offline binders in the Superintendent&#39;s office, IT office, and each leader&#39;s go-bag within 14 days.</li>
+</ul>
+</li>
+<li><strong>No Written Pre-Named Isolation Authority Backup (<code>GV.RR</code>, <code>RS.MI</code>):</strong><ul>
+<li><strong>Observation:</strong> When the T+30 complication simulated the Superintendent and CIO traveling without cell service, the Information Security Lead paused for 9 minutes unsure whether written authority existed to disconnect the core district internet uplink during active encryption.</li>
+<li><strong>Operational Impact:</strong> A 9 to 30 minute hesitation during ransomware encryption or AI-accelerated lateral movement allows attackers to encrypt far more servers and workstations.</li>
+<li><strong>Recommendation:</strong> Complete Role Card 8 (Pre-Named Isolation Authority) and sign the Emergency Patch Pre-Authorization form ahead of time so the Information Security Lead and Senior Network Engineer hold clear written backup authority.</li>
+</ul>
+</li>
+<li><strong>Incomplete Campus Life-Safety Dependency Sheet for VoIP 911 and Door Controls (<code>RS.MI</code>, <code>RC.RP</code>):</strong><ul>
+<li><strong>Observation:</strong> Building Principals confirmed backup cell phones exist in main offices, but the team could not verify on the spot whether exterior door mag-locks and intercoms at Oak Ridge Elementary and Creekside Elementary fail safe or depend on the main district switch.</li>
+<li><strong>Operational Impact:</strong> Disconnecting network segments blindly could interrupt campus 911 dialing or door access controls during student arrival.</li>
+<li><strong>Recommendation:</strong> Conduct a 1-hour joint IT and Facilities walk-through of all 7 schools to build a one-page per-campus life-safety dependency sheet and store it inside the offline command binder.</li>
+</ul>
+</li>
+</ol>
+<h2 id="7-improvement-plan-action-tracker">7. Improvement Plan (Action Tracker)<a class="heading-anchor" href="#7-improvement-plan-action-tracker" aria-label="Link to section: 7. Improvement Plan (Action Tracker)">#</a></h2>
+<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Action ID</th>
+<th scope="col" style="text-align:left">Corrective Action</th>
+<th scope="col" style="text-align:left">NIST CSF 2.0 Category</th>
+<th scope="col" style="text-align:left">CoSN CCRE Stage</th>
+<th scope="col" style="text-align:left">Priority (30 / 60 / 90 Day)</th>
+<th scope="col" style="text-align:left">Owner Role</th>
+<th scope="col" style="text-align:left">Target Date</th>
+<th scope="col" style="text-align:left">Verification Evidence Required</th>
+<th scope="col" style="text-align:left">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>IP-01</code></td>
+<td style="text-align:left">Populate full internal, cyber insurer, MS-ISAC, CISA, and FBI contacts in Contact Roster and distribute printed offline binders to all 8 roles</td>
+<td style="text-align:left"><code>GV.RR</code>, <code>RS.CO</code></td>
+<td style="text-align:left">Build Your Foundation</td>
+<td style="text-align:left">30 Day</td>
+<td style="text-align:left">CIO / IT Director &amp; Finance Director</td>
+<td style="text-align:left">2026-11-06</td>
+<td style="text-align:left">Signed binder distribution log and dated printout</td>
+<td style="text-align:left">In Progress</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>IP-02</code></td>
+<td style="text-align:left">Execute signed Role Card 8 (Pre-Named Isolation Authority) and Emergency Patch Pre-Authorization form with Superintendent, CIO, and Designated Backup</td>
+<td style="text-align:left"><code>GV.PO</code>, <code>GV.RR</code>, <code>PR.PS</code></td>
+<td style="text-align:left">Build Your Foundation</td>
+<td style="text-align:left">30 Day</td>
+<td style="text-align:left">Superintendent &amp; CIO / IT Director</td>
+<td style="text-align:left">2026-11-13</td>
+<td style="text-align:left">Signed PDF and physical copies filed in offline binder</td>
+<td style="text-align:left">Open</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>IP-03</code></td>
+<td style="text-align:left">Audit and document VoIP 911, analog fallback lines, door controls, and PA/bell network dependencies across all 7 Oak Ridge schools</td>
+<td style="text-align:left"><code>RS.MI</code>, <code>RC.RP</code></td>
+<td style="text-align:left">Strengthen Your Team</td>
+<td style="text-align:left">60 Day</td>
+<td style="text-align:left">Facilities Supervisor &amp; CIO / IT Director</td>
+<td style="text-align:left">2026-12-11</td>
+<td style="text-align:left">Completed 7-school life-safety dependency table + test call log</td>
+<td style="text-align:left">Open</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>IP-04</code></td>
+<td style="text-align:left">Enforce phishing-resistant MFA (FIDO2 keys or number matching) on all Finance, Payroll, and IT administrator accounts and verify help-desk out-of-band callback rule</td>
+<td style="text-align:left"><code>PR.AA</code></td>
+<td style="text-align:left">Strengthen Your Team</td>
+<td style="text-align:left">60 Day</td>
+<td style="text-align:left">Information Security Lead</td>
+<td style="text-align:left">2026-12-18</td>
+<td style="text-align:left">IdP policy export showing 100% enrollment + help-desk script</td>
+<td style="text-align:left">Open</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>IP-05</code></td>
+<td style="text-align:left">Conduct full timed clean-room restore drill of the financial ERP server from immutable backup and document recovery time</td>
+<td style="text-align:left"><code>PR.IR</code>, <code>RC.RP</code></td>
+<td style="text-align:left">Lead with Resilience</td>
+<td style="text-align:left">90 Day</td>
+<td style="text-align:left">Information Security Lead &amp; Finance Director</td>
+<td style="text-align:left">2027-01-15</td>
+<td style="text-align:left">Dated restore log showing elapsed time and checksum verification</td>
+<td style="text-align:left">Open</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="8-cosn-ccre-cybersecurity-rubric-cr-evidence-package">8. CoSN CCRE Cybersecurity Rubric (CR) Evidence Package<a class="heading-anchor" href="#8-cosn-ccre-cybersecurity-rubric-cr-evidence-package" aria-label="Link to section: 8. CoSN CCRE Cybersecurity Rubric (CR) Evidence Package">#</a></h2>
+<p>Artifacts archived together in Oak Ridge Public Schools&#39; restricted Leadership Readiness Vault (and printed in the central office offline binder) to substantiate the Spring 2027 CoSN Cybersecurity Rubric self-assessment review:</p>
+<ul class="task-list">
+<li class="task-list-item"><span class="task-box is-checked" aria-hidden="true">&#10003;</span><span class="sr-only">Checked: </span><span class="task-text">Dated participant roster and sign-in sheet (9 internal leaders + 1 county evaluator, 2026-10-15)</span></li>
+<li class="task-list-item"><span class="task-box is-checked" aria-hidden="true">&#10003;</span><span class="sr-only">Checked: </span><span class="task-text">Completed Incident Log (<a href="../downloads/excel/incident-log.xlsx">Excel .xlsx</a> | <a href="../templates/incident-log.csv">CSV</a>) from the exercise (19 timestamped entries)</span></li>
+<li class="task-list-item"><span class="task-box is-checked" aria-hidden="true">&#10003;</span><span class="sr-only">Checked: </span><span class="task-text">Completed Tabletop Readiness Checklist (<a href="../downloads/excel/tabletop-readiness-checklist.xlsx">Excel .xlsx</a> | <a href="../templates/tabletop-readiness-checklist.csv">CSV</a>) updated post-hotwash</span></li>
+<li class="task-list-item"><span class="task-box is-checked" aria-hidden="true">&#10003;</span><span class="sr-only">Checked: </span><span class="task-text">Final approved After-Action Report and Improvement Plan (this document)</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text">Copies of signed Role Card 8, Emergency Patch Pre-Authorization, 7-school life-safety sheet, and MFA export (to be attached at 30-day and 60-day reviews)</span></li>
+</ul>
+<h2 id="9-sign-off-and-next-exercise-date">9. Sign-Off and Next Exercise Date<a class="heading-anchor" href="#9-sign-off-and-next-exercise-date" aria-label="Link to section: 9. Sign-Off and Next Exercise Date">#</a></h2>
+<ul>
+<li><strong>Reviewed by (CIO / IT Director):</strong> Alex Morgan, Director of Technology | <strong>Date:</strong> 2026-10-23</li>
+<li><strong>Reviewed by (Superintendent / Cabinet Sponsor):</strong> Dr. Jordan Taylor, Superintendent | <strong>Date:</strong> 2026-10-23</li>
+<li><strong>30-Day Progress Check Date:</strong> 2026-11-16</li>
+<li><strong>Next Scheduled Tabletop Exercise &amp; Scenario:</strong> 2027-03-18, Scenario 03 (Third-Party Edtech Vendor Data Breach) with County IT and District Legal Counsel</li>
+</ul>
+<hr>
+<h2 id="ready-to-build-your-own">Ready to Build Your Own?<a class="heading-anchor" href="#ready-to-build-your-own" aria-label="Link to section: Ready to Build Your Own?">#</a></h2>
+<ul>
+<li><a href="../downloads/word/after-action-report.docx">Download Blank After-Action Report (Word .docx)</a></li>
+<li><a href="../downloads/pdf/after-action-report.pdf">Download Blank After-Action Report (PDF)</a></li>
+<li><a href="../templates/after-action-report.html">Open Blank After-Action Report Template Online</a></li>
+<li><a href="../start-here.html">Back to Start Here in 15 Minutes</a></li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="../templates/after-action-report.html"><span class="pager-dir">Previous</span><span class="pager-title">After-action report template</span></a>
+<a class="pager-link pager-link--next" href="../templates/comms-templates.html"><span class="pager-dir">Next</span><span class="pager-title">Communications templates</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  
+</body>
+</html>

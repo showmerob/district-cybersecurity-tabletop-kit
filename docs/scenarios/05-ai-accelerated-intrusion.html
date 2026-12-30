@@ -18,7 +18,7 @@
         <span>Cybersecurity Tabletop and Incident Response Kit</span>
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a class="header-link" href="../../index.html">Home</a>
+        <a class="header-link header-link-primary" href="../../start-here.html">Start here (15 min)</a>
         <a class="header-link" href="../incident-response-playbook.html">Playbook</a>
         <a class="header-link" href="index.html">Scenarios</a>
         <a class="header-link" href="../role-cards.html">Role Cards</a>
@@ -37,6 +37,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
@@ -66,9 +67,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
@@ -94,6 +96,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../index.html">Home</a></li>
+<li><a class="nav-link" href="../../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../standards-alignment.html">Standards alignment</a></li>
@@ -123,9 +126,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="../sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="../sources.html">Sources and attribution</a></li>
@@ -155,6 +159,7 @@
 </div>
           <h1 class="page-title">Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack)</h1>
         </div>
+        
         
         <nav class="page-toc" aria-label="On this page">
   <h2 class="page-toc-title">On this page</h2>
@@ -241,9 +246,9 @@
 <h2 id="setup-and-materials">Setup and Materials<a class="heading-anchor" href="#setup-and-materials" aria-label="Link to section: Setup and Materials">#</a></h2>
 <ul>
 <li>Printed copies of the <a href="../../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> and <a href="../../printables/role-cards-quick-sheet.pdf">Role Cards Quick Sheet</a></li>
-<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a></li>
-<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a></li>
-<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a></li>
+<li><code>[District name]</code> local <a href="../../templates/contact-roster.csv">Contact Roster</a> (<a href="../../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>)</li>
+<li>Scribe copy of <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
+<li>Evaluator copy of <a href="../../templates/tabletop-readiness-checklist.csv">templates/tabletop-readiness-checklist.csv</a> (<a href="../../downloads/excel/tabletop-readiness-checklist.xlsx">Download Excel .xlsx</a>)</li>
 <li>Reference copies of <a href="../../templates/comms-templates.html">templates/comms-templates.md</a> and <a href="../../templates/after-action-report.html">templates/after-action-report.md</a></li>
 <li>Optional: the AI-accelerated intrusions subsection of the <a href="../incident-response-playbook.html">Incident Response Playbook</a> and the ARTEX and AI-assisted intrusion references in <a href="../sources.html">Sources and Attribution</a></li>
 </ul>
@@ -260,7 +265,7 @@
 </ul>
 <h4 id="expected-actions">Expected Actions<a class="heading-anchor" href="#expected-actions" aria-label="Link to section: Expected Actions">#</a></h4>
 <ul>
-<li>Open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> and record the overnight alert time, the portals affected, and the observed pattern (bursts of varied requests, rapid retries, rotating sources).</li>
+<li>Open <a href="../../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>) and record the overnight alert time, the portals affected, and the observed pattern (bursts of varied requests, rapid retries, rotating sources).</li>
 <li>Assign at least <code>SEV-3</code> (Medium) while compromise is unconfirmed, and apply the severity escalation rule if evidence of successful access appears.</li>
 <li>Pull and preserve web, WAF, identity provider sign-in, and firewall logs for the overnight window before rotation.</li>
 <li>Start a rapid inventory of internet-facing portals and confirm which ones truly need to be public.</li>
@@ -369,11 +374,11 @@
 </ol>
 <h2 id="linked-templates">Linked Templates<a class="heading-anchor" href="#linked-templates" aria-label="Link to section: Linked Templates">#</a></h2>
 <ul>
-<li><a href="../../templates/incident-log.csv">Incident Log CSV</a></li>
-<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a></li>
+<li><a href="../../templates/incident-log.csv">Incident Log CSV</a> (<a href="../../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
+<li><a href="../../templates/tabletop-readiness-checklist.csv">Tabletop Readiness Checklist CSV</a> (<a href="../../downloads/excel/tabletop-readiness-checklist.xlsx">Download Excel .xlsx</a>)</li>
 <li><a href="../../templates/after-action-report.html">After-Action Report and Improvement Plan</a></li>
 <li><a href="../../templates/comms-templates.html">Communications Templates</a></li>
-<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a></li>
+<li><a href="../../templates/contact-roster.csv">Contact Roster CSV</a> (<a href="../../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>)</li>
 </ul>
 <h2 id="related-resources">Related Resources<a class="heading-anchor" href="#related-resources" aria-label="Link to section: Related Resources">#</a></h2>
 <ul>

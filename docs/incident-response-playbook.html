@@ -18,7 +18,7 @@
         <span>Cybersecurity Tabletop and Incident Response Kit</span>
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
-        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link header-link-primary" href="../start-here.html">Start here (15 min)</a>
         <a class="header-link" href="incident-response-playbook.html">Playbook</a>
         <a class="header-link" href="scenarios/index.html">Scenarios</a>
         <a class="header-link" href="role-cards.html">Role Cards</a>
@@ -37,6 +37,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../README.html">About this kit</a></li>
 <li><a class="nav-link" href="index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
@@ -66,9 +67,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
@@ -94,6 +96,7 @@
 <h2 class="nav-group-title">Start here</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../start-here.html">Start here in 15 minutes</a></li>
 <li><a class="nav-link" href="../README.html">About this kit</a></li>
 <li><a class="nav-link" href="index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="standards-alignment.html">Standards alignment</a></li>
@@ -123,9 +126,10 @@
 </ul>
 </div>
 <div class="nav-group nav-group--secondary">
-<h2 class="nav-group-title">Templates &amp; sources</h2>
+<h2 class="nav-group-title">Templates &amp; samples</h2>
 <ul class="nav-list">
 <li><a class="nav-link" href="../templates/after-action-report.html">After-action report template</a></li>
+<li><a class="nav-link" href="sample-after-action-report.html">Completed sample AAR (fictional)</a></li>
 <li><a class="nav-link" href="../templates/comms-templates.html">Communications templates</a></li>
 <li><a class="nav-link" href="../templates/emergency-patch-preauthorization.html">Emergency patch pre-authorization</a></li>
 <li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
@@ -155,6 +159,181 @@
 </div>
           <h1 class="page-title">Incident Response Playbook</h1>
         </div>
+        <section class="download-bar no-print" aria-label="Get an editable copy">
+  <div class="download-bar-header">
+    <h2 class="download-bar-title">Get an editable copy</h2>
+    <span class="download-bar-badge">Recommended first document</span>
+  </div>
+  <p class="download-bar-note">No GitHub needed. Download an editable Microsoft Word file or clean PDF with plain-language blanks like [Your district name], or copy the plain text directly.</p>
+  <div class="download-bar-actions">
+    <a class="btn btn-primary" href="../downloads/word/incident-response-playbook.docx" download>Download Word (.docx)</a>
+    <a class="btn btn-secondary" href="../downloads/pdf/incident-response-playbook.pdf">Download PDF</a>
+    <button type="button" class="btn btn-secondary" data-copy-template>Copy text</button>
+  </div>
+  <details class="gdocs-disclosure">
+    <summary>Open in Google Docs</summary>
+    <ol class="gdocs-steps">
+      <li>Click <strong>Download Word (.docx)</strong> above.</li>
+      <li>Upload the downloaded file to Google Drive.</li>
+      <li>Right-click the file in Google Drive and choose <strong>Open with &gt; Google Docs</strong> to save your own editable copy.</li>
+    </ol>
+  </details>
+  <template data-template-plain-text>Incident Response Playbook
+
+This playbook gives [Your district name] a calm, repeatable operating guide for the critical first hour and full lifecycle of a cybersecurity incident. It is structured around NIST CSF 2.0 and NIST SP 800-61 Rev. 3 (Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile) and uses practical K-12 operational defaults labeled Kit default (set locally).
+
+Not legal advice: Legal notification timelines, FERPA interpretations, state data breach rules, cyber insurance notice obligations, and law enforcement disclosures vary by state and contract. Confirm every external legal determination and notice with [Your district name] legal counsel.
+
+Severity Matrix (SEV-1 to SEV-4)
+
+Assign an initial severity level during the first 15 minutes so everyone shares the same urgency, escalation path, and decision authority. Re-evaluate severity whenever new forensic or operational facts emerge. All thresholds below are Kit default (set locally).
+
+| Severity | Criteria and K-12 Examples | Who Is Notified Immediately | Decision Authority | Target Update Cadence |
+| :--- | :--- | :--- | :--- | :--- |
+| SEV-1 (Critical) | Active ransomware or destructive malware; compromised domain controller, identity provider (IdP), or global admin account; confirmed exfiltration or public exposure of student or staff PII; districtwide outage affecting instruction, payroll, phones, or building safety systems. | CIO / IT Director, Cybersecurity Lead, Superintendent / Cabinet, Legal / Data Privacy Officer, Communications / PIO, Finance / Operations, Building Principals (as ops impacted), Cyber Insurance 24/7 hotline, MS-ISAC, CISA, FBI / local law enforcement. | Superintendent for school closures, public statements, and ransom policy; CIO / IT Director for emergency isolation and recovery sequencing; Legal Counsel for privilege and statutory notices. | Every 60 minutes (command bridge) |
+| SEV-2 (High) | Compromised privileged staff account or multi-user phishing compromise; actively exploited vulnerability on a public-facing district server; verified third-party edtech SaaS breach notification affecting [Your district name] student or staff data; localized outage of one core district system. | CIO / IT Director, Cybersecurity Lead, Legal / Data Privacy Officer, Superintendent (or Cabinet designee), Communications / PIO (standby), Cyber Insurance notice check, MS-ISAC. | CIO / IT Director and Cybersecurity Lead for containment and technical escalation; Legal / Data Privacy Officer for vendor and privacy assessment. | Every 2 to 4 hours |
+| SEV-3 (Medium) | Single non-privileged staff or student account takeover contained quickly with no broad lateral movement; isolated malware detected and quarantined on one endpoint; misconfigured internal share discovered before confirmed external exposure. | Cybersecurity Lead, IT Operations Lead, affected building principal or department supervisor (as needed), Data Privacy Officer if PII access is suspected. | Cybersecurity Lead or IT Operations Lead. | Daily until closed |
+| SEV-4 (Low) | Unsuccessful phishing campaign blocked or reported without credential entry; routine port scanning or blocked brute-force attempts; minor acceptable-use issue with no unauthorized data or system access. | IT Security / Help Desk ticket queue; logged for weekly security trend review. | IT Security / Help Desk Analyst. | Weekly summary |
+
+Severity escalation rule (Kit default, set locally): When in doubt between two severity levels during the first 30 minutes, classify at the higher severity until facts allow a documented downgrade.
+
+First-Hour Checklist (Minutes 0 to 60)
+
+Print and keep the companion First-Hour Incident Response One-Pager in an offline physical binder alongside your printed Contact Roster.
+
+Minutes 0 to 15: Verify, Classify, and Open Command
+
+- [ ] Verify the signal: Confirm the alert using a second independent source (endpoint detection console, IdP sign-in logs, firewall logs, or direct phone call to the reporting user) to distinguish a security event from a routine outage or false positive.
+- [ ] Assign initial severity (SEV-1 to SEV-4): Use the matrix above and record the time of declaration.
+- [ ] Name Incident Commander and Scribe: Typically CIO / IT Director (or Cybersecurity Lead until CIO joins) as Technical Incident Commander, plus a dedicated Scribe who opens templates/incident-log.csv using consistent timestamps (UTC or local time with time zone).
+- [ ] Switch to out-of-band communications: If district email, chat, or the identity provider may be compromised, move command coordination immediately to [Your backup phone bridge or text group] or an approved out-of-band messaging channel. Assume an attacker inside email or chat can read messages sent there.
+- [ ] Freeze destructive changes: Direct IT staff not to reboot affected servers, reimage laptops, or delete compromised mailboxes before volatile evidence and logs are captured.
+
+Minutes 15 to 30: Contain and Preserve Evidence
+
+- [ ] Contain active spread: Network-isolate affected endpoints, disable compromised accounts, revoke active SSO/OAuth sessions and refresh tokens (per NIST SP 800-63B-4 (https://csrc.nist.gov/pubs/sp/800/63/b/4/final) session management and NIST SP 800-61 Rev. 3 (https://csrc.nist.gov/pubs/sp/800/61/r3/final) RS.MI guidance), block malicious sender domains or C2 indicators, and inspect inbox forwarding/delegation rules.
+- [ ] Protect reporting psychological safety: Thank staff who report suspicious clicks or emails promptly rather than blaming them; UK NCSC phishing defense guidance (https://www.ncsc.gov.uk/guidance/phishing) and CISA Phishing Guidance (https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one) note that blame drives mistakes underground and delays containment during the critical first hour.
+- [ ] Preserve volatile state and high-value logs: Capture memory/process state if tooling permits, and export or snapshot IdP sign-in logs, cloud audit logs, EDR telemetry, DNS/firewall logs, and affected server logs before log rotation overwrites them.
+- [ ] Protect backups immediately: Verify that offline, air-gapped, or immutable backups remain intact and disconnected from any potentially compromised administrative credentials.
+- [ ] Deliver first verified executive brief: Brief the Superintendent and Legal / Data Privacy Officer using verified facts only. Clearly separate confirmed findings from open questions.
+
+Minutes 30 to 60: Escalate Externally and Stabilize Operations
+
+- [ ] Engage cyber insurance early: For SEV-1 or potential SEV-2 incidents, call [Your cyber insurance 24/7 hotline and policy number] to preserve coverage and request pre-approved breach counsel and a panel incident response (IR) firm before signing outside vendor contracts.
+- [ ] Notify public-sector cybersecurity partners: Report SEV-1 or confirmed intrusion indicators to MS-ISAC, CISA (cisa.gov/report (https://www.cisa.gov/report)), and local law enforcement / FBI IC3 (ic3.gov (https://www.ic3.gov/)) as advised by leadership and counsel.
+- [ ] Prepare a holding statement: Communications / PIO drafts a brief, accurate holding statement from templates/comms-templates.md, reviewed by CIO and Legal before release, following NIST SP 800-61 Rev. 3 (https://csrc.nist.gov/pubs/sp/800/61/r3/final) (RS.CO, RC.CO), CISA Protecting Our Future (https://www.cisa.gov/topics/cybersecurity-best-practices/K12cybersecurity/protecting-our-future-cybersecurity-k12), and SchoolSafety.gov Cybersecurity (https://www.schoolsafety.gov/cybersecurity) crisis communication practices. Never speculate about root cause or promise &quot;no data was taken&quot; before forensics finish.
+- [ ] Check school and business operations: Coordinate with Building Principals (phones, PA/bells, doors, paper attendance) and Finance / Operations (payroll, banking fraud alerts, transportation, nutrition).
+- [ ] Lock the command cadence: Schedule the next cross-functional briefing (60 minutes for SEV-1) and assign owners for open technical, legal, and operational questions.
+
+AI-Accelerated and Agentic Intrusions
+
+Agentic offensive frameworks such as ARTEX use multiple AI agents connected to external large language models to automate reconnaissance, vulnerability discovery, credential testing, and exploitation with limited human input. Advisories and research published by the FBI (November 2026), Microsoft Threat Intelligence (November 2026), CrowdStrike (December 2026), Palo Alto Networks Unit 42 (November and December 2026), and the UK NCSC (November 2026) document state-backed and criminal actors using ARTEX in real intrusions (see Sources and Attribution).
+
+The defensive takeaway is practical: these tools generally exploit familiar weaknesses, such as internet-facing logins, web applications, compromised or weak credentials, and forgotten or legacy services, rather than novel zero-days, but at machine speed. Plan for a first hour in which reconnaissance, initial access, and privilege escalation can happen within minutes or a few hours. The same automation often trades stealth for speed and generates noisy traffic, which gives tuned logging and alerting a chance to catch it early.
+
+Before an Incident (Kit Default, Set Locally)
+
+- Harden internet-facing logins and MFA: Enforce phishing-resistant MFA (such as FIDO2/WebAuthn or number matching as an interim step, per CISA MFA Guidance (https://www.cisa.gov/MFA) and NIST SP 800-63B-4 (https://csrc.nist.gov/pubs/sp/800/63/b/4/final)) for staff, remote access, and administrative accounts, remove shared accounts where possible, and require out-of-band Help Desk identity verification before any password reset or MFA change to counter AI voice cloning and impersonation (FBI IC3 PSA241203 (https://www.ic3.gov/PSA/2024/PSA241203)) (PR.AA).
+- Know and reduce what is exposed: Maintain an inventory of internet-facing portals and services, retire forgotten or legacy sites, and restrict administrative interfaces to trusted networks or authenticated access (ID.AM, PR.PS).
+- Apply least privilege: Limit over-privileged accounts, service accounts, and application permissions so a compromised account cannot quickly reach identity or administrative systems (PR.AA).
+- Detect high-velocity automated reconnaissance and scanning: Collect and retain web, WAF, identity provider, and firewall logs, and alert on bursts of varied requests, rapid retries, unusual error rates, and spikes in failed sign-ins across multiple portals (DE.CM, DE.AE).
+- Make after-hours alerts actionable: Confirm who receives and escalates alerts overnight, on weekends, and during breaks.
+- Pre-authorize emergency patching and isolation in writing: Because CVE disclosures grew from 48,150 in 2025 to more than 119,000 through December 16, 2026 and attacks against newly disclosed vulnerabilities occur within minutes to hours (CoSN December 2026 brief (https://www.cosn.org/wp-content/uploads/2026/12/When-Cybersecurity-Maintenance-Takes-Priority-Over-Scheduled-Maintenance.pdf)), give IT leadership and a designated backup advance written authority to deploy emergency security updates and authorize necessary short service interruptions without waiting for additional approval (GV.PO, GV.RR, PR.PS). Use the Emergency Patch Pre-Authorization Template (Printable PDF) and name an isolation backup under Role Card 8: Pre-Named Isolation Authority.
+
+During the First 15 to 60 Minutes
+
+- Treat noisy automated activity as a possible intrusion in progress: Correlate alerts across portals and identity logs instead of dismissing each event as routine scanning.
+- Use pre-authorized containment: Disable compromised accounts, revoke sessions and tokens, block abusive sources where effective, and temporarily restrict exposed portals based on decisions agreed before the incident (RS.MA, RS.MI).
+- Preserve evidence while containing: Export identity, cloud audit, web, and firewall logs before rotation, and avoid irreversible changes before evidence is captured.
+- Escalate early: Because timelines are compressed, contact the cyber insurer, MS-ISAC, CISA, hosted vendors, and law enforcement sooner rather than later for SEV-1 or suspected SEV-2 incidents.
+- Keep communications factual: Describe verified impacts and actions, and avoid speculating about attacker tools or attribution.
+
+Practice this window with Scenario 05: AI-Accelerated Automated Intrusion (ARTEX-Style Attack).
+
+Incident Response Workflow (Detect to Improve)
+
+This workflow aligns active operational steps (Detect, Analyze, Contain, Eradicate, Recover, Improve) to the NIST CSF 2.0 Functions and Categories used in NIST SP 800-61 Rev. 3.
+
+Diagram description: A vertical six-step incident response flowchart with a parallel coordination branch. Step 1 Detect (DE.CM, DE.AE) verifies an alert, user report, or vendor notice. Step 2 Analyze and Triage (RS.MA, RS.AN) confirms an incident, assigns SEV-1 to SEV-4, opens the incident log, and moves to out-of-band channels. Step 3 Contain and Preserve (RS.MI, RS.AN) isolates hosts, revokes sessions, preserves evidence, and verifies immutable backups. Step 4 Eradicate (RS.MI) removes persistence, patches root cause, and rotates credentials. Step 5 Recover (RC.RP, RC.CO) rebuilds clean systems, restores verified backups, and stages school services back online. Step 6 Improve (ID.IM) runs a blameless hotwash, produces an after-action report and improvement plan, and files evidence for the CoSN CCRE Cybersecurity Rubric. A parallel Coordinate and Communicate box (RS.CO, RC.CO) runs alongside Analyze, Contain, and Recover to brief the Superintendent, Legal, Cyber Insurer, MS-ISAC, CISA, Law Enforcement, and PIO.
+
+Evidence Preservation and Chain of Custody
+
+Poor handling during the first hour can erase the only proof showing whether student or staff data was accessed. Preserving evidence protects forensic accuracy, cyber insurance reimbursement, statutory breach determinations, and potential law enforcement investigations.
+
+Practical Preservation Rules
+
+1. Prefer network isolation over powering off: Unplugging or powering off an infected system destroys volatile RAM (where fileless payloads, encryption keys, or active command sessions may live). Use EDR network containment or disconnect the network cable / disable the switch port while leaving power on unless an IR specialist or immediate active encryption demands power-off.
+2. Export cloud and identity logs immediately: Many default cloud, IdP, email, and firewall retention windows are short (7 to 30 days) or roll over rapidly under attack. Export audit logs, sign-in logs, OAuth app grants, inbox rule changes, and VPN/firewall logs to a clean, read-only storage location.
+3. Never alter original artifacts: Work from forensic copies whenever inspecting disk images, suspicious email headers (.eml / .msg), ransom notes, or server logs.
+4. Capture screenshots and exact timestamps: Screenshot ransom notes, suspicious admin portal changes, and error banners with a visible clock or log entry. Record exact time zone (UTC preferred for technical artifacts).
+5. Preserve physical and digital chain of custody: For every piece of evidence collected, log the following fields in templates/incident-log.csv or an attached evidence sheet:
+   - Unique artifact ID (for example, EV-001)
+   - Description of source system, account, or file
+   - Exact date and time collected (with time zone)
+   - Name and role of the person who collected it
+   - Cryptographic hash (such as SHA-256), when generated
+   - Secure storage location (encrypted drive, restricted cloud vault, or locked cabinet)
+   - Every custody transfer (date, time, released by, received by, purpose)
+
+Decision Trees
+
+Use these three decision trees during real triage and tabletop exercises to avoid hesitation on high-stakes calls.
+
+Decision Tree 1: Is This a Cybersecurity Incident?
+
+NIST SP 800-61 Rev. 3 distinguishes an event (any observable occurrence on computing assets), an adverse event (an event with negative consequences from any cause), and a cybersecurity incident (an adverse cybersecurity event that violates or threatens confidentiality, integrity, or availability and requires formal response).
+
+Diagram description: Decision tree for determining whether an alert is a cybersecurity incident. Question 1 asks if an observable anomaly or report was received. Question 2 checks confirmation from a second source; if unconfirmed or false, close as a false positive. Question 3 checks if it was caused by a benign outage, hardware failure, or planned change; if confirmed benign, handle through normal IT outage procedures. Question 4 asks if unauthorized access, malware, data exposure, or security control bypass occurred or is suspected; if blocked with no impact, classify as SEV-4 Low, and if yes or suspected, declare a cybersecurity incident (SEV-1, SEV-2, or SEV-3), open the incident log, and start the First-Hour Checklist.
+
+Decision Tree 2: Do We Take Systems Offline?
+
+Taking systems offline can stop ransomware or data theft within minutes, but cutting connectivity blindly can disrupt 911 calling, door access, HVAC, or school dismissal. Weigh active spread against life-safety dependencies.
+
+Diagram description: Decision tree for deciding whether to take systems offline. Question 1 asks if active lateral spread, encryption, or ongoing exfiltration is occurring; if not, preserve logs and avoid taking core systems offline. If yes, Question 2 asks if surgical isolation of specific hosts, VLANs, accounts, or a single public service is sufficient; if yes, perform surgical isolation while keeping unaffected schools online. If spread is broad, Question 3 checks whether life-safety systems (911 phones, bells/PA, door locks, fire/security) depend on the network; if yes, verify analog or cellular backups and manual procedures with Facilities and the Superintendent first, then execute an emergency segment or internet cut approved by the CIO and Superintendent.
+
+Note when a primary leader is unreachable: If the Superintendent or CIO / IT Director cannot be reached during active spread or encryption after attempting the offline out-of-band contact list, the district's pre-named backup under Role Card 8: Pre-Named Isolation Authority (Designated Backup) executes Decision Tree 2 using advance written authority, logs all timestamps and isolated systems in templates/incident-log.csv, and briefs leadership immediately as soon as reachable. For emergency security updates outside scheduled maintenance windows, use [Your district name]'s signed Emergency Patch Pre-Authorization Template (Printable PDF).
+
+Decision Tree 3: When to Call Outside Help
+
+External partners are most helpful when contacted early, before critical logs roll over or insurance notice deadlines pass.
+
+Diagram description: Decision tree for engaging outside help. Question 1 checks whether the incident is SEV-1, involves suspected student or staff PII exposure, or exceeds internal IT capacity; if not, handle internally and optionally share indicators with MS-ISAC. If yes, Step A calls the cyber insurer 24/7 hotline first to engage panel breach counsel and a panel incident response firm under legal direction. Question 2 checks for active intrusion, ransomware, zero-day exploitation, or extortion; if yes, Step B reports to MS-ISAC, CISA (cisa.gov/report), FBI IC3 (ic3.gov), and local law enforcement or the FBI field office with counsel. Question 3 checks for multi-jurisdiction impact or surge needs; if yes, Step C notifies the state CISO or state IT agency, city and county IT peers, and state emergency channels as applicable.
+
+Notification and Legal Review
+
+Not legal advice: This section is an operational checklist only. Never interpret statutory definitions of a &quot;security breach&quot; or send formal legal breach notices without [Your district name] legal counsel and breach counsel (where engaged via cyber insurance).
+
+Before sending external notifications or characterizing an event publicly:
+
+1. Preserve precise terminology: Until forensics and legal counsel confirm unauthorized acquisition or access to regulated data, describe the event accurately as a &quot;cybersecurity incident&quot; or &quot;network disruption,&quot; not a &quot;confirmed data breach.&quot;
+2. Review federal, state, and local requirements with counsel: Confirm applicable obligations under state data breach notification laws, state student data privacy statutes, FERPA (education records), state education agency reporting rules, and local board policies.
+3. Check contractual and insurance deadlines: Many cyber insurance policies require prompt notice of suspected incidents (sometimes within 24 to 72 hours), and third-party vendor Data Privacy Agreements (DPAs) specify how quickly a vendor must notify the district and cooperate in an investigation.
+4. Coordinate law enforcement delay considerations: In some states, law enforcement may request a temporary delay in public breach notification if immediate disclosure would impede an active criminal investigation. Legal counsel must document any such request in writing.
+5. Coordinate one message across audiences: Use templates/comms-templates.md so staff, families, the school board, and local media receive consistent, verified updates on a predictable schedule.
+
+Ransom Demand Handling
+
+Critical guidance on ransom demands: Both the FBI and CISA strongly discourage paying a ransom. Paying a ransom does not guarantee that encrypted files will be safely decrypted, does not guarantee that stolen student or staff data will actually be deleted, does not prevent future attacks, and encourages further criminal targeting of school districts.
+
+If a threat actor leaves a ransom note, contacts district leadership, or threatens to leak stolen data:
+
+1. Do not reply or negotiate independently: No IT staff member, administrator, or board member should message the threat actor or open a negotiation chat without explicit authorization from the Superintendent, Legal Counsel, Cyber Insurer, and Law Enforcement.
+2. Preserve the demand as evidence: Save full copies and screenshots of the ransom note, extortion emails, phone voicemails, leak-site references, and payment addresses, logging each item in your chain of custody.
+3. Convene the decision group immediately: Any policy or response decision involving a ransom demand rests jointly with district executive leadership (Superintendent and Board leadership as required by policy), legal counsel, the cyber insurance carrier (and panel breach counsel/negotiators where applicable), and law enforcement (FBI and local police).
+4. Consult official federal resources: Follow the joint CISA/MS-ISAC #StopRansomware Ransomware Guide (https://www.cisa.gov/stopransomware/ransomware-guide), report the incident to CISA (https://www.cisa.gov/report) and the FBI Internet Crime Complaint Center (IC3) (https://www.ic3.gov/), and ask law enforcement whether a verified decryptor already exists for the ransomware variant before taking recovery shortcuts.
+5. Prioritize clean backup recovery: Focus technical energy on validating offline/immutable backups, rebuilding clean infrastructure, and verifying that attacker persistence is fully removed before restoring services.
+
+Related Kit Resources
+
+- First-Hour Incident Response One-Pager (Printable HTML) | PDF
+- Emergency Patch Pre-Authorization Template | Printable HTML | PDF
+- Role Cards and First-60-Minute Checklists
+- Multi-Agency Coordination Guide
+- Tabletop Scenarios Hub
+- Incident Log CSV
+- Communications Templates
+- After-Action Report Template</template>
+</section>
         <section class="printable-card-panel" aria-label="Print-ready First-Hour Incident Response One-Pager">
   <a class="printable-card-thumb" href="../printables/first-hour-incident-response.pdf"><img src="../printables/first-hour-incident-response.png" alt="Preview of the print-ready First-Hour Incident Response One-Pager" loading="lazy"></a>
   <div class="printable-card-info">
@@ -249,12 +428,12 @@
 </div>
 </div>
 <h2 id="first-hour-checklist-minutes-0-to-60">First-Hour Checklist (Minutes 0 to 60)<a class="heading-anchor" href="#first-hour-checklist-minutes-0-to-60" aria-label="Link to section: First-Hour Checklist (Minutes 0 to 60)">#</a></h2>
-<p>Print and keep the companion <a href="../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> in an offline physical binder alongside your printed <a href="../templates/contact-roster.csv">Contact Roster</a>.</p>
+<p>Print and keep the companion <a href="../printables/first-hour-incident-response.pdf">First-Hour Incident Response One-Pager</a> in an offline physical binder alongside your printed <a href="../templates/contact-roster.csv">Contact Roster</a> (<a href="../downloads/excel/contact-roster.xlsx">Download Excel .xlsx</a>).</p>
 <h3 id="minutes-0-to-15-verify-classify-and-open-command">Minutes 0 to 15: Verify, Classify, and Open Command<a class="heading-anchor" href="#minutes-0-to-15-verify-classify-and-open-command" aria-label="Link to section: Minutes 0 to 15: Verify, Classify, and Open Command">#</a></h3>
 <ul class="task-list">
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Verify the signal:</strong> Confirm the alert using a second independent source (endpoint detection console, IdP sign-in logs, firewall logs, or direct phone call to the reporting user) to distinguish a security event from a routine outage or false positive.</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Assign initial severity (SEV-1 to SEV-4):</strong> Use the matrix above and record the time of declaration.</span></li>
-<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Name Incident Commander and Scribe:</strong> Typically CIO / IT Director (or Cybersecurity Lead until CIO joins) as Technical Incident Commander, plus a dedicated Scribe who opens <a href="../templates/incident-log.csv">templates/incident-log.csv</a> using consistent timestamps (UTC or local time with time zone).</span></li>
+<li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Name Incident Commander and Scribe:</strong> Typically CIO / IT Director (or Cybersecurity Lead until CIO joins) as Technical Incident Commander, plus a dedicated Scribe who opens <a href="../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>) using consistent timestamps (UTC or local time with time zone).</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Switch to out-of-band communications:</strong> If district email, chat, or the identity provider may be compromised, move command coordination immediately to <code>[Out-of-band bridge / phone line]</code> or an approved out-of-band messaging channel. Assume an attacker inside email or chat can read messages sent there.</span></li>
 <li class="task-list-item"><span class="task-box" aria-hidden="true"></span><span class="sr-only">Unchecked: </span><span class="task-text"><strong>Freeze destructive changes:</strong> Direct IT staff <strong>not</strong> to reboot affected servers, reimage laptops, or delete compromised mailboxes before volatile evidence and logs are captured.</span></li>
 </ul>
@@ -337,7 +516,7 @@
 <li><strong>Export cloud and identity logs immediately:</strong> Many default cloud, IdP, email, and firewall retention windows are short (7 to 30 days) or roll over rapidly under attack. Export audit logs, sign-in logs, OAuth app grants, inbox rule changes, and VPN/firewall logs to a clean, read-only storage location.</li>
 <li><strong>Never alter original artifacts:</strong> Work from forensic copies whenever inspecting disk images, suspicious email headers (<code>.eml</code> / <code>.msg</code>), ransom notes, or server logs.</li>
 <li><strong>Capture screenshots and exact timestamps:</strong> Screenshot ransom notes, suspicious admin portal changes, and error banners with a visible clock or log entry. Record exact time zone (UTC preferred for technical artifacts).</li>
-<li><strong>Preserve physical and digital chain of custody:</strong> For every piece of evidence collected, log the following fields in <a href="../templates/incident-log.csv">templates/incident-log.csv</a> or an attached evidence sheet:<ul>
+<li><strong>Preserve physical and digital chain of custody:</strong> For every piece of evidence collected, log the following fields in <a href="../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>) or an attached evidence sheet:<ul>
 <li>Unique artifact ID (for example, <code>EV-001</code>)</li>
 <li>Description of source system, account, or file</li>
 <li>Exact date and time collected (with time zone)</li>
@@ -415,7 +594,7 @@
 </figure>
 <div class="callout callout-note">
 <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><div class="callout-body">
-<p><strong>Note when a primary leader is unreachable:</strong> If the Superintendent or CIO / IT Director cannot be reached during active spread or encryption after attempting the offline out-of-band contact list, the district&#39;s pre-named backup under <a href="role-cards.html">Role Card 8: Pre-Named Isolation Authority (Designated Backup)</a> executes Decision Tree 2 using advance written authority, logs all timestamps and isolated systems in <a href="../templates/incident-log.csv">templates/incident-log.csv</a>, and briefs leadership immediately as soon as reachable. For emergency security updates outside scheduled maintenance windows, use <code>[District name]</code>&#39;s signed <a href="../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> (<a href="../printables/emergency-patch-preauthorization.pdf">Printable PDF</a>).</p>
+<p><strong>Note when a primary leader is unreachable:</strong> If the Superintendent or CIO / IT Director cannot be reached during active spread or encryption after attempting the offline out-of-band contact list, the district&#39;s pre-named backup under <a href="role-cards.html">Role Card 8: Pre-Named Isolation Authority (Designated Backup)</a> executes Decision Tree 2 using advance written authority, logs all timestamps and isolated systems in <a href="../templates/incident-log.csv">templates/incident-log.csv</a> (<a href="../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>), and briefs leadership immediately as soon as reachable. For emergency security updates outside scheduled maintenance windows, use <code>[District name]</code>&#39;s signed <a href="../templates/emergency-patch-preauthorization.html">Emergency Patch Pre-Authorization Template</a> (<a href="../printables/emergency-patch-preauthorization.pdf">Printable PDF</a>).</p>
 </div>
 </div>
 <h3 id="decision-tree-3-when-to-call-outside-help">Decision Tree 3: When to Call Outside Help<a class="heading-anchor" href="#decision-tree-3-when-to-call-outside-help" aria-label="Link to section: Decision Tree 3: When to Call Outside Help">#</a></h3>
@@ -488,7 +667,7 @@
 <li><a href="role-cards.html">Role Cards and First-60-Minute Checklists</a></li>
 <li><a href="multi-agency-coordination.html">Multi-Agency Coordination Guide</a></li>
 <li><a href="scenarios/index.html">Tabletop Scenarios Hub</a></li>
-<li><a href="../templates/incident-log.csv">Incident Log CSV</a></li>
+<li><a href="../templates/incident-log.csv">Incident Log CSV</a> (<a href="../downloads/excel/incident-log.xlsx">Download Excel .xlsx</a>)</li>
 <li><a href="../templates/comms-templates.html">Communications Templates</a></li>
 <li><a href="../templates/after-action-report.html">After-Action Report Template</a></li>
 </ul>
