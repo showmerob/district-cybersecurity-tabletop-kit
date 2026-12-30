@@ -2133,6 +2133,165 @@ ${bodyHtml}
   return { outHtmlPath, hasMermaid };
 }
 
+// Show readers the names of referenced pages while leaving source Markdown unchanged.
+const READER_PAGE_NAMES = {
+  "README.md": "Kit Overview",
+  "CUSTOMIZE.md": "Customizing This Kit",
+  "LICENSE-CONTENT.md": "Content License",
+  "CONTRIBUTING.md": "Contributing",
+  "AGENTS.md": "Agent Instructions",
+  "CHANGELOG.md": "Changelog",
+  "start-here.md": "Start Here",
+  "docs/incident-response-playbook.md": "Incident Response Playbook",
+  "docs/index.md": "Documentation Hub",
+  "docs/multi-agency-coordination.md": "Multi-Agency Coordination Guide",
+  "docs/role-cards.md": "Incident Response Role Cards",
+  "docs/sample-after-action-report.md": "Sample After-Action Report",
+  "docs/scenarios/01-phishing-account-takeover.md": "Phishing and Account Takeover Scenario",
+  "docs/scenarios/02-districtwide-ransomware.md": "Districtwide Ransomware Scenario",
+  "docs/scenarios/03-vendor-data-breach.md": "Vendor Data Breach Scenario",
+  "docs/scenarios/04-public-server-zero-day.md": "Public Server Zero-Day Scenario",
+  "docs/scenarios/05-ai-accelerated-intrusion.md": "AI-Accelerated Intrusion Scenario",
+  "docs/scenarios/facilitator-guide.md": "Tabletop Exercise Facilitator Guide",
+  "docs/scenarios/index.md": "Tabletop Exercise Scenarios",
+  "docs/sources.md": "Sources and Attribution",
+  "docs/standards-alignment.md": "Standards Alignment Crosswalk",
+  "docs/using-with-ai-tools.md": "Using This Kit with AI Assistants",
+  "templates/after-action-report.md": "After-Action Report",
+  "templates/comms-templates.md": "Incident Communications Templates",
+  "templates/emergency-patch-preauthorization.md": "Emergency Security Patching Pre-Authorization",
+  "tools/README.md": "Site Build and Verification Tools"
+};
+
+function readerPageReference(ref, currentHtmlPath) {
+  const clean = ref.replace(/^\.\//, "");
+  let target = null;
+  if (Object.prototype.hasOwnProperty.call(READER_PAGE_NAMES, clean)) {
+    target = clean;
+  } else {
+    const relative = path.posix.normalize(path.posix.join(path.posix.dirname(currentHtmlPath), clean));
+    if (Object.prototype.hasOwnProperty.call(READER_PAGE_NAMES, relative)) {
+      target = relative;
+    } else if (!clean.includes("/")) {
+      const matches = Object.keys(READER_PAGE_NAMES).filter((p) => path.posix.basename(p) === clean);
+      if (matches.length === 1) target = matches[0];
+    }
+  }
+  if (!target) return null;
+  return { title: READER_PAGE_NAMES[target], html: target.replace(/\.md$/, ".html") };
+}
+
+function renderReaderPageReferences(source, currentHtmlPath) {
+  const tokens = source.match(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<pre\b[^>]*>[\s\S]*?<\/pre>|<template\b[^>]*>[\s\S]*?<\/template>|<a\b[^>]*>[\s\S]*?<\/a>|<code>[^<]*<\/code>|<[^>]+>|[^<]+/gi) || [];
+  const filePattern = () => /(?<![\w./:@#-])((?:\.\.?\/)*(?:[\w-]+\/)*[\w-]+\.md)(?![\w/-]|\.\w)/g;
+
+  const plainDocument = (text) => text
+    .replace(/(?<![\w./:@#-])((?:\.\.?\/)*(?:[\w-]+\/)*[\w-]+\.md)(?![\w/-]|\.\w)( file\b)?/g,
+      (whole, ref, suffix, offset, full) => {
+        const page = readerPageReference(ref, currentHtmlPath);
+        if (!page) return whole;
+        const before = full.slice(0, offset);
+        const article = /(?:\b(?:the|your|our|uploaded|both|each|this|that)\s+)$/i.test(before)
+          ? ""
+          : (offset === 0 || /(?:[.!?:]\s+|\n\s*(?:[-*]\s+|\d+\.\s+)?)$/.test(before) ? "The " : "the ");
+        const noun = " document";
+        let result = article + escapeHtml(page.title) + noun;
+        if (article === "The " && !/(?:[.!?]\s+|\n\s*(?:[-*]\s+|\d+\.\s+)?)$/.test(before) && offset !== 0) {
+          result = "the " + escapeHtml(page.title) + noun;
+        }
+        return result;
+      });
+
+  function articleFor(previous, next) {
+    let prev = previous || "";
+    if (/(?:\b(?:the|your|our|this|that|both|each|either|a|an|matching)|&#39;s|'s|\u2019s)\s*$/i.test(prev)) return "";
+    if (!prev || /^</.test(prev)) {
+      if (/^<(?:p|li|span|strong|em|div)\b/i.test(prev)) return "The ";
+      return "";
+    }
+    if (/[.!?]\s+$/.test(prev)) return "The ";
+    return "the ";
+  }
+
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (/^<(?:script|style)\b/i.test(token)) {
+      if (/^<script\b[^>]*type="text\/plain"/i.test(token)) {
+        tokens[i] = token.replace(/^(<script\b[^>]*>)([\s\S]*)(<\/script>)$/i,
+          (_m, a, body, z) => a + plainDocument(body) + z);
+      }
+      continue;
+    }
+    if (/^<pre\b/i.test(token)) {
+      tokens[i] = token.split(/(<[^>]+>)/g).map((part) => part.startsWith("<") ? part : plainDocument(part)).join("");
+      continue;
+    }
+    if (/^<template\b/i.test(token)) {
+      tokens[i] = token.split(/(<[^>]+>)/g).map((part) => part.startsWith("<") ? part : plainDocument(part)).join("");
+      continue;
+    }
+
+    const anchor = token.match(/^(<a\b[^>]*>)([^<]*)(<\/a>)$/i);
+    const code = token.match(/^<code>([^<]*)<\/code>$/i);
+    const isText = !token.startsWith("<");
+    if (!anchor && !code && !isText) continue;
+
+    const inner = anchor ? anchor[2] : code ? code[1] : token;
+    const exact = (anchor || code) ? readerPageReference(inner, currentHtmlPath) : null;
+    if ((anchor || code) && !exact) continue;
+    if (anchor && !/\.md$/.test(inner)) continue;
+    if (code && !/\.md$/.test(inner)) continue;
+
+    const isUpload = currentHtmlPath === "docs/using-with-ai-tools.html" &&
+      tokens.slice(Math.max(0, i - 5), i).join("").includes("<em>Upload:</em>") &&
+      /^\s*from the AI Prompt Bundle/i.test(tokens[i + 1] || "");
+
+    const replace = (whole, ref, offset, full) => {
+      const page = readerPageReference(ref, currentHtmlPath);
+      if (!page) return whole;
+      const previous = offset > 0 ? full.slice(0, offset) : (tokens[i - 1] || "");
+      if (isUpload) {
+        return '<a href="' + escapeAttr(relHref(currentHtmlPath, page.html)) + '">' + escapeHtml(page.title) + "</a>";
+      }
+      let article = articleFor(previous, full.slice(offset + whole.length));
+      const label = escapeHtml(page.title) + " page";
+      let link;
+      if (anchor) {
+        link = anchor[1] + label + anchor[3];
+      } else {
+        link = '<a href="' + escapeAttr(relHref(currentHtmlPath, page.html)) + '">' + label + "</a>";
+      }
+      return article + link;
+    };
+
+    if (anchor || code) {
+      tokens[i] = inner.replace(filePattern(), replace);
+    } else {
+      tokens[i] = token.replace(filePattern(), replace);
+    }
+  }
+  return tokens.join("");
+}
+
+function renderAllReaderPageReferences() {
+  const maintainerPages = new Set(["CHANGELOG.html", "CONTRIBUTING.html", "AGENTS.html", "tools/README.html"]);
+  function visit(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules") continue;
+      const abs = path.join(dir, entry.name);
+      const rel = path.relative(ROOT, abs).split(path.sep).join("/");
+      if (rel === "assets/vendor" || rel === "downloads") continue;
+      if (entry.isDirectory()) visit(abs);
+      else if (entry.isFile() && entry.name.endsWith(".html") && !maintainerPages.has(rel)) {
+        const before = fs.readFileSync(abs, "utf8");
+        const after = renderReaderPageReferences(before, rel);
+        if (after !== before) fs.writeFileSync(abs, after, "utf8");
+      }
+    }
+  }
+  visit(ROOT);
+}
+
 function main() {
   const genPrint = generatePrintables();
 
@@ -2144,6 +2303,8 @@ function main() {
   for (const mdRelPath of mdFiles) {
     results.push(convertMarkdownPage(toPosix(mdRelPath), navGroups, pagerOrder));
   }
+
+  renderAllReaderPageReferences();
 
   console.log(
     `Generated ${genPrint.length} printable HTML one-pagers and ${results.length} rendered site HTML pages.`

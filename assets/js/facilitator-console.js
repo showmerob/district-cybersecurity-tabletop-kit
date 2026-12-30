@@ -1547,7 +1547,7 @@
     lines.push(n.observations.trim() || "- [Record side questions, policy items for legal review, and follow-up reminders]");
     lines.push("");
     lines.push("---");
-    lines.push("*Blameless reporting reminder: Frame findings around plans, processes, training, and tooling, never personal blame (NIST SP 800-84; UK NCSC). Transfer priority items into `templates/after-action-report.md` within 10 business days to archive as CoSN CCRE Cybersecurity Rubric evidence.*");
+    lines.push("*Blameless reporting reminder: Frame findings around plans, processes, training, and tooling, never personal blame (NIST SP 800-84; UK NCSC). Transfer priority items into the After-Action Report page within 10 business days to archive as CoSN CCRE Cybersecurity Rubric evidence.*");
     lines.push("");
     return lines.join("\n");
   }
